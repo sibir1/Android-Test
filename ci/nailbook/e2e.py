@@ -110,6 +110,9 @@ def stap(pat,tries=5,must=True):
         sh('input swipe 540 900 540 1700 350'); time.sleep(1)
     if must: raise AssertionError(f'not found (scrolled): {pat}')
     return False
+def clearq():
+    q=find(None,id='cq')
+    if q and q[0]['t']: tapxy(q[0]['b']); sh('input keyevent 123'); [sh('input keyevent 67') for _ in range(12)]; time.sleep(1); hidekb()
 def openclient(name):
     home(); tabs('Клиенты'); q=find(None,id='cq')
     if q: tapxy(q[0]['b']); sh('input keyevent 123'); sh('input keyevent --longpress 67'); sh("input text '"+name.split()[0]+"'"); time.sleep(1); hidekb()
@@ -256,12 +259,12 @@ def _():
     home(); return ok
 @step('pro without play')
 def _():
-    home(); tabs('Ещё'); tap('NailBook Pro'); time.sleep(2); shot('paywall'); dump('paywall'); tap('Pro навсегда',wait=4,must=False); time.sleep(3); shot('buy'); tt=toastt(); log('toast:',repr(tt)); r=alive(); home(); return r
+    home(); tabs('Ещё'); stap('^NailBook Pro'); time.sleep(2); shot('paywall'); dump('paywall'); tap('Pro навсегда',wait=4,must=False); time.sleep(3); shot('buy'); tt=toastt(); log('toast:',repr(tt)); r=alive(); home(); return r
 @step('demo data load and delete')
 def _():
-    home(); tabs('Ещё'); stap('Загрузить тестовые данные'); time.sleep(3); log('toast:',repr(toastt())); tabs('Клиенты'); shot('demo_clients'); log([x['t'] for x in nodes() if x['t'].startswith('Клиентов')])
+    home(); tabs('Ещё'); stap('Загрузить тестовые данные'); time.sleep(3); log('toast:',repr(toastt())); tabs('Клиенты'); clearq(); shot('demo_clients'); log([x['t'] for x in nodes() if x['t'].startswith('Клиентов')])
     tabs('Ещё'); stap('Удалить тестовые данные'); time.sleep(1.5); shot('demo_del_q'); tap(id='mOk'); time.sleep(3); log('toast:',repr(toastt()))
-    tabs('Клиенты'); shot('after_demo_del'); c=[x['t'] for x in nodes() if x['t'].startswith('Клиентов')]; log(c); return has('Test Client') and has('Anna Second') and c==['Клиентов: 2']
+    tabs('Клиенты'); clearq(); shot('after_demo_del'); c=[x['t'] for x in nodes() if x['t'].startswith('Клиентов')]; log(c); return has('Test Client') and has('Anna Second') and c==['Клиентов: 2']
 @step('languages en / he / ru')
 def _():
     home(); tabs('Ещё'); stap('^English$'); time.sleep(2); shot('lang_en'); en=has(r'^(\d+ )?Clients$',4)
