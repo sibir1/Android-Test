@@ -100,7 +100,20 @@ def settext(i,text):
     assert c, f'address field {i} not found'; tapxy(c['b']); sh("input text '"+text.replace(' ','%s')+"'"); time.sleep(.6); hidekb()
 def field(i=1):
     return addrbox(i)
-def tabs(t): tap(f'^{t}$'); time.sleep(1.2)
+def tabs(t): tap(f'^(\\d+ )?{t}$'); time.sleep(1.2)
+def stap(pat,tries=5,must=True):
+    for i in range(tries):
+        if tap(pat,wait=2,must=False): return True
+        sh('input swipe 540 1700 540 900 350'); time.sleep(1)
+    for i in range(tries):
+        if tap(pat,wait=1,must=False): return True
+        sh('input swipe 540 900 540 1700 350'); time.sleep(1)
+    if must: raise AssertionError(f'not found (scrolled): {pat}')
+    return False
+def openclient(name):
+    home(); tabs('Клиенты'); q=find(None,id='cq')
+    if q: tapxy(q[0]['b']); sh('input keyevent 123'); sh('input keyevent --longpress 67'); sh("input text '"+name.split()[0]+"'"); time.sleep(1); hidekb()
+    tap(name)
 def home():
     for _ in range(8):
         hidekb()
@@ -108,7 +121,7 @@ def home():
             if find('^Не сохранять$'): tap(id='mOk',wait=2,must=False)
             else: tap(id='mNo',wait=2,must=False)
             continue
-        if not find(None,id='scrBack') and find('^Журнал$'): return
+        if not find(None,id='scrBack') and find(r'^(\d+ )?Журнал$'): return
         sh('input keyevent 4'); time.sleep(1.2)
         if not front(): start()
 def devnow():
@@ -185,7 +198,7 @@ def _():
     if not w: sh('input swipe 540 1700 540 600 300'); time.sleep(1)
     tap(id='rpSave2',wait=4,must=False) or tap(id='rpSave'); time.sleep(2)
     if find(None,id='mOk'): shot('report_confirm'); dump('report_confirm'); tap(id='mOk')
-    time.sleep(2); shot('job_done'); d=has('Завершено',5); log('finished mark:',d); return d
+    time.sleep(2); shot('job_done'); log('notification permission asked after first birthday reminder:',allow()); time.sleep(1); d=has('Завершено',5); log('finished mark:',d); return d
 @step('birthday reminder set right after finishing')
 def _():
     time.sleep(2); a=alarms(); log('ALARMS after finishing',a); return bool(a)
@@ -221,25 +234,24 @@ def _():
     r=tap('Test Client|День рождения',wait=5,must=False); log('tapped',r); time.sleep(5); return front() and has('Test Client')
 @step('cancel appointment (Запись отменена)')
 def _():
-    sh('cmd statusbar collapse'); sh(f'am force-stop {PKG}'); start(); home(); tabs('Клиенты'); tap('Anna Second'); time.sleep(1); tap('^Новая запись$'); time.sleep(1.5); tap(id='jSave'); time.sleep(2)
+    sh('cmd statusbar collapse'); sh(f'am force-stop {PKG}'); start(); openclient('Anna Second'); time.sleep(1); tap('^Новая запись$'); time.sleep(1.5); tap(id='jSave'); time.sleep(2)
     if find('Всё равно'): tap('Всё равно')
     home(); tabs('Журнал'); tap('^День$'); time.sleep(1.5); tap('Anna Second'); time.sleep(2); tap(id='jdCancel'); time.sleep(1.5); shot('cancel_dialog'); tap(id='mOk'); time.sleep(2); shot('cancelled'); return has('Отменено',5)
 @step('tabs and views')
 def _():
     home()
     for t,k in [('Клиенты','clients'),('Коррекция','due'),('Статистика','stats'),('Ещё','more'),('Журнал','cal')]:
-        if tap(f'^{t}$',wait=3,must=False): time.sleep(1.2); shot('tab_'+k)
+        if tap(f'^(\\d+ )?{t}$',wait=3,must=False): time.sleep(1.2); shot('tab_'+k)
         else: log('no tab',t)
     for v in ['Месяц','Неделя','День']: tap(f'^{v}$'); time.sleep(1.5); shot('view_'+v.lower() if v.isascii() else 'view_'+{'Месяц':'month','Неделя':'week','День':'day'}[v])
     sh('input swipe 900 1200 150 1200 300'); time.sleep(1.5); shot('swipe_next'); sh('input swipe 150 1200 900 1200 300'); time.sleep(1); return alive() and front()
 @step('more menu screens')
 def _():
     ok=True
-    for t in ['Напоминания','Шаблон','Дни рождения','Перенос|Резервн|Копи']:
+    for t in ['^Напоминания У','^Шаблоны','^Дни рождения','^Блоки','^Мой бизнес','^Резервная копия']:
         home(); tabs('Ещё')
-        if not tap(t,wait=3,must=False): sh('input swipe 540 1600 540 700 300'); time.sleep(1)
-        if tap(t,wait=3,must=False) or find(None,id='scrBody'): time.sleep(1.5); shot('more_'+re.sub(r'\W','',t)[:10]); log('opened',t)
-        else: log('not found',t)
+        if stap(t,must=False): time.sleep(1.5); shot('more_'+re.sub(r'\W','',t)[:10]); log('opened',t, bool(find(None,id='scrBack')))
+        else: log('not found',t); ok=False
         ok=ok and alive()
     home(); return ok
 @step('pro without play')
@@ -247,25 +259,20 @@ def _():
     home(); tabs('Ещё'); tap('NailBook Pro'); time.sleep(2); shot('paywall'); dump('paywall'); tap('Pro навсегда',wait=4,must=False); time.sleep(3); shot('buy'); tt=toastt(); log('toast:',repr(tt)); r=alive(); home(); return r
 @step('demo data load and delete')
 def _():
-    home(); tabs('Ещё'); 
-    if not tap('Загрузить тестовые данные',wait=3,must=False): sh('input swipe 540 1600 540 600 300'); time.sleep(1); tap('Загрузить тестовые данные')
-    time.sleep(3); log('toast:',repr(toastt())); tabs('Клиенты'); shot('demo_clients'); n1=len([x for x in nodes() if x['t']]); 
-    tabs('Ещё'); sh('input swipe 540 1600 540 600 300'); time.sleep(1); tap('Удалить тестовые данные'); time.sleep(1.5); shot('demo_del_q'); tap(id='mOk'); time.sleep(3); log('toast:',repr(toastt()))
-    tabs('Клиенты'); shot('after_demo_del'); return has('Test Client') and has('Anna Second')
+    home(); tabs('Ещё'); stap('Загрузить тестовые данные'); time.sleep(3); log('toast:',repr(toastt())); tabs('Клиенты'); shot('demo_clients'); log([x['t'] for x in nodes() if x['t'].startswith('Клиентов')])
+    tabs('Ещё'); stap('Удалить тестовые данные'); time.sleep(1.5); shot('demo_del_q'); tap(id='mOk'); time.sleep(3); log('toast:',repr(toastt()))
+    tabs('Клиенты'); shot('after_demo_del'); c=[x['t'] for x in nodes() if x['t'].startswith('Клиентов')]; log(c); return has('Test Client') and has('Anna Second') and c==['Клиентов: 2']
 @step('languages en / he / ru')
 def _():
-    home(); tabs('Ещё')
-    if not tap('^English$',wait=3,must=False): sh('input swipe 540 1500 540 900 300'); time.sleep(1); tap('^English$'); time.sleep(2); shot('lang_en'); en=has('^Clients$',4)
-    tap('^עברית$'); time.sleep(2); shot('lang_he'); tap('^Clients$|^לקוחות$',wait=3,must=False); time.sleep(1.5); shot('lang_he_clients')
-    he=bool(find('לקוחות')); tap('^עוד$|^More$',wait=3,must=False); time.sleep(1.5)
-    if not tap('^Русский$',wait=3,must=False): sh('input swipe 540 1500 540 900 300'); time.sleep(1); tap('^Русский$')
-    time.sleep(2); ru=has('^Клиенты$',4); log('en',en,'he',he,'ru back',ru); return en and he and ru
+    home(); tabs('Ещё'); stap('^English$'); time.sleep(2); shot('lang_en'); en=has(r'^(\d+ )?Clients$',4)
+    stap('^עברית$'); time.sleep(2); shot('lang_he'); tap(r'^(\d+ )?(Clients|לקוחות)$',wait=3,must=False); time.sleep(1.5); shot('lang_he_clients')
+    he=bool(find('לקוחות')); tap(r'^(\d+ )?(עוד|More)$',wait=3,must=False); time.sleep(1.5); stap('^Русский$'); time.sleep(2); ru=has(r'^(\d+ )?Клиенты$',4); log('en',en,'he',he,'ru back',ru); return en and he and ru
 @step('dark theme')
 def _():
     sh('cmd uimode night yes'); time.sleep(3); sh(f'am force-stop {PKG}'); start(); shot('dark'); tabs('Клиенты'); shot('dark_clients'); sh('cmd uimode night no'); time.sleep(2); return alive()
 @step('large font 1.3: finish/cancel buttons')
 def _():
-    sh('settings put system font_scale 1.3'); sh(f'am force-stop {PKG}'); start(); time.sleep(2); shot('font_cal'); tabs('Клиенты'); tap('Anna Second'); time.sleep(1); tap('^Новая запись$'); time.sleep(1.5); tap(id='jSave'); time.sleep(2)
+    sh('settings put system font_scale 1.3'); sh(f'am force-stop {PKG}'); start(); time.sleep(2); shot('font_cal'); openclient('Anna Second'); time.sleep(1); tap('^Новая запись$'); time.sleep(1.5); tap(id='jSave'); time.sleep(2)
     if find('Всё равно'): tap('Всё равно')
     home(); tabs('Журнал'); tap('^День$'); time.sleep(1.5); r=[x for x in find('Anna Second') if not x['t'].startswith('Отмен')]
     tap('Anna Second'); time.sleep(2); shot('font_job_detail'); bb=[(x['t'],x['b']) for x in find(None,id='jdDone')+find(None,id='jdCancel')]; log('buttons at 1.3:',bb)
