@@ -40,7 +40,7 @@ def verify(label,kind,text=None,present=True):
 def result(label):
     find('', 'The new file is ready')
     import io, tarfile
-    suffix={'29-marked':'with marks','57-rotated':'rotated','58-extracted':'pages','59-deleted':'edited'}[label]
+    suffix={'61-protected':'protected','65-unprotected':'no password','29-marked':'with marks','57-rotated':'rotated','58-extracted':'pages','59-deleted':'edited'}[label]
     paths=[p for p in files('cache/share') if p.endswith(suffix+'.pdf')]
     assert paths,files('cache/share')
     try:
@@ -256,6 +256,50 @@ def invalid():
     shell('input','keyevent','KEYCODE_MOVE_END','KEYCODE_DEL')
     enter('1-3')
     check('60-all-refused','pageCounter','1 / 3')
+def protected():
+    viewer()
+    more('Set or remove a password')
+    enter('Demo225')
+    result('61-protected')
+    data=(OUT/'61-protected-protected.pdf').read_bytes()
+    dst='files/inbox/ci/locked.pdf'
+    adb('shell','-T','run-as',PKG,'tee',dst,data=data)
+    stop()
+    shell('am','start','-W','-n',PKG+'/'+BASE+'.ui.ViewerActivity','-a','android.intent.action.VIEW','-d','file:///data/user/0/'+PKG+'/'+dst,'-t','application/pdf')
+    check('62-prompt','','This file is password protected')
+    tap('button1')
+    check('63-required','','Enter the password')
+    enter('Demo225')
+    check('64-unlocked','pageCounter','1 / 3')
+    more('Set or remove a password')
+    result('65-unprotected')
+def external(label,app):
+    time.sleep(3)
+    state=shell('dumpsys','activity','activities').decode()
+    top=[s for s in state.splitlines() if 'topResumedActivity=' in s]
+    assert top and app in top[0].lower(),top[:1]
+    snap(label)
+def printing():
+    viewer()
+    more('Print')
+    external('66-print-preview','printspooler')
+    back()
+    check('67-print-cancel','pageCounter')
+def merge():
+    home()
+    tap('toolMerge')
+    external('68-merge-picker','documentsui')
+    back()
+    check('69-merge-cancel','toolMerge')
+def viewfont():
+    shell('settings','put','system','font_scale','1.3')
+    try:
+        viewer()
+        tap('navView')
+        check('70-large-font','scrollPagesRtl','Right to left')
+    finally:
+        shell('settings','put','system','font_scale','1.0')
+
 def test():
     adb('install','-t','app.apk')
     adb('logcat','-c')
@@ -263,7 +307,7 @@ def test():
     pdf=Path('ci/demo.pdf').read_bytes()
     adb('shell','-T','run-as',PKG,'tee',path,data=pdf)
     assert read(path)==pdf
-    groups={'marks':[pen,notes,textmark,signature,export,delete_sig],
+    groups={'extras':[protected,printing,merge,viewfont],'marks':[pen,notes,textmark,signature,export,delete_sig],
             'reader':[turn,reading,modes,badpage],
             'languages':[favorites,language,picker],
             'documents':[rotate,lambda:pages(False),lambda:pages(True),invalid]}

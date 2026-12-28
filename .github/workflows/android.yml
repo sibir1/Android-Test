@@ -2,7 +2,7 @@ name: Android 14 UI
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/android.yml', 'ci/ui.py', 'ci/extended.py', 'builds/pdf-2.2.3/**']
+    paths: ['.github/workflows/android.yml', 'ci/ui.py', 'ci/extended.py', 'builds/pdf-2.2.5/**']
   workflow_dispatch:
     inputs:
       suite:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ${{ fromJSON((github.event_name == 'push' || inputs.suite == 'pdf') && '["smoke","marks","reader","languages","documents"]' || '["smoke"]') }}
+        group: ${{ fromJSON((github.event_name == 'push' || inputs.suite == 'pdf') && '["smoke","marks","reader","languages","documents","extras"]' || '["smoke"]') }}
     timeout-minutes: 22
     env:
       GROUP: ${{ matrix.group }}
@@ -51,11 +51,11 @@ jobs:
           echo "Android 14 Settings UI OK" >> "$GITHUB_STEP_SUMMARY"
           if [ "$GROUP" != smoke ]; then python3 ci/extended.py; elif [ "$SUITE" != settings ]; then python3 ci/run.py; fi
           SH
-      - name: Verify PDF Reader debug 2.2.3
+      - name: Verify PDF Reader debug 2.2.5
         if: env.SUITE == 'pdf'
         run: |
-          cat builds/pdf-2.2.3/part-* > app.apk
-          echo '2c18d127c4fa1da17f769b6e09351d6e4acf545a90c9031b9ba17105e06a5314  app.apk' | sha256sum -c -
+          cat builds/pdf-2.2.5/part-* > app.apk
+          echo 'a77e110e8f06477ad149af6f97dcebfff332c2781d9b2918fded0926b799d03c  app.apk' | sha256sum -c -
       - name: Retrieve verified APK
         if: env.SUITE == 'apk'
         env:
