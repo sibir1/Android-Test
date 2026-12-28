@@ -160,6 +160,10 @@ def turn():
             w,h=size()
             assert (w>h)==bool(i)
             check(label,'pageCounter','2 / 3')
+            if i == 1:
+                shell('input','swipe',w//2,int(h*.60),w//2,int(h*.30),750)
+                time.sleep(1)
+                capture('landscape-scrolled')
     finally:
         shell('wm','user-rotation','lock',0)
 def reading():
