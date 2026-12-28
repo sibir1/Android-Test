@@ -137,7 +137,9 @@ def _():
 def _():
     log(adb('root').strip()); time.sleep(5); adb('wait-for-device'); sh('settings put global auto_time 0'); sh('settings put global auto_time_zone 0'); log('before',sh('date').strip())
     for i in range(14):
-        now=int(sh('date +%s').strip()); sh(f'date @{now+900}'); sh('am broadcast -a android.intent.action.TIME_SET'); time.sleep(4)
+        now=int(sh('date +%s').strip()); r=sh(f'date @{now+900}').strip(); n2=int(sh('date +%s').strip())
+        if n2<now+600: r+=' | '+sh(f'cmd alarm set-time {(now+900)*1000}').strip(); n2=int(sh('date +%s').strip())
+        log(f'  step {i}: clock {time.strftime("%H:%M",time.gmtime(n2))} UTC', r[:80]); sh('am broadcast -a android.intent.action.TIME_SET'); time.sleep(4)
         nt=[l.strip() for l in sh('dumpsys notification --noredact').splitlines()]
         k=[i for i,l in enumerate(nt) if 'NotificationRecord' in l and PKG in l]
         if k: log('fired at',sh('date').strip(),[l for l in nt[k[0]:k[0]+90] if re.match(r'android\.(title|text)|channel',l)][:6]); sh('cmd statusbar expand-notifications'); time.sleep(2); return True
@@ -175,10 +177,10 @@ def _():
 def _():
     sh(f'am force-stop {PKG}'); start()
     for _ in range(3): sh('input keyevent 4'); time.sleep(1)
-    r=front(); log('in front after 3x back:',r); log(start()); return has('Журнал')
+    r=front(); log('in front after 3x back:',r); log(start()); time.sleep(2); ok=has('Журнал'); log('visible after reopen:',[x['t'] or x['d'] for x in nodes() if (x['t'] or x['d'])][:25]); return ok
 @step('monkey 3000')
 def _():
-    r=sh(f'monkey -p {PKG} --pct-syskeys 0 --pct-appswitch 0 --throttle 60 -s 7 --ignore-security-exceptions 3000',t=420); log(r[-400:]); return 'CRASH' not in r and 'ANR' not in r
+    r=sh(f'monkey -v -p {PKG} --pct-syskeys 0 --pct-appswitch 0 --throttle 60 -s 7 --ignore-security-exceptions 3000',t=420); log(r[-600:]); return 'Events injected' in r and 'CRASH' not in r and 'ANR' not in r
 lc=adb('logcat','-d','-v','time',t=60); open(f'{OUT}/logcat.txt','w').write(lc[-6000000:])
 log('\n### crashes'); L=lc.splitlines()
 for i,l in enumerate(L):
