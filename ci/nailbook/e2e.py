@@ -89,15 +89,28 @@ def toastt():
 def edits(): return [x for x in nodes() if x['c']=='EditText']
 def field(pat):
     c=[x for x in edits() if re.search(pat,x['t']+x['h'])]; return c[0] if c else None
-def settext(pat,text):
-    c=field(pat); assert c, f'field {pat} not found'; tapxy(c['b']); sh("input text '"+text.replace(' ','%s')+"'"); time.sleep(.6); hidekb()
+def addrbox(i=1):
+    # address block: label, city, street, house, apt, notes (EditTexts without id below the "Добавить" button)
+    ns=nodes(); a=[x for x in ns if x['id']=='cfAddA']; y=a[0]['b'][3] if a else 0
+    e=[x for x in ns if x['c']=='EditText' and not x['id'] and x['b'][1]>=y and x['b'][3]>x['b'][1]]
+    return e[i] if len(e)>i else None
+def settext(i,text):
+    c=addrbox(i)
+    if not c: sh('input swipe 540 1700 540 1100 300'); time.sleep(1); c=addrbox(i)
+    assert c, f'address field {i} not found'; tapxy(c['b']); sh("input text '"+text.replace(' ','%s')+"'"); time.sleep(.6); hidekb()
+def field(i=1):
+    return addrbox(i)
 def tabs(t): tap(f'^{t}$'); time.sleep(1.2)
 def home():
-    for _ in range(4):
-        if find('^Журнал$') and not find(None,id='mOk') and not find(None,id='cfSave') and not find(None,id='jSave'): return
-        if find(None,id='mNo'): tap(id='mNo',wait=2,must=False); continue
+    for _ in range(8):
+        hidekb()
+        if find(None,id='mNo'):
+            if find('^Не сохранять$'): tap(id='mOk',wait=2,must=False)
+            else: tap(id='mNo',wait=2,must=False)
+            continue
+        if not find(None,id='scrBack') and find('^Журнал$'): return
         sh('input keyevent 4'); time.sleep(1.2)
-        if find(None,id='mOk') and find('^Не сохранять$'): tap(id='mOk',wait=2,must=False)
+        if not front(): start()
 def devnow():
     return int(sh('date +%s').strip())
 TZ=sh('date +%z').strip(); log('device TZ',TZ,sh('getprop persist.sys.timezone').strip())
@@ -126,14 +139,14 @@ def _():
     tabs('Клиенты'); tap('Новый клиент'); typ('cfName','Test Client'); typ('cfPhone','0521112233'); hidekb()
     if find(None,id='cfBdD'): typ('cfBdD',time.strftime('%d',TOM)); typ('cfBdM',time.strftime('%m',TOM)); hidekb()
     else: log('no birthday fields')
-    settext('Город|Улица','Haifa'); shot('client_filled')
+    settext(1,'Haifa'); shot('client_filled')
     tapto(None,lambda:not find(None,id='cfSave'),id='cfSave'); time.sleep(1); tap('Test Client'); time.sleep(1); return has('Haifa')
 @step('duplicate phone: Cancel keeps address')
 def _():
-    home(); tabs('Клиенты'); tap('Новый клиент'); typ('cfName','Dup Client'); typ('cfPhone','0521112233'); hidekb(); settext('Город|Улица','Herzl'); tap(id='cfSave'); time.sleep(1.5)
+    home(); tabs('Клиенты'); tap('Новый клиент'); typ('cfName','Dup Client'); typ('cfPhone','0521112233'); hidekb(); settext(1,'Herzl'); tap(id='cfSave'); time.sleep(1.5)
     q=has('Похожий клиент',4); shot('dup_dialog'); log('dup dialog:',q)
     if q: tap(id='mNo')
-    time.sleep(1); f=field('Город|Улица'); v=f['t'] if f else None; log('address field after Cancel:',repr(v)); shot('dup_after_cancel')
+    time.sleep(1); f=field(1); v=f['t'] if f else None; log('address field after Cancel:',repr(v)); shot('dup_after_cancel')
     home(); return q and v=='Herzl'
 @step('second client')
 def _():
