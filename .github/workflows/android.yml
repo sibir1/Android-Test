@@ -2,7 +2,7 @@ name: Android 14 UI
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/android.yml', 'ci/ui.py', 'ci/extended.py', 'builds/pdf-2.2.5/**']
+    paths: ['.github/workflows/android.yml', 'ci/ui.py', 'ci/extended.py', 'builds/pdf-2.2.6/**']
   workflow_dispatch:
     inputs:
       suite:
@@ -51,11 +51,11 @@ jobs:
           echo "Android 14 Settings UI OK" >> "$GITHUB_STEP_SUMMARY"
           if [ "$GROUP" != smoke ]; then python3 ci/extended.py; elif [ "$SUITE" != settings ]; then python3 ci/run.py; fi
           SH
-      - name: Verify PDF Reader debug 2.2.5
+      - name: Verify PDF Reader debug 2.2.6
         if: env.SUITE == 'pdf'
         run: |
-          cat builds/pdf-2.2.5/part-* > app.apk
-          echo 'a77e110e8f06477ad149af6f97dcebfff332c2781d9b2918fded0926b799d03c  app.apk' | sha256sum -c -
+          cat builds/pdf-2.2.6/part-* > app.apk
+          echo 'ead792d9502e4f873c001d2539d838d89a913800b41093551331b88c8cbeb8e7  app.apk' | sha256sum -c -
       - name: Retrieve verified APK
         if: env.SUITE == 'apk'
         env:
