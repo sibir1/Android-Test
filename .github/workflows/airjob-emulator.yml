@@ -1,10 +1,9 @@
 name: AirJob Android emulator
-# Builds the debug APK from the PRIVATE repo sibir1/Airjob at run time and tests it.
-# Sources are never committed here and never uploaded as artifacts; the APK is not uploaded either.
+# Tests the owner's debug APK from builds/airjob (no sources here). The APK is not put in artifacts.
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/airjob-emulator.yml', 'ci/airjob/**']
+    paths: ['.github/workflows/airjob-emulator.yml', 'ci/airjob/**', 'builds/airjob/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,32 +19,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check access to private sources
-        env:
-          AIRJOB_TOKEN: ${{ secrets.AIRJOB_TOKEN }}
+      - name: Join supplied debug APK and check SHA-256
         run: |
           mkdir -p results
-          if [ -z "$AIRJOB_TOKEN" ]; then echo "Secret AIRJOB_TOKEN is not set" | tee results/report.md; exit 1; fi
-      - name: Check out private AirJob sources (not saved here)
-        uses: actions/checkout@v4
-        with:
-          repository: sibir1/Airjob
-          token: ${{ secrets.AIRJOB_TOKEN }}
-          path: airjob-src
-          persist-credentials: false
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - name: Build debug APK (log kept private, only errors shown)
-        working-directory: airjob-src/android
-        run: |
-          if ! bash gradlew --no-daemon -q assembleDebug > "$RUNNER_TEMP/build.log" 2>&1; then
-            grep -E '^(e: |FAILURE|\* What went wrong|> )' "$RUNNER_TEMP/build.log" | head -40
-            echo "Build failed" > "$GITHUB_WORKSPACE/results/report.md"; exit 1
-          fi
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app.apk"
-          cd "$GITHUB_WORKSPACE" && rm -rf airjob-src
+          cat builds/airjob/part-* > app.apk
+          echo "$(cat builds/airjob/SHA256)  app.apk" | sha256sum -c -
       - name: Verify APK and SHA-256
         run: |
           sha256sum app.apk | tee results/sha256.txt
