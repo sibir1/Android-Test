@@ -26,7 +26,7 @@ def viewer():
 def files(folder):
     return shell('run-as',PKG,'find',folder,'-type','f').decode().splitlines()
 def read(p):
-    return adb('exec-out','run-as',PKG,'cat',shlex.quote(p))
+    return adb('shell','-T','run-as',PKG,'cat',shlex.quote(p))
 def marks():
     return [m for p in files('files/marks') if p.endswith('.json') for m in json.loads(read(p))]
 def verify(label,kind,text=None,present=True):
@@ -39,12 +39,19 @@ def verify(label,kind,text=None,present=True):
     raise AssertionError((kind,text,present,[(m['type'],m['text']) for m in data]))
 def result(label):
     find('', 'The new file is ready')
-    docs=[p for p in files('cache') if p.endswith('.pdf')]
-    assert docs,files('cache')[:20]
-    for p in docs:
-        b=read(p)
+    import io, tarfile
+    suffix={'29-marked':'with marks','57-rotated':'rotated','58-extracted':'pages','59-deleted':'edited'}[label]
+    paths=[p for p in files('cache/share') if p.endswith(suffix+'.pdf')]
+    assert paths,files('cache/share')
+    try:
+        b=read(paths[-1])
         assert b.startswith(b'%PDF')
-        (OUT/(label+'-'+p.split('/')[-1])).write_bytes(b)
+    except Exception:
+        raw=adb('exec-out','run-as',PKG,'tar','-cf','-','cache/share')
+        with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
+            b=tar.extractfile(paths[-1]).read()
+    assert b.startswith(b'%PDF'),b[:40]
+    (OUT/(label+'-'+suffix+'.pdf')).write_bytes(b)
     snap(label)
     tap('button3')
 def word(s):
@@ -207,11 +214,11 @@ def favorites():
     time.sleep(2)
     home()
     tap(value='Favorites')
-    check('48-favorite','title','demo.pdf')
+    check('48-favorite','title','demo')
     tap('star')
     check('49-unstar','emptyTitle','No favorites yet')
     tap(value='Recent')
-    tap('title','demo.pdf')
+    tap('title','demo')
     check('50-recent-open','pageCounter')
 def language():
     home()
