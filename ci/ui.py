@@ -35,6 +35,8 @@ def find(key, value=None):
             if key and rid != key: continue
             if value and value.casefold() not in labels: continue
             if n.get('enabled') == 'true': return n
+    if (OUT/'last.xml').exists() and os.getenv('SUITE')=='pdf':
+        print([(n.get('resource-id','').split('/')[-1],n.get('text','')[:60],n.get('content-desc','')[:60]) for n in ET.parse(OUT/'last.xml').iter('node') if n.get('package')==PKG][:60],flush=True)
     raise AssertionError((key,value))
 def tap(key='', value=None):
     node = find(key,value)

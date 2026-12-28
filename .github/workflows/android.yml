@@ -2,7 +2,7 @@ name: Android 14 UI
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/android.yml']
+    paths: ['.github/workflows/android.yml', 'ci/ui.py', 'builds/pdf-2.2.3/**']
   workflow_dispatch:
     inputs:
       suite:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
-      SUITE: ${{ inputs.suite || 'settings' }}
+      SUITE: ${{ inputs.suite || 'pdf' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,8 +46,13 @@ jobs:
           echo "Android 14 Settings UI OK" >> "$GITHUB_STEP_SUMMARY"
           if [ "$SUITE" != settings ]; then python3 ci/run.py; fi
           SH
+      - name: Verify PDF Reader debug 2.2.3
+        if: env.SUITE == 'pdf'
+        run: |
+          cat builds/pdf-2.2.3/part-* > app.apk
+          echo '2c18d127c4fa1da17f769b6e09351d6e4acf545a90c9031b9ba17105e06a5314  app.apk' | sha256sum -c -
       - name: Retrieve verified APK
-        if: env.SUITE != 'settings'
+        if: env.SUITE == 'apk'
         env:
           APK_URL: ${{ secrets.APK_URL }}
           APK_SHA256: ${{ secrets.APK_SHA256 }}
@@ -71,4 +76,4 @@ jobs:
             results/settings.xml
             results/abis.txt
             results/report.md
-          retention-days: 1
+          retention-days: 3
