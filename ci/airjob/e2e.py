@@ -173,10 +173,13 @@ def _():
 @step('large font')
 def _():
     def tabh():
-        r=find('^Журнал$'); return (r[0]['b'][3]-r[0]['b'][1]) if r else 0
+        # height of the month row title in the calendar body (text, so it grows with the font; tab buttons have a fixed height)
+        r=[x for x in nodes() if re.match(r'^\S+ \d{4}$', x['t'] or '') and x['b'][1] > 250]
+        return max((x['b'][3]-x['b'][1]) for x in r) if r else 0
+    def head(): return [x['t'] for x in nodes() if x['b'][1] < 250 and re.search(r'\d{4}', x['t'] or '')]
     sh(f'am force-stop {PKG}'); start(); time.sleep(2); h1=tabh()
-    sh('settings put system font_scale 1.3'); sh(f'am force-stop {PKG}'); start(); time.sleep(2); h2=tabh(); shot('font_cal'); tap('^Ещё$'); time.sleep(1.5); shot('font_more'); sh('settings put system font_scale 1.0')
-    log(f'tab label height: font 1.0 -> {h1}px, font 1.3 -> {h2}px'); return alive() and h1 > 0 and h2 > h1
+    sh('settings put system font_scale 1.3'); sh(f'am force-stop {PKG}'); start(); time.sleep(2); h2=tabh(); log('header at 1.3:', head()); shot('font_cal'); tap('^Ещё$'); time.sleep(1.5); shot('font_more'); sh('settings put system font_scale 1.0')
+    log(f'month title height: font 1.0 -> {h1}px, font 1.3 -> {h2}px'); return alive() and h1 > 0 and h2 > h1
 @step('rotation')
 def _():
     sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); time.sleep(3); shot('land'); sh('settings put system user_rotation 0'); time.sleep(2); return alive() and front()

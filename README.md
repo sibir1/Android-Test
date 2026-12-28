@@ -18,4 +18,4 @@
 
 ## AirJob
 
-Workflow «AirJob Android emulator» берёт debug APK владельца из builds/airjob (сейчас 0.6.34), сверяет SHA-256 из builds/airjob/SHA256, ставит на Android 14 (API 34, x86_64, Pixel 6) и проходит сценарии ci/airjob/e2e.py со скриншотом после каждого шага. Исходников AirJob здесь нет. В артефакте только report.md, журнал, снимки и SHA-256, без APK. Запускается при изменении этих файлов в main или вручную.
+Workflow «AirJob Android emulator» берёт debug APK владельца из builds/airjob (сейчас 0.6.35), сверяет SHA-256 из builds/airjob/SHA256, ставит на Android 14 (API 34, x86_64, Pixel 6) и проходит сценарии ci/airjob/e2e.py со скриншотом после каждого шага. Исходников AirJob здесь нет. В артефакте только report.md, журнал, снимки и SHA-256, без APK. Запускается при изменении этих файлов в main или вручную.
