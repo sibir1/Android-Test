@@ -1,0 +1,145 @@
+API 34 14 webview ['Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)']
+
+### install
+Performing Streamed Install
+Success
+   -> OK
+
+### first launch
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '4739')]
+permission dialog on launch: False
+   -> OK
+
+### onboarding
+tap ^Далее: worked on try 1
+tap ^Далее: worked on try 1
+tap ^Готово: worked on try 1
+permission dialog: False
+   -> OK
+
+### bug address lost
+[('cfName', 'Bug Client', '', [28, 516, 1052, 645]), ('cfPhone', '', '', [28, 721, 1052, 849]), ('', '', '', [65, 973, 892, 1086]), ('', '', '', [65, 1104, 1018, 1233]), ('', '', '', [65, 1251, 1018, 1380]), ('', '', '', [65, 1398, 532, 1511]), ('', '', '', [548, 1398, 1018, 1511]), ('', '', '', [65, 1529, 1018, 1642]), ('cfTag', '', '', [28, 1944, 1052, 2060]), ('cfNotes', '', '', [28, 2133, 1052, 2339])]
+tap cfSave: worked on try 1
+address kept after empty save: True
+   -> OK
+
+### new client
+tap cfSave: worked on try 1
+   -> OK
+
+### native date picker
+   -> OK
+
+### new job with reminder
+dialog allow: True
+ALARMS ['28.12 20:30 UTC RTC_WAKEUP #18: Alarm{bfd3d95 type 0 origWhen 1798489800000 ']
+   -> OK
+
+### restart keeps data
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '2032')]
+   -> OK
+
+### reboot keeps alarm
+ALARMS after boot ['28.12 20:30 UTC RTC_WAKEUP #18: Alarm{cae7563 type 0 origWhen 1798489800000 ']
+   -> OK
+
+### reminder fires
+restarting adbd as root
+before Mon Dec 28 18:20:56 UTC 2026
+  step 0: clock 18:35 UTC Mon Dec 28 18:35:56 UTC 2026
+  step 1: clock 18:51 UTC Mon Dec 28 18:51:00 UTC 2026
+  step 2: clock 19:06 UTC Mon Dec 28 19:06:04 UTC 2026
+  step 3: clock 19:21 UTC Mon Dec 28 19:21:08 UTC 2026
+  step 4: clock 19:36 UTC Mon Dec 28 19:36:12 UTC 2026
+  step 5: clock 19:51 UTC Mon Dec 28 19:51:16 UTC 2026
+  step 6: clock 20:06 UTC Mon Dec 28 20:06:20 UTC 2026
+  step 7: clock 20:21 UTC Mon Dec 28 20:21:24 UTC 2026
+  step 8: clock 20:36 UTC Mon Dec 28 20:36:28 UTC 2026
+fired at Mon Dec 28 20:36:32 UTC 2026 ['android.title=String (21:30 · Установка кондиционера · Test Client)', 'android.text=String ()', 'android.title=String (AirJob)', 'android.text=String (Предстоящий выезд)']
+   -> OK
+
+### open from notification
+tapped True
+   -> OK
+
+### screens
+   -> OK
+
+### stats average per day
+stats numbers: ['1', '1', '< 0,1', '0', '1', '0', '0', '0', '0', '0', '6', '0']
+   -> OK
+
+### month view
+   -> OK
+
+### pro without play
+   -> OK
+
+### phone calendar
+   -> OK
+
+### dark theme
+   -> OK
+
+### large font
+header at 1.3: ['Дек. 2026']
+month title height: font 1.0 -> 0px, font 1.3 -> 0px
+   -> FAIL
+
+### rotation
+   -> OK
+
+### back exits cleanly
+in front after 3x back: False
+[('Status', 'ok'), ('LaunchState', 'WARM'), ('TotalTime', '782')]
+visible after reopen: ['AirJob', 'Декабрь 2026', 'Месяц', 'Неделя', 'День', 'Сегодня', 'Декабрь 2026', '1 выезд(ов)', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС', '30', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+   -> OK
+
+### monkey 3000
+t-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--throttle"
+ arg: "60"
+ arg: "-s"
+ arg: "7"
+ arg: "--ignore-security-exceptions"
+ arg: "3000"
+data="com.denisairtech.airmaster"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=4 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=6 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--throttle" mCurArgData="null" mNextArg=8 argwas="--throttle" nextarg="60"
+data="60"
+data="7"
+arg="--ignore-security-exceptions" mCurArgData="null" mNextArg=12 argwas="--ignore-security-exceptions" nextarg="3000"
+
+   -> OK
+
+### crashes
+### js console
+
+### SUMMARY
+OK   install 
+OK   first launch 
+OK   onboarding 
+OK   bug address lost 
+OK   new client 
+OK   native date picker 
+OK   new job with reminder 
+OK   restart keeps data 
+OK   reboot keeps alarm 
+OK   reminder fires 
+OK   open from notification 
+OK   screens 
+OK   stats average per day 
+OK   month view 
+OK   pro without play 
+OK   phone calendar 
+OK   dark theme 
+FAIL large font 
+OK   rotation 
+OK   back exits cleanly 
+OK   monkey 3000 

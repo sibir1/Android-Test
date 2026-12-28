@@ -1,0 +1,5 @@
+package: name='com.denisairtech.airmaster' versionCode='80' versionName='0.6.35' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+application-label:'AirJob'
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 49e1e685ca60167aa3109e074ee69e89ea131830b21aab5655fc5874f4e7630d
