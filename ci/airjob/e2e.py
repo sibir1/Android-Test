@@ -152,6 +152,9 @@ def _():
     sh('cmd statusbar collapse'); sh(f'am force-stop {PKG}'); start()
     for t in ['Сервис','Статистика','Ещё','Журнал']: tap(f'^{t}$'); shot('tab_'+{'Сервис':'service','Статистика':'stats','Ещё':'more','Журнал':'cal'}[t])
     return alive()
+@step('stats average per day')
+def _():
+    tap('^Статистика$'); time.sleep(1.5); v=[x['t'] for x in nodes() if re.match(r'^<?\s?\d', x['t'] or '')][:12]; log('stats numbers:',v); return has(r'^<\s?0[,.]1$',4)
 @step('month view')
 def _():
     tap('^Журнал$'); tap('^Месяц$'); time.sleep(2); shot('month_top'); dump('month')
@@ -169,7 +172,11 @@ def _():
     sh('cmd uimode night yes'); time.sleep(3); sh(f'am force-stop {PKG}'); start(); shot('dark'); sh('cmd uimode night no'); time.sleep(2); return alive()
 @step('large font')
 def _():
-    sh('settings put system font_scale 1.3'); sh(f'am force-stop {PKG}'); start(); shot('font_cal'); tap('^Ещё$'); shot('font_more'); sh('settings put system font_scale 1.0'); return alive()
+    def tabh():
+        r=find('^Журнал$'); return (r[0]['b'][3]-r[0]['b'][1]) if r else 0
+    sh(f'am force-stop {PKG}'); start(); time.sleep(2); h1=tabh()
+    sh('settings put system font_scale 1.3'); sh(f'am force-stop {PKG}'); start(); time.sleep(2); h2=tabh(); shot('font_cal'); tap('^Ещё$'); time.sleep(1.5); shot('font_more'); sh('settings put system font_scale 1.0')
+    log(f'tab label height: font 1.0 -> {h1}px, font 1.3 -> {h2}px'); return alive() and h1 > 0 and h2 > h1
 @step('rotation')
 def _():
     sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); time.sleep(3); shot('land'); sh('settings put system user_rotation 0'); time.sleep(2); return alive() and front()
