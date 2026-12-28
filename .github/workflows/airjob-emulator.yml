@@ -1,0 +1,83 @@
+name: AirJob Android emulator
+# Builds the debug APK from the PRIVATE repo sibir1/Airjob at run time and tests it.
+# Sources are never committed here and never uploaded as artifacts; the APK is not uploaded either.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/airjob-emulator.yml', 'ci/airjob/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: airjob-emulator
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.repository == 'sibir1/Android-Test' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check access to private sources
+        env:
+          AIRJOB_TOKEN: ${{ secrets.AIRJOB_TOKEN }}
+        run: |
+          mkdir -p results
+          if [ -z "$AIRJOB_TOKEN" ]; then echo "Secret AIRJOB_TOKEN is not set" | tee results/report.md; exit 1; fi
+      - name: Check out private AirJob sources (not saved here)
+        uses: actions/checkout@v4
+        with:
+          repository: sibir1/Airjob
+          token: ${{ secrets.AIRJOB_TOKEN }}
+          path: airjob-src
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build debug APK (log kept private, only errors shown)
+        working-directory: airjob-src/android
+        run: |
+          if ! bash gradlew --no-daemon -q assembleDebug > "$RUNNER_TEMP/build.log" 2>&1; then
+            grep -E '^(e: |FAILURE|\* What went wrong|> )' "$RUNNER_TEMP/build.log" | head -40
+            echo "Build failed" > "$GITHUB_WORKSPACE/results/report.md"; exit 1
+          fi
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app.apk"
+          cd "$GITHUB_WORKSPACE" && rm -rf airjob-src
+      - name: Verify APK and SHA-256
+        run: |
+          sha256sum app.apk | tee results/sha256.txt
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/aapt2" dump badging app.apk | grep -E '^(package|sdkVersion|targetSdkVersion|application-label:)' > results/badging.txt
+          grep "package: name='com.denisairtech.airmaster'" results/badging.txt
+          "$BT/apksigner" verify --print-certs app.apk | grep -E 'Signer #1 certificate DN' >> results/badging.txt
+          echo "APK SHA-256: $(cut -d' ' -f1 results/sha256.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare KVM
+        run: |
+          test -c /dev/kvm
+          sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+      - name: Run Android 14 UI tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 ci/airjob/e2e.py 34 app.apk
+      - name: Summary
+        if: always()
+        run: test -f results/report.md && cat results/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Save report and screenshots (no APK, no sources)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: airjob-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/*.png
+            results/*.txt
+            results/*.md
+          retention-days: 7
