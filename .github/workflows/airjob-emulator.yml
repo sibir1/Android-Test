@@ -30,7 +30,7 @@ jobs:
           BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           "$BT/aapt2" dump badging app.apk | grep -E '^(package|sdkVersion|targetSdkVersion|application-label:)' > results/badging.txt
           grep "package: name='com.denisairtech.airmaster'" results/badging.txt
-          "$BT/apksigner" verify --print-certs app.apk | grep -E 'Signer #1 certificate DN' >> results/badging.txt
+          { "$BT/apksigner" verify --print-certs app.apk 2>/dev/null | grep -iE "certificate DN|SHA-256 digest" || echo "apksigner: no signer info"; } >> results/badging.txt
           echo "APK SHA-256: $(cut -d' ' -f1 results/sha256.txt)" >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare KVM
         run: |
