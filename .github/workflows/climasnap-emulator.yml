@@ -1,0 +1,54 @@
+name: ClimaSnap Android emulator
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/climasnap-emulator.yml', 'ci/climasnap/**', 'builds/climasnap-3.8.16/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'sibir1/Android-Test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [core, regression]
+    env:
+      SUITE: ${{ matrix.suite }}
+      PKG: com.denisairtech.climasnap.test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exactly the supplied debug APK
+        run: |
+          mkdir -p results
+          cat builds/climasnap-3.8.16/part-* > app.apk
+          echo '4cd17cfa4b7f9f0b83dd776c49b60cfcda90b3ebcfd5874c783fa16a9ebc38b7  app.apk' | sha256sum -c -
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/aapt2" dump badging app.apk > results/badging.txt
+          grep -E "package: name='com.denisairtech.climasnap.test' versionCode='154' versionName='3.8.16'" results/badging.txt
+      - name: Prepare KVM
+        run: |
+          test -c /dev/kvm
+          sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+      - name: Run actual Android 14 device tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash ci/climasnap/run.sh
+      - name: Save evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climasnap-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 3
