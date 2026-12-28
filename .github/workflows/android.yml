@@ -1,0 +1,74 @@
+name: Android 14 UI
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/android.yml']
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        description: 'Test on clean emulator (reports are public)'
+        options: [settings, apk, pdf]
+        default: settings
+        required: true
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sibir1/Android-Test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      SUITE: ${{ inputs.suite || 'settings' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare emulator
+        run: |
+          test -c /dev/kvm
+          sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+          mkdir -p results
+          cat > "$RUNNER_TEMP/test-device.sh" <<'SH'
+          set -eu
+          adb shell getprop ro.product.cpu.abilist | tee results/abis.txt
+          adb shell getprop ro.build.version.sdk | tr -d '\r' | grep -x 34
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell am start -W -a android.settings.SETTINGS
+          sleep 2
+          adb shell dumpsys activity activities | grep -E '(topResumedActivity|mResumedActivity).*com.android.settings'
+          adb shell uiautomator dump /sdcard/window.xml
+          adb exec-out cat /sdcard/window.xml > results/settings.xml
+          grep -q 'package="com.android.settings"' results/settings.xml
+          adb exec-out screencap -p > results/settings.png
+          python3 -c 'from pathlib import Path; assert Path("results/settings.png").read_bytes().startswith(b"\x89PNG")'
+          echo "Android 14 Settings UI OK" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SUITE" != settings ]; then python3 ci/run.py; fi
+          SH
+      - name: Retrieve verified APK
+        if: env.SUITE != 'settings'
+        env:
+          APK_URL: ${{ secrets.APK_URL }}
+          APK_SHA256: ${{ secrets.APK_SHA256 }}
+        run: python3 ci/download.py
+      - name: Boot Android 14 and verify UI
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash "$RUNNER_TEMP/test-device.sh"
+      - name: Save test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/*.png
+            results/settings.xml
+            results/abis.txt
+            results/report.md
+          retention-days: 1
