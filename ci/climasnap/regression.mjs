@@ -37,7 +37,7 @@ const ok = (name, c, info) => {
 async function freshBoot(lang = 'ru', setupJs = '') {
   await send('Page.navigate', { url: BASE });
   await sleep(1000);
-  await ev('localStorage.clear();localStorage.setItem("cs_app_lang",' + JSON.stringify(lang) + ');localStorage.setItem("cs_lang",' + JSON.stringify(lang) + ');' + setupJs + ';1');
+  await ev('localStorage.clear();localStorage.setItem("cs_first_rs","1");localStorage.setItem("cs_app_lang",' + JSON.stringify(lang) + ');localStorage.setItem("cs_lang",' + JSON.stringify(lang) + ');' + setupJs + ';1');
   errors.length = 0;
   await send('Page.reload', { ignoreCache: true });
   await sleep(2600);
