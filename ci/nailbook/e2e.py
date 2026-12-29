@@ -234,12 +234,29 @@ def _():
     log('alarms now',alarms()); return False
 @step('open from notification')
 def _():
-    r=tap('Test Client|День рождения',wait=5,must=False); log('tapped',r); time.sleep(5); return front() and has('Test Client')
+    r=tap('Test Client|День рождения',wait=5,must=False); log('tapped',r); time.sleep(4)
+    sh('cmd statusbar collapse'); time.sleep(3)   # the heads-up banner covered the screen during the check (false FAIL in 0.1.32 run)
+    ok=False
+    for _ in range(5):
+        ok=front() and has('Поздравить в WhatsApp|Открыть клиента',2) and has('Test Client',2)
+        if ok: break
+        sh('cmd statusbar collapse'); time.sleep(2)
+    log('birthday screen after tap:',ok); return ok
 @step('cancel appointment (Запись отменена)')
 def _():
     sh('cmd statusbar collapse'); sh(f'am force-stop {PKG}'); start(); openclient('Anna Second'); time.sleep(1); tap('^Новая запись$'); time.sleep(1.5); tap(id='jSave'); time.sleep(2)
     if find('Всё равно'): tap('Всё равно')
     home(); tabs('Журнал'); tap('^День$'); time.sleep(1.5); tap('Anna Second'); time.sleep(2); tap(id='jdCancel'); time.sleep(1.5); shot('cancel_dialog'); tap(id='mOk'); time.sleep(2); shot('cancelled'); return has('Отменено',5)
+@step('stats: average per day not 0 (0.1.33)')
+def _():
+    home(); tabs('Статистика'); time.sleep(1.5); tap('^Месяц$',wait=3,must=False); time.sleep(1.5); shot('stats_month')
+    v=[x['t'] for x in nodes() if re.match(r'^<?\s?\d',x['t'] or '')][:10]; log('stats numbers:',v); return has(r'^<\s?0[,.]1$',4)
+@step('client search cleared after tab switch (0.1.33)')
+def _():
+    home(); tabs('Клиенты'); q=find(None,id='cq'); tapxy(q[0]['b']); sh("input text 'Anna'"); time.sleep(1.5); hidekb()
+    n1=[x['t'] for x in nodes() if x['t'].startswith('Клиентов')]; tabs('Журнал'); tabs('Клиенты'); time.sleep(1)
+    q=find(None,id='cq'); qt=q[0]['t'] if q else None; n2=[x['t'] for x in nodes() if x['t'].startswith('Клиентов')]; shot('search_after_switch')
+    log('with search:',n1,'after switching tabs:',n2,'search box:',repr(qt)); return n2==['Клиентов: 2'] and not qt
 @step('tabs and views')
 def _():
     home()
