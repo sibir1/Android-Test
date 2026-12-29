@@ -139,19 +139,24 @@ def allow():
 def start():
     r=sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(6); return re.findall(r'(LaunchState|TotalTime|Status): (\S+)',r)
 def restart(): sh(f'am force-stop {PKG}'); return start()
+MENU='^(Меню|Menu|תפריט)$'
+def menubtn(): return find(MENU,cls='Button')
+def drawer_open(): return bool(find(MENU,cls='View'))   # <nav aria-label="Меню">
 def reset():
-    """close sheets/pages/paywall until the header menu button shows; restart if it never does"""
-    for _ in range(4):
-        if find('^(Меню|Menu|תפריט)$') or find('^(Меню|Menu|תפריט)$'): return
-        top()
-        if find('^(Меню|Menu|תפריט)$'): return
+    """close drawer/sheets/pages/paywall until the header menu button shows; restart if it never does"""
+    for _ in range(5):
+        if menubtn() and not drawer_open(): return
+        if not drawer_open():
+            top()
+            if menubtn(): return
         sh('input keyevent 4'); time.sleep(1.5)
         if not front(): start()
     log('reset: restart'); restart()
 def menu():
-    reset()
-    if not tap('^(Меню|Menu|תפריט)$',wait=3,must=False): top(); tap('^(Меню|Menu|תפריט)$')
-    time.sleep(1)
+    reset(); b=menubtn()
+    if not b: raise AssertionError('menu button not found')
+    tapxy(b[0]['b']); time.sleep(1)
+    if not drawer_open(): raise AssertionError('drawer did not open')
 def go(tab):  # drawer navigation: Главная / Стакан / История / Профиль
     menu(); tap(tab+'$'); time.sleep(1.5)
 def drunk():
@@ -233,9 +238,9 @@ def _():
     stap('К трекеру'); time.sleep(3); log('permission dialog:',allow()); return has('Привет',8) and has('Denis',3)
 @step('home: menu button stays visible when scrolled')
 def _():
-    top(); a=bool(find('^(Меню|Menu)$')); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); sy=(WV.get('last') or {}).get('sy'); b=bool(find('^(Меню|Menu)$')); sy=(WV.get('last') or {}).get('sy'); shot('home_scrolled')
+    top(); a=bool(menubtn()); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); b=bool(menubtn()); sy=(WV.get('last') or {}).get('sy'); shot('home_scrolled')
     log('menu visible at top:',a,'after scroll:',b,'scrollY',sy); top()
-    go('Профиль'); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); c=bool(find('^(Меню|Menu)$')); shot('profile_scrolled'); log('profile tab: menu visible after scroll:',c); go('Главная'); top(); return a and b
+    go('Профиль'); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); c=bool(menubtn()); shot('profile_scrolled'); log('profile tab: menu visible after scroll:',c); go('Главная'); top(); return a and b
 @step('drink 250 and +100')
 def _():
     top(); d0=drunk(); tap(r'^💧\s*Выпить'); time.sleep(2); d1=drunk(); tap('100\\s?мл$'); time.sleep(2); d2=drunk(); log('drunk:',d0,d1,d2); return d0==0 and d1==250 and d2==350
@@ -258,7 +263,7 @@ def _():
     go('История'); time.sleep(2); t=texts(); log(t[:40]); return has('История 7 дней',5) or has('ВСЕ ЗАПИСИ',3)
 @step('profile tab')
 def _():
-    go('Профиль'); time.sleep(2); log(texts()[:40]); n1=has('Denis',4); return shas('80 кг') and n1
+    go('Профиль'); time.sleep(2); log(texts()[:40]); return shas('80 кг') and has('Denis',2)
 @step('paywall without Play')
 def _():
     menu(); stap('AquaBalance PRO|PRO'); time.sleep(3); shot('paywall'); dump('paywall'); log(texts()[:40])
@@ -289,7 +294,7 @@ def _():
     sh('input keyevent 4'); time.sleep(1); return bool(nf) or not t
 @step('sheets: special situations (doctor mode warning)')
 def _():
-    menu(); stap('Особые ситуации$'); time.sleep(2); shot('sheet_modes'); stap('Указать|Изменить|Включить',must=False); time.sleep(2); shot('mode_warning'); w=has('Понятно|Отмена',3); log('warning screen:',w)
+    menu(); stap('Особые ситуации$'); time.sleep(2); shot('sheet_modes'); stap('^Ввести значение$|^Изменить$',must=False); time.sleep(2); shot('mode_warning'); w=has('^Отмена$',3) and has('Понятно|Понял',2); log('warning screen:',w)
     tap('^Отмена$',wait=3,must=False); sh('input keyevent 4'); time.sleep(1); return alive()
 @step('sheets: diary and PDF (PRO)')
 def _():
@@ -326,7 +331,7 @@ def _():
 @step('Hebrew RTL')
 def _():
     menu(); stap('^עברית$'); time.sleep(3); sh('input keyevent 4'); time.sleep(1); top(); shot('he_home'); t=texts(); log(t[:25])
-    heb=sum(1 for x in t if re.search('[\u0590-\u05FF]',x)); m=find('^(תפריט|Меню|Menu)$'); d=(WV.get('last') or {}).get('dir'); log('hebrew strings',heb,'dir',d,'menu button',m[0]['b'] if m else None)
+    heb=sum(1 for x in t if re.search('[\u0590-\u05FF]',x)); m=menubtn(); d=(WV.get('last') or {}).get('dir'); log('hebrew strings',heb,'dir',d,'menu button',m[0]['b'] if m else None)
     menu(); time.sleep(1); shot('he_drawer'); stap('^Русский$'); time.sleep(2); sh('input keyevent 4'); time.sleep(1); return heb>=5 and d=='rtl' and has('Привет',4)
 @step('dark theme')
 def _():
