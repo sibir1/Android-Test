@@ -22,4 +22,4 @@ Workflow «AirJob Android emulator» берёт debug APK владельца и�
 
 ## NailBook
 
-Workflow «NailBook Android emulator» берёт debug APK владельца из builds/nailbook (сейчас 0.1.32), сверяет SHA-256 из builds/nailbook/SHA256, ставит на Android 14 (API 34, x86_64, Pixel 6) и проходит сценарии ci/nailbook/e2e.py со скриншотом после каждого шага. Исходников NailBook здесь нет. Отчёт и снимки публикуются в ветку nailbook-results, без APK.
+Workflow «NailBook Android emulator» берёт debug APK владельца из builds/nailbook (сейчас 0.1.33), сверяет SHA-256 из builds/nailbook/SHA256, ставит на Android 14 (API 34, x86_64, Pixel 6) и проходит сценарии ci/nailbook/e2e.py со скриншотом после каждого шага. Исходников NailBook здесь нет. Отчёт и снимки публикуются в ветку nailbook-results, без APK.
