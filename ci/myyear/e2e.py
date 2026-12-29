@@ -130,8 +130,8 @@ def _():
 def _():
     log('start',start(4)); shot('onboarding_1')
     for i in range(6):
-        if tap(r'Начать мой год',wait=2,must=False): break
-        tap(r'^Далее$',wait=4); shot(f'onboarding_{i+2}')
+        if tap(r'(Начать мой год|Start my year)',wait=2,must=False): break
+        tap(r'^(Далее|Next)$',wait=4); shot(f'onboarding_{i+2}')
     time.sleep(2); return True
 @step('permissions camera, mic, notifications')
 def _():
@@ -139,7 +139,10 @@ def _():
     for _ in range(4):
         if allow(): k+=1; time.sleep(1)
     g=sh(f'dumpsys package {PKG}'); got={p:(f'{p}: granted=true' in g) for p in ['android.permission.CAMERA','android.permission.RECORD_AUDIO','android.permission.POST_NOTIFICATIONS']}
-    log('allowed dialogs:',k,got); return all(got.values())
+    log('allowed dialogs:',k,got)
+    # app language Russian (set after the first start: before it the system setting did not stick)
+    log(sh(f'cmd locale set-app-locales {PKG} --user 0 --locales ru').strip() or 'app locale ru'); sh(f'am force-stop {PKG}'); start()
+    log('locale now:',sh(f'cmd locale get-app-locales {PKG} --user 0').strip()); return all(got.values())
 @step('main screen')
 def _():
     ok=has(None,wait=10,id='recordBtn'); r=one('recordBtn'); s=one('status')
@@ -236,8 +239,9 @@ def _():
     return False
 @step('open from notification: record window open')
 def _():
-    r=tap(r'MyYear|5 секунд|Сними|Момент',wait=6,must=False); log('tapped notification:',r); time.sleep(5); s=(one('status') or {}).get('t'); b=(one('recordBtn') or {}).get('t'); log('status:',s,'| button:',b)
-    sh('cmd statusbar collapse'); return front() and bool(b) and 'СНЯТЬ' in b
+    r=tap(r'Время для видео|MyYear|Сними',wait=6,must=False); log('tapped notification:',r); time.sleep(5); act=resumed(); log('opened:',act[-110:])
+    cam=one('record'); log('camera record button:',cam and cam['t']); sh('cmd statusbar collapse')
+    return front() and 'CaptureActivity' in act and bool(cam)
 @step('rotation')
 def _():
     sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); time.sleep(3); shot('land'); sh('settings put system user_rotation 0'); time.sleep(2); return alive()
