@@ -239,7 +239,10 @@ def _():
 @step('home: menu button stays visible when scrolled')
 def _():
     top(); a=bool(menubtn()); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); b=bool(menubtn()); sy=(WV.get('last') or {}).get('sy'); shot('home_scrolled')
-    log('menu visible at top:',a,'after scroll:',b,'scrollY',sy); top()
+    log('menu visible at top:',a,'after scroll:',b,'scrollY',sy)
+    st=js("JSON.stringify({html:getComputedStyle(document.documentElement).overflowX,body:getComputedStyle(document.body).overflowX})"); log('overflow-x html/body:',st)
+    js("document.documentElement.style.overflowX='clip';document.body.style.overflowX='clip';1"); top(); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); c2=bool(menubtn()); log('probe: with overflow-x:clip instead of hidden, menu visible after scroll:',c2); shot('probe_clip')
+    restart(); top()
     go('Профиль'); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); c=bool(menubtn()); shot('profile_scrolled'); log('profile tab: menu visible after scroll:',c); go('Главная'); top(); return a and b
 @step('drink 250 and +100')
 def _():
@@ -285,8 +288,19 @@ def _():
     go('Профиль'); stap('DEBUG: включить тестовый PRO'); time.sleep(3); log(texts()[:30]); return shas('PRO активен|DEBUG: выключить|разблокирован')
 @step('quick settings tile (PRO -> +glass)')
 def _():
-    go('Главная'); d0=drunk(); sh(f'cmd statusbar click-tile {PKG}/.WaterTile'); time.sleep(4); sh('cmd statusbar collapse'); time.sleep(2)
-    restart(); d1=drunk(); log('drunk before/after tile:',d0,d1); return d1>d0
+    go('Главная'); d0=drunk(); sh(f'cmd statusbar click-tile {PKG}/.WaterTile'); time.sleep(3); sh('cmd statusbar collapse'); time.sleep(2)
+    d1=drunk(); log('app open, after tile:',d0,'->',d1)
+    sh('input keyevent 3'); time.sleep(3); sh(f'cmd statusbar click-tile {PKG}/.WaterTile'); time.sleep(3); sh('cmd statusbar collapse')
+    sh(f'am start -n {PKG}/.MainActivity'); time.sleep(4); d2=[drunk()]
+    for _ in range(4): time.sleep(4); d2.append(drunk())
+    log('app in background, tile, resume:',d2)
+    sh(f'am force-stop {PKG}'); time.sleep(1); sh(f'cmd statusbar click-tile {PKG}/.WaterTile'); time.sleep(3); sh('cmd statusbar collapse')
+    start(); d3=[drunk()]
+    for _ in range(4): time.sleep(4); d3.append(drunk())
+    log('app closed, tile, cold start:',d3)
+    sh('input keyevent 3'); time.sleep(2); sh(f'am start -n {PKG}/.MainActivity'); time.sleep(5); d4=drunk(); log('after one more resume:',d4)
+    g=d0 and d1-d0 if False else None
+    return d1>d0 and d2[-1]>d1 and d3[-1]>d2[-1]
 @step('sheets: notifications + test reminder')
 def _():
     menu(); stap('Уведомления$'); time.sleep(2); log(texts()[:40]); shot('sheet_notif')
@@ -342,11 +356,13 @@ def _():
 @step('rotation')
 def _():
     sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); time.sleep(3); shot('land'); r=alive() and front(); sh('settings put system user_rotation 0'); time.sleep(2); return r and has('Привет|Профиль',3)
-@step('back: twice to exit')
+@step('back: tab -> menu -> home -> exit')
 def _():
-    restart(); go('История'); sh('input keyevent 4'); time.sleep(2); top(); home=has('Привет',3); log('back from tab -> home:',home,texts()[:12])
+    restart(); go('История'); sh('input keyevent 4'); time.sleep(2); dr=drawer_open(); log('back from tab opened via menu -> menu shown again:',dr)
+    if dr: sh('input keyevent 4'); time.sleep(2)
+    top(); home=has('Привет',3) and not drawer_open(); log('second back -> home:',home)
     sh('input keyevent 4'); time.sleep(.8); toast=f'{PKG}/' in focus(); sh('input keyevent 4'); time.sleep(.4); sh('input keyevent 4'); time.sleep(2.5); out=f'{PKG}/' not in focus(); log('after 1st back on home still in app:',toast,'after quick 2nd back out:',out)
-    start(); return home and toast and out and has('Привет',5)
+    start(); return dr and home and toast and out and has('Привет',5)
 @step('monkey 3000')
 def _():
     r=sh(f'monkey -v -p {PKG} --pct-syskeys 0 --pct-appswitch 0 --throttle 60 -s 7 --ignore-security-exceptions 3000',t=480); log(r[-600:]); return 'Events injected' in r and 'CRASH' not in r and 'ANR' not in r
