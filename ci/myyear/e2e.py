@@ -80,8 +80,9 @@ def calm():
 def allow():
     return tap(r'^(Allow|ALLOW|While using the app|Only this time|Разрешить|При использовании приложения)$',wait=4,must=False)
 def start(wait=5):
-    r=sh(f'am start -W -n {PKG}/com.denis.godovoevideo.MainActivity'); time.sleep(wait); return re.findall(r'(LaunchState|TotalTime|Status): (\S+)',r)
+    sh('am force-stop com.google.android.apps.photos'); r=sh(f'am start -W -n {PKG}/com.denis.godovoevideo.MainActivity'); time.sleep(wait); return re.findall(r'(LaunchState|TotalTime|Status): (\S+)',r)
 def home():
+    if not front(): sh('am force-stop com.google.android.apps.photos'); time.sleep(1)
     for _ in range(4):
         if one('recordBtn'): return True
         sh('input keyevent 4'); time.sleep(1.2)
@@ -129,10 +130,12 @@ def _():
 @step('first start and onboarding')
 def _():
     log('start',start(4)); shot('onboarding_1')
-    for i in range(6):
-        if tap(r'(Начать мой год|Start my year)',wait=2,must=False): break
-        tap(r'^(Далее|Next)$',wait=4); shot(f'onboarding_{i+2}')
-    time.sleep(2); return True
+    pages=0
+    for i in range(8):
+        if find(None,id='permission_message') or one('recordBtn'): break
+        if tap(r'(Начать мой год|Start my year)',wait=2,must=False): pages+=1; time.sleep(2); continue
+        if tap(r'^(Далее|Next)$',wait=3,must=False): pages+=1; shot(f'onboarding_{i+2}'); continue
+    log('onboarding buttons pressed:',pages); time.sleep(1); return pages>=1 and bool(find(None,id='permission_message') or one('recordBtn'))
 @step('permissions camera, mic, notifications')
 def _():
     k=0
@@ -195,7 +198,7 @@ def _():
         if find(r'^❌|не удалась|Не удалось собрать'): r=False; break
         time.sleep(10)
     log('compile result:',[x['t'] for x in nodes() if x['t']][:14]); shot('compile_done')
-    if r: tap(r'Смотреть',wait=4,must=False); time.sleep(5); shot('film_player'); log('player:',resumed()[-120:]); sh('input keyevent 4'); time.sleep(1)
+    if r: tap(r'Смотреть',wait=4,must=False); time.sleep(5); shot('film_player'); log('player:',resumed()[-120:]); sh('input keyevent 4'); time.sleep(1); sh('am force-stop com.google.android.apps.photos'); time.sleep(1); log('after closing player:',resumed()[-90:])
     return bool(r)
 @step('rename diary to a long name: button cut, no overlap')
 def _():
