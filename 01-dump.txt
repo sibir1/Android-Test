@@ -1,0 +1,27 @@
+FrameLayout id=content b=[0, 0, 1080, 2400] t='' d='' checked=false
+FrameLayout id=launcher b=[0, 0, 1080, 2400] t='' d='' checked=false
+FrameLayout id=drag_layer b=[0, 0, 1080, 2400] t='' d='' checked=false
+View id=scrim_view b=[0, 0, 1080, 2400] t='' d='' checked=false
+ScrollView id=workspace b=[0, 0, 1080, 2400] t='' d='' checked=false
+FrameLayout id=search_container_workspace b=[57, 223, 1023, 495] t='' d='' checked=false
+FrameLayout id=bc_smartspace_view b=[99, 224, 1023, 495] t='' d='' checked=false
+ViewPager id=smartspace_card_pager b=[99, 224, 1023, 495] t='' d='' checked=false
+RelativeLayout id=text_group b=[99, 292, 1023, 427] t='' d='' checked=false
+TextView id=date b=[99, 292, 1023, 354] t='Tue, Dec 29' d='Tue, Dec 29' checked=false
+ViewGroup id=smartspace_subtitle_group b=[99, 378, 120, 427] t='' d='' checked=false
+TextView id= b=[309, 1479, 519, 1751] t='Gmail' d='Gmail' checked=false
+TextView id= b=[561, 1479, 771, 1751] t='Photos' d='Photos' checked=false
+TextView id= b=[813, 1479, 1023, 1751] t='YouTube' d='YouTube' checked=false
+View id= b=[0, 128, 1080, 2337] t='' d='Home' checked=false
+View id=page_indicator b=[0, 1810, 1080, 1873] t='' d='' checked=false
+ViewGroup id=hotseat b=[0, 1873, 1080, 2400] t='' d='' checked=false
+TextView id= b=[76, 1873, 249, 2068] t='Phone' d='Phone' checked=false
+TextView id= b=[328, 1873, 501, 2068] t='Messages' d='Messages' checked=false
+TextView id= b=[580, 1873, 753, 2068] t='Chrome' d='Chrome' checked=false
+TextView id= b=[832, 1873, 1004, 2068] t='Gmail' d='Predicted app: Gmail' checked=false
+FrameLayout id=search_container_hotseat b=[75, 2125, 1004, 2290] t='' d='Search' checked=false
+ImageView id=g_icon b=[86, 2144, 212, 2270] t='' d='Google app' checked=false
+LinearLayout id=end_part b=[741, 2125, 993, 2290] t='' d='' checked=false
+ImageView id=mic_icon b=[741, 2125, 867, 2290] t='' d='Voice search' checked=false
+ImageButton id=lens_icon b=[867, 2125, 993, 2290] t='' d='Google Lens' checked=false
+FrameLayout id=overview_actions_view b=[0, 2006, 1080, 2400] t='' d='' checked=false

@@ -1,0 +1,171 @@
+API 34 14 package com.denis.godovoevideo.debug
+cameras: ['Device 0 is closed, no client instance', 'Device 1 is closed, no client instance', 'Facing: Front', 'Facing: Back']
+
+### install
+Performing Streamed Install
+Success
+installed ['versionCode=128', 'versionName=1.3.11']
+app locale ru
+   -> FAIL
+
+### first start and onboarding
+start [('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '4340')]
+onboarding buttons pressed: 4
+   -> OK
+
+### permissions camera, mic, notifications
+allowed dialogs: 3 {'android.permission.CAMERA': True, 'android.permission.RECORD_AUDIO': True, 'android.permission.POST_NOTIFICATIONS': True}
+app locale ru
+locale now: Locales for com.denis.godovoevideo.debug for user 0 are [ru]
+   -> OK
+
+### main screen
+record: 👀
+скоро | status: Момент придёт неожиданно —
+где-то между 8:00 и 21:00 | counter: 0 | streak: 🔥 Начни свою серию сегодня
+   -> OK
+
+### 1.3.10 diary button: visible, does not overlap gear
+[ru, font 1.0] diary button [58, 168, 364, 278] text='🙂 Мой год ▾' desc='Дневники: выбрать или создать' | gear [896, 160, 1022, 286] | overlap=False | screen w=1080
+   -> OK
+
+### diary list in Free: new diary offers Pro
+pro offer text: ['⭐ Несколько дневников — в Pro', 'Pro — одна покупка навсегда, цена в Google Play. Без подписки.\n\nГодовой фильм, съёмка и копии остаются бесплатными навсегда.']
+   -> OK
+
+### settings: version 1.3.10
+footer: []
+   -> FAIL
+
+### test mode on
+switch "^Тестовый режим$": checked=true
+   -> OK
+
+### record clip 1 with emulator camera
+after record: ['🙂 Мой год ▾', '🔥 1 день подряд', '1', 'из 365 дней твоего года', '⏱ 1 момент · 5 сек жизни сохранено', '●\nСНЯТЬ', 'Окно открыто до 23:59\nСними то, что происходит прямо сейчас', 'Твой год', '0% года позади', '🥉\n7 дн.', '🥈\n30 дн.', '🥇\n100 дн.']
+counter 0 -> 1
+   -> OK
+
+### record clip 2
+counter 1 -> 2
+   -> OK
+
+### record clip 3
+counter 2 -> 3
+   -> OK
+
+### year grid and stats after 3 clips
+counterSub: из 365 дней твоего года | moments: ⏱ 3 момента · 15 сек жизни сохранено | streak: 🔥 1 день подряд
+   -> OK
+
+### film from test clips (3 videos)
+dialog: ['Собрать фильм?', '🧪 Тест: все снятые видео\n3 видео, длительность ≈ 15 сек.\n\nНужно места: ≈ 231 МБ\nСвободно: 4,8 ГБ\n\nСборка займёт от нескольких минут до часа. Телефон лучше поставить на зарядку.', 'Отмена', 'Собрать']
+compile result: ['←', 'Годовой фильм', '🧪 Тест: все снятые видео', '✅ Готово! Фильм в галерее, папка «Годовое видео».', '▶ Смотреть', 'Скрыть', 'Все видео периода склеятся по порядку, на каждом будет дата. Готовый фильм сохранится в галерею, папка «Годовое видео».', 'МУЗЫКА (НЕОБЯЗАТЕЛЬНО)', 'Без музыки — звучит живой звук твоих дней', '🎵 Выбрать', 'КАКОЙ ФИЛЬМ', 'Целый\n5 с', 'Короткий\n3 с ⭐', 'Быстрый\n2 с ⭐']
+player: ctivity t9}  ResumedActivity: ActivityRecord{6d44761 u0 com.google.android.apps.photos/.pager.HostPhotoPagerActivity t9}
+after closing player: yRecord{777ff7a u0 com.denis.godovoevideo.debug/com.denis.godovoevideo.CompileActivity t9}
+   -> OK
+
+### rename diary to a long name: button cut, no overlap
+[long name] diary button [58, 168, 726, 278] text='🙂 VeryLongDiaryNameToCheck ▾' desc='Дневники: выбрать или создать' | gear [896, 160, 1022, 286] | overlap=False | screen w=1080
+   -> OK
+
+### Pro for testing: new diary "Dog"
+switch "Pro для проверки": checked=true
+[diary Dog] diary button [58, 168, 284, 278] text='👶 Dog ▾' desc='Дневники: выбрать или создать' | gear [896, 160, 1022, 286] | overlap=False | screen w=1080
+   -> OK
+
+### switch back to main diary
+[back to main] diary button [58, 168, 726, 278] text='🙂 VeryLongDiaryNameToCheck ▾' desc='Дневники: выбрать или создать' | gear [896, 160, 1022, 286] | overlap=False | screen w=1080
+   -> OK
+
+### large font 1.3: diary button
+[font 1.3] diary button [58, 168, 875, 278] text='🙂 VeryLongDiaryNameToCheck ▾' desc='Дневники: выбрать или создать' | gear [896, 160, 1022, 286] | overlap=False | screen w=1080
+   -> OK
+
+### Hebrew (RTL): diary button at the start
+
+[he RTL] diary button [354, 168, 1022, 278] text='🙂 VeryLongDiaryNameToCheck ▾' desc='יומנים: בחירה או יצירה' | gear [58, 160, 184, 286] | overlap=False | screen w=1080
+
+   -> OK
+
+### test mode off, daily notification planned
+switch "^Тестовый режим$": checked=false
+alarms (UTC): ['30.12 12:23', '01.01 00:00']
+status: Сегодняшний кадр уже в твоём фильме.
+До завтра!
+   -> OK
+
+### daily notification fires (clock moved forward)
+restarting adbd as root
+before Tue Dec 29 09:37:19 UTC 2026
+  try 0: clock Wed Dec 30 12:23:59 UTC 2026 Wed Dec 30 12:23:59 UTC 2026
+  try 1: clock Thu Dec 31 12:49:42 UTC 2026 Thu Dec 31 12:49:42 UTC 2026
+  try 2: clock Fri Jan  1 00:00:30 UTC 2027 Fri Jan  1 00:00:30 UTC 2027
+  try 3: clock Fri Jan  1 18:38:28 UTC 2027 Fri Jan  1 18:38:28 UTC 2027
+notification: ['android.title=String (Время для видео дня! 🎬)', 'android.text=String (Сними 5 секунд того, что происходит прямо сейчас)']
+   -> OK
+
+### open from notification: record window open
+tapped notification: True
+opened: edActivity: ActivityRecord{838e19e u0 com.denis.godovoevideo.debug/com.denis.godovoevideo.CaptureActivity t12}
+camera record button: ● Записать 5 сек
+   -> OK
+
+### rotation
+   -> OK
+
+### back exits cleanly, reopen keeps data
+in front after 3x back: False
+counter after reopen: 3
+   -> OK
+
+### monkey 2000
+syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--throttle"
+ arg: "80"
+ arg: "-s"
+ arg: "7"
+ arg: "--ignore-security-exceptions"
+ arg: "2000"
+data="com.denis.godovoevideo.debug"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=4 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=6 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--throttle" mCurArgData="null" mNextArg=8 argwas="--throttle" nextarg="80"
+data="80"
+data="7"
+arg="--ignore-security-exceptions" mCurArgData="null" mNextArg=12 argwas="--ignore-security-exceptions" nextarg="2000"
+
+   -> OK
+
+### crashes
+
+### SUMMARY
+FAIL install 
+OK   first start and onboarding 
+OK   permissions camera, mic, notifications 
+OK   main screen 
+OK   1.3.10 diary button: visible, does not overlap gear 
+OK   diary list in Free: new diary offers Pro 
+FAIL settings: version 1.3.10 
+OK   test mode on 
+OK   record clip 1 with emulator camera 
+OK   record clip 2 
+OK   record clip 3 
+OK   year grid and stats after 3 clips 
+OK   film from test clips (3 videos) 
+OK   rename diary to a long name: button cut, no overlap 
+OK   Pro for testing: new diary "Dog" 
+OK   switch back to main diary 
+OK   large font 1.3: diary button 
+OK   Hebrew (RTL): diary button at the start 
+OK   test mode off, daily notification planned 
+OK   daily notification fires (clock moved forward) 
+OK   open from notification: record window open 
+OK   rotation 
+OK   back exits cleanly, reopen keeps data 
+OK   monkey 2000 

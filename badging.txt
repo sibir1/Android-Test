@@ -1,0 +1,5 @@
+package: name='com.denis.godovoevideo.debug' versionCode='128' versionName='1.3.11' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+application-label:'MyYear'
+V2 Signer: certificate DN: CN=Android Debug, O=Android, C=US
+V2 Signer: certificate SHA-256 digest: 54dbcdb560b753102fafa837f101d970dd0d231bcd4a65fcf4acebfea26ac71b
