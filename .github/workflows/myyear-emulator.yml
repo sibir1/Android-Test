@@ -1,0 +1,72 @@
+name: MyYear Android emulator
+# Tests the owner's MyYear test APK from builds/myyear (no sources here). The APK is not put in artifacts.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/myyear-emulator.yml', 'ci/myyear/**', 'builds/myyear/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: myyear-emulator
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.repository == 'sibir1/Android-Test' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Join supplied debug APK and check SHA-256
+        run: |
+          mkdir -p results
+          cat builds/myyear/part-* > app.apk
+          echo "$(cat builds/myyear/SHA256)  app.apk" | sha256sum -c -
+      - name: Verify APK and SHA-256
+        run: |
+          sha256sum app.apk | tee results/sha256.txt
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/aapt2" dump badging app.apk | grep -E '^(package|sdkVersion|targetSdkVersion|application-label:)' > results/badging.txt
+          PKG=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" results/badging.txt)
+          case "$PKG" in com.denis.godovoevideo.debug|com.denis.godovoevideo.dev) ;; *) echo "::error::Not a MyYear test build: $PKG"; exit 1;; esac
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          { "$BT/apksigner" verify --print-certs app.apk 2>/dev/null | grep -iE "certificate DN|SHA-256 digest" || echo "apksigner: no signer info"; } >> results/badging.txt
+          echo "APK SHA-256: $(cut -d' ' -f1 results/sha256.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare KVM
+        run: |
+          test -c /dev/kvm
+          sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+      - name: Run Android 14 UI tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back emulated -camera-front emulated
+          script: python3 ci/myyear/e2e.py 34 app.apk "$PKG"
+      - name: Summary
+        if: always()
+        run: test -f results/report.md && cat results/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Save report and screenshots (no APK, no sources)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: myyear-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/*.png
+            results/*.txt
+            results/*.md
+          retention-days: 7
+      - name: Publish report and screenshots to branch myyear-results (no APK)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p pub && cp results/*.png results/*.md results/*.txt pub/ 2>/dev/null || true
+          cd pub && git init -q -b myyear-results && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -q --allow-empty -m "MyYear run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:myyear-results
