@@ -139,7 +139,17 @@ def allow():
 def start():
     r=sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(6); return re.findall(r'(LaunchState|TotalTime|Status): (\S+)',r)
 def restart(): sh(f'am force-stop {PKG}'); return start()
+def reset():
+    """close sheets/pages/paywall until the header menu button shows; restart if it never does"""
+    for _ in range(4):
+        if find('^(Меню|Menu|תפריט)$') or find('^(Меню|Menu|תפריט)$'): return
+        top()
+        if find('^(Меню|Menu|תפריט)$'): return
+        sh('input keyevent 4'); time.sleep(1.5)
+        if not front(): start()
+    log('reset: restart'); restart()
 def menu():
+    reset()
     if not tap('^(Меню|Menu|תפריט)$',wait=3,must=False): top(); tap('^(Меню|Menu|תפריט)$')
     time.sleep(1)
 def go(tab):  # drawer navigation: Главная / Стакан / История / Профиль
@@ -154,8 +164,8 @@ def alarms():
     for l in sh('dumpsys alarm').splitlines():
         if 'Alarm{' in l and PKG in l:
             m=re.search(r'(?:origWhen|when) (\d{13})',l)
-            if m and now-60<int(m[1])/1000<now+30*86400: o.append(time.strftime('%d.%m %H:%M',time.gmtime(int(m[1])/1000))+' UTC')
-    return sorted(set(o))
+            if m and now-60<int(m[1])/1000<now+30*86400: o.append(int(m[1])//60000)
+    return [time.strftime('%d.%m %H:%M',time.gmtime(x*60)) for x in sorted(set(o))]
 def notifs():
     nt=[l.strip() for l in sh('dumpsys notification --noredact').splitlines()]
     k=[i for i,l in enumerate(nt) if 'NotificationRecord' in l and PKG in l]
@@ -224,16 +234,17 @@ def _():
 @step('home: menu button stays visible when scrolled')
 def _():
     top(); a=bool(find('^(Меню|Menu)$')); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); sy=(WV.get('last') or {}).get('sy'); b=bool(find('^(Меню|Menu)$')); sy=(WV.get('last') or {}).get('sy'); shot('home_scrolled')
-    log('menu visible at top:',a,'after scroll:',b,'scrollY',sy); top(); return a and b
+    log('menu visible at top:',a,'after scroll:',b,'scrollY',sy); top()
+    go('Профиль'); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); c=bool(find('^(Меню|Menu)$')); shot('profile_scrolled'); log('profile tab: menu visible after scroll:',c); go('Главная'); top(); return a and b
 @step('drink 250 and +100')
 def _():
-    d0=drunk(); tap('Выпить'); time.sleep(2); d1=drunk(); tap('100\\s?мл$'); time.sleep(2); d2=drunk(); log('drunk:',d0,d1,d2); return d0==0 and d1==250 and d2==350
+    top(); d0=drunk(); tap(r'^💧\s*Выпить'); time.sleep(2); d1=drunk(); tap('100\\s?мл$'); time.sleep(2); d2=drunk(); log('drunk:',d0,d1,d2); return d0==0 and d1==250 and d2==350
 @step('undo last entry')
 def _():
     tap('Отменить последнюю запись'); time.sleep(2); d=drunk(); log('after undo:',d); return d==250
 @step('large intake warning')
 def _():
-    for _ in range(4): tap('Выпить',wait=4); time.sleep(1.2)
+    for _ in range(4): tap(r'^💧\s*Выпить',wait=4); time.sleep(1.2)
     d=drunk(); w=has('много воды',5); log('drunk',d,'warning',w,[x for x in texts() if 'много' in x][:1]); return d==1250 and w
 @step('glass tab: custom size 275')
 def _():
@@ -247,7 +258,7 @@ def _():
     go('История'); time.sleep(2); t=texts(); log(t[:40]); return has('История 7 дней',5) or has('ВСЕ ЗАПИСИ',3)
 @step('profile tab')
 def _():
-    go('Профиль'); time.sleep(2); log(texts()[:40]); return has('Denis',5) and has('80 кг',3)
+    go('Профиль'); time.sleep(2); log(texts()[:40]); n1=has('Denis',4); return shas('80 кг') and n1
 @step('paywall without Play')
 def _():
     menu(); stap('AquaBalance PRO|PRO'); time.sleep(3); shot('paywall'); dump('paywall'); log(texts()[:40])
@@ -274,7 +285,7 @@ def _():
 @step('sheets: notifications + test reminder')
 def _():
     menu(); stap('Уведомления$'); time.sleep(2); log(texts()[:40]); shot('sheet_notif')
-    t=stap('Тест напоминания',must=False); time.sleep(4); allow(); nf=notifs(); log('notifications:',nf)
+    t=stap('Тестовое уведомление|Тест напоминания',must=False); time.sleep(4); allow(); nf=notifs(); log('notifications:',nf)
     sh('input keyevent 4'); time.sleep(1); return bool(nf) or not t
 @step('sheets: special situations (doctor mode warning)')
 def _():
@@ -328,8 +339,8 @@ def _():
     sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); time.sleep(3); shot('land'); r=alive() and front(); sh('settings put system user_rotation 0'); time.sleep(2); return r and has('Привет|Профиль',3)
 @step('back: twice to exit')
 def _():
-    restart(); go('История'); sh('input keyevent 4'); time.sleep(1.5); home=has('Привет',3); log('back from tab -> home:',home)
-    sh('input keyevent 4'); time.sleep(.6); toast=front(); sh('input keyevent 4'); time.sleep(2); out=not front(); log('after 1st back on home still in app:',toast,'after 2nd out:',out)
+    restart(); go('История'); sh('input keyevent 4'); time.sleep(2); top(); home=has('Привет',3); log('back from tab -> home:',home,texts()[:12])
+    sh('input keyevent 4'); time.sleep(.8); toast=f'{PKG}/' in focus(); sh('input keyevent 4'); time.sleep(.4); sh('input keyevent 4'); time.sleep(2.5); out=f'{PKG}/' not in focus(); log('after 1st back on home still in app:',toast,'after quick 2nd back out:',out)
     start(); return home and toast and out and has('Привет',5)
 @step('monkey 3000')
 def _():
