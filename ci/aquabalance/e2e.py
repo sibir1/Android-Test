@@ -14,17 +14,78 @@ sh=lambda c,t=90: adb('shell',c,t=t)
 n=[0]
 def shot(name):
     n[0]+=1; d=adb('exec-out','screencap','-p',b=True); open(f'{OUT}/{n[0]:02d}-{name}.png','wb').write(d)
-def nodes():
-    for _ in range(4):
-        sh('rm -f /sdcard/u.xml'); sh('uiautomator dump /sdcard/u.xml'); x=adb('exec-out','cat','/sdcard/u.xml',b=True).decode('utf8','replace')
+def ui_nodes():
+    for _ in range(2):
+        sh('rm -f /sdcard/u.xml'); r=sh('timeout 15 uiautomator dump /sdcard/u.xml',t=30); x=adb('exec-out','cat','/sdcard/u.xml',b=True).decode('utf8','replace')
         try: root=ET.fromstring(x)
         except Exception: time.sleep(1); continue
         o=[]
         for e in root.iter('node'):
             b=list(map(int,re.findall(r'-?\d+',e.get('bounds','')))) or [0]*4
-            o.append(dict(t=e.get('text') or '',d=e.get('content-desc') or '',c=(e.get('class') or '').split('.')[-1],p=e.get('package'),id=(e.get('resource-id') or '').split(':id/')[-1],b=b,ck=e.get('checked'),cl=e.get('clickable')))
+            o.append(dict(t=e.get('text') or '',d=e.get('content-desc') or '',c=(e.get('class') or '').split('.')[-1],p=e.get('package'),id=(e.get('resource-id') or '').split(':id/')[-1],b=b,ck=e.get('checked')))
+            if o[-1]['c']=='WebView' and o[-1]['p']==PKG: WV['b']=b
         return o
     return []
+# --- WebView DOM through Chrome DevTools (debug APK only). Taps still go through adb input tap. ---
+WV={'pid':None,'ws':None,'b':None,'id':0}
+JS=r"""(()=>{const dpr=devicePixelRatio,W=innerWidth,H=innerHeight,o=[];
+for(const el of document.querySelectorAll('body *')){const tag=el.tagName;if(tag==='SCRIPT'||tag==='STYLE'||el.closest('svg'))continue;
+const r=el.getBoundingClientRect();const x0=Math.max(0,r.left),y0=Math.max(0,r.top),x1=Math.min(W,r.right),y1=Math.min(H,r.bottom);if(x1-x0<2||y1-y0<2)continue;
+const cs=getComputedStyle(el);if(cs.visibility==='hidden'||+cs.opacity===0)continue;
+const role=el.getAttribute('role')||'';const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+const ctl=tag==='BUTTON'||tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='A'||role==='switch'||role==='radio';
+const al=el.getAttribute('aria-label')||'';if(!own&&!ctl&&!al)continue;
+const h=document.elementFromPoint((x0+x1)/2,(y0+y1)/2);if(h&&!(h===el||el.contains(h)||h.contains(el)))continue;
+let t=(tag==='INPUT'||tag==='TEXTAREA')?(el.value||''):(el.innerText||'').trim().replace(/\s+/g,' ');if(t.length>240)t=t.slice(0,240);
+const c=(tag==='INPUT'&&el.type==='checkbox')?'CheckBox':role==='switch'?'Switch':(tag==='INPUT'||tag==='TEXTAREA')?'EditText':tag==='BUTTON'?'Button':'View';
+const ck=c==='CheckBox'?String(el.checked):c==='Switch'?String(el.getAttribute('aria-checked')):null;
+o.push({t,d:al||el.getAttribute('placeholder')||'',c,ck,id:(el.dataset&&el.dataset.testid)||el.id||'',b:[x0,y0,x1,y1].map(v=>Math.round(v*dpr))});}
+return JSON.stringify({o,dpr,W,H,sy:scrollY,dir:document.documentElement.dir,lang:document.documentElement.lang});})()"""
+def cdp_connect():
+    pid=sh(f'pidof {PKG}').strip().split(' ')[0]
+    if not pid: return False
+    if WV['pid']==pid and WV['ws']: return True
+    try:
+        import websocket,json,urllib.request
+        adb('forward','--remove-all'); adb('forward','tcp:9222',f'localabstract:webview_devtools_remote_{pid}')
+        for _ in range(10):
+            try:
+                tl=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json/list',timeout=5)); tl=[x for x in tl if x.get('type')=='page']
+                if tl: break
+            except Exception: pass
+            time.sleep(1)
+        WV['ws']=websocket.create_connection(tl[0]['webSocketDebuggerUrl'],timeout=20,suppress_origin=True); WV['pid']=pid; return True
+    except Exception as e:
+        log('cdp connect failed:',repr(e)[:200]); WV['ws']=None; return False
+def js(expr):
+    import json
+    for _ in range(2):
+        if not cdp_connect(): return None
+        try:
+            WV['id']+=1; i=WV['id']; WV['ws'].send(json.dumps({'id':i,'method':'Runtime.evaluate','params':{'expression':expr,'returnByValue':True}}))
+            while True:
+                m=json.loads(WV['ws'].recv())
+                if m.get('id')==i: return m.get('result',{}).get('result',{}).get('value')
+        except Exception as e:
+            log('cdp error:',repr(e)[:120]); WV['ws']=None; WV['pid']=None
+    return None
+def web_offset():
+    if WV['b']: return WV['b'][0],WV['b'][1]
+    m=re.search(r'type=statusBars[^\n]*?frame=\[0,0\]\[\d+,(\d+)\]',sh('dumpsys window'))
+    return 0,(int(m[1]) if m else 0)
+def web_nodes():
+    import json
+    v=js(JS)
+    if not v: return None
+    d=json.loads(v); ox,oy=web_offset(); WV['last']=d
+    for x in d['o']: x['b']=[x['b'][0]+ox,x['b'][1]+oy,x['b'][2]+ox,x['b'][3]+oy]; x['p']=PKG
+    return d['o']
+def focus(): return ''.join(l for l in sh('dumpsys window').splitlines() if 'mCurrentFocus' in l)
+def nodes():
+    if f'{PKG}/' in focus():
+        w=web_nodes()
+        if w is not None: return w
+    return ui_nodes()
 def texts(): return [x['t'] or x['d'] for x in nodes() if (x['t'] or x['d'])]
 def dump(name):
     with open(f'{OUT}/{name}.txt','w') as f:
@@ -64,7 +125,8 @@ def shas(pat,tries=8):
         sh('input swipe 540 1700 540 900 350'); time.sleep(1)
     return False
 def top():
-    for _ in range(6): sh('input swipe 540 600 540 1900 200')
+    if js('window.scrollTo(0,0);document.querySelectorAll("*").forEach(e=>{if(e.scrollTop)e.scrollTop=0});1') is None:
+        for _ in range(6): sh('input swipe 540 600 540 1900 200')
     time.sleep(1)
 def hidekb():
     if 'mInputShown=true' in sh('dumpsys input_method'): sh('input keyevent 4'); time.sleep(1.5)
@@ -77,7 +139,9 @@ def allow():
 def start():
     r=sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(6); return re.findall(r'(LaunchState|TotalTime|Status): (\S+)',r)
 def restart(): sh(f'am force-stop {PKG}'); return start()
-def menu(): tap('^(Меню|Menu|תפריט)$'); time.sleep(1)
+def menu():
+    if not tap('^(Меню|Menu|תפריט)$',wait=3,must=False): top(); tap('^(Меню|Menu|תפריט)$')
+    time.sleep(1)
 def go(tab):  # drawer navigation: Главная / Стакан / История / Профиль
     menu(); tap(tab+'$'); time.sleep(1.5)
 def drunk():
@@ -114,7 +178,7 @@ def _():
     r=adb('install','-r',APK,t=180); log(r.strip()); v=re.findall(r'versionName=\S+|versionCode=\d+',sh(f'dumpsys package {PKG}')); log(v); return 'Success' in r and 'versionName=1.4.0' in v
 @step('first launch: consent screen, no permission dialog yet')
 def _():
-    log(start()); dump('launch'); t=texts(); log('first texts:',t[:25])
+    log(start()); time.sleep(3); u=ui_nodes(); log('uiautomator nodes',len(u),'webview bounds',WV['b']); dump('launch'); t=texts(); log('first texts:',t[:25]); log('cdp ok:',WV['ws'] is not None)
     dlg=bool(find(r'^(Allow|Разрешить)$')); log('permission dialog before consent:',dlg)
     return alive() and front() and not dlg and has(r'English',3) and has(r'Русский',3)
 @step('consent: switch to Russian')
@@ -133,9 +197,8 @@ def _():
         if len([c for c in find(None,cls='CheckBox') if c['ck']=='true'])>=3: break
         sh('input swipe 540 1600 540 1000 350'); time.sleep(1)
     ck=[c['ck'] for c in find(None,cls='CheckBox')]; log('checkboxes after ticking:',ck,'taps',done)
-    sw=find(None,cls='Switch') or find(r'(Напомина|уведомл)',cls=None)
-    shas('Продолжить'); sw=find(None,cls='Switch')
-    if sw: tapxy(sw[0]['b']); time.sleep(2); log('notification permission dialog:',allow()); time.sleep(2)
+    shas('Продолжить'); sw=find(None,cls='Switch'); log('switches:',[(x['d'][:40],x['ck']) for x in sw])
+    if sw: tapxy(sw[0]['b']); time.sleep(3); log('notification permission dialog:',allow()); time.sleep(2); log('switch after:',[x['ck'] for x in find(None,cls='Switch')])
     else: log('no Switch node found for notifications')
     shot('consent_filled'); stap('^Продолжить$'); time.sleep(3)
     log('notification permission:',re.findall(r'POST_NOTIFICATIONS: granted=\w+',sh(f'dumpsys package {PKG}')))
@@ -158,6 +221,10 @@ def _():
 @step('result: go to tracker')
 def _():
     stap('К трекеру'); time.sleep(3); log('permission dialog:',allow()); return has('Привет',8) and has('Denis',3)
+@step('home: menu button stays visible when scrolled')
+def _():
+    top(); a=bool(find('^(Меню|Menu)$')); sh('input swipe 540 1700 540 700 400'); time.sleep(1.5); sy=(WV.get('last') or {}).get('sy'); b=bool(find('^(Меню|Menu)$')); sy=(WV.get('last') or {}).get('sy'); shot('home_scrolled')
+    log('menu visible at top:',a,'after scroll:',b,'scrollY',sy); top(); return a and b
 @step('drink 250 and +100')
 def _():
     d0=drunk(); tap('Выпить'); time.sleep(2); d1=drunk(); tap('100\\s?мл$'); time.sleep(2); d2=drunk(); log('drunk:',d0,d1,d2); return d0==0 and d1==250 and d2==350
@@ -173,7 +240,7 @@ def _():
     go('Стакан'); log(texts()[:40]); shot('glass_tab')
     e=find(None,cls='EditText')
     if not e: stap('СВОЙ ОБЪ',must=False); e=find(None,cls='EditText')
-    tapxy(e[0]['b']); sh('input text 275'); time.sleep(1); hidekb(); tap('Сохранить|Применить|Выбрать',wait=3,must=False); shot('glass_275')
+    e=[x for x in e if 'Например' in x['d']] or e; tapxy(e[0]['b']); sh('input text 275'); time.sleep(1); hidekb(); tap('^OK$',wait=3); time.sleep(1); shot('glass_275')
     go('Главная'); top(); ok=has(r'275\s?мл',5); log('home shows 275:',ok); return ok
 @step('history tab')
 def _():
@@ -248,8 +315,8 @@ def _():
 @step('Hebrew RTL')
 def _():
     menu(); stap('^עברית$'); time.sleep(3); sh('input keyevent 4'); time.sleep(1); top(); shot('he_home'); t=texts(); log(t[:25])
-    heb=sum(1 for x in t if re.search('[\u0590-\u05FF]',x)); m=find('^(תפריט|Меню|Menu)$'); log('hebrew strings',heb,'menu button x',m[0]['b'] if m else None)
-    menu(); time.sleep(1); shot('he_drawer'); stap('^Русский$'); time.sleep(2); sh('input keyevent 4'); time.sleep(1); return heb>=5 and has('Привет',4)
+    heb=sum(1 for x in t if re.search('[\u0590-\u05FF]',x)); m=find('^(תפריט|Меню|Menu)$'); d=(WV.get('last') or {}).get('dir'); log('hebrew strings',heb,'dir',d,'menu button',m[0]['b'] if m else None)
+    menu(); time.sleep(1); shot('he_drawer'); stap('^Русский$'); time.sleep(2); sh('input keyevent 4'); time.sleep(1); return heb>=5 and d=='rtl' and has('Привет',4)
 @step('dark theme')
 def _():
     sh('cmd uimode night yes'); time.sleep(3); restart(); shot('dark'); sh('cmd uimode night no'); time.sleep(2); return alive()

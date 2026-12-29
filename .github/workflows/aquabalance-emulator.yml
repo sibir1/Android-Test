@@ -32,6 +32,8 @@ jobs:
           grep "package: name='com.denisairtech.aquabalance'" results/badging.txt
           { "$BT/apksigner" verify --print-certs app.apk 2>/dev/null | grep -iE "certificate DN|SHA-256 digest" || echo "apksigner: no signer info"; } >> results/badging.txt
           echo "APK SHA-256: $(cut -d' ' -f1 results/sha256.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Python CDP client (reads the debug WebView; taps still go through adb)
+        run: pip install --user websocket-client==1.8.0
       - name: Prepare KVM
         run: |
           test -c /dev/kvm
