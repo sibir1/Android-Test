@@ -1,0 +1,46 @@
+View id= b=[53, 165, 137, 249] t='💧' d='' checked=None
+View id= b=[163, 175, 412, 238] t='AquaBalance' d='' checked=None
+View id= b=[449, 182, 551, 232] t='PRO' d='' checked=None
+View id= b=[682, 183, 904, 230] t='1250 / 2720 мл' d='' checked=None
+Button id= b=[925, 154, 1030, 259] t='☰' d='Меню' checked=None
+Button id= b=[0, 286, 1082, 388] t='Ориентировочная цель для здоровых взрослых, не медицинская рекомендация.' d='' checked=None
+Button id= b=[53, 443, 1030, 616] t='🔥 Начни серию сегодня Выполни норму — и серия начнётся 🏆 2/12' d='' checked=None
+View id= b=[91, 493, 183, 566] t='🔥' d='' checked=None
+View id= b=[214, 476, 837, 535] t='Начни серию сегодня' d='' checked=None
+View id= b=[214, 535, 837, 583] t='Выполни норму — и серия начнётся' d='' checked=None
+View id= b=[868, 504, 991, 555] t='🏆 2/12' d='' checked=None
+View id= b=[107, 702, 717, 753] t='Привет, Denis' d='' checked=None
+View id= b=[107, 764, 717, 850] t='Сегодня • только вода' d='' checked=None
+View id= b=[836, 718, 975, 791] t='46%' d='' checked=None
+View id= b=[836, 791, 975, 835] t='ВЫПИТО' d='' checked=None
+View id= b=[107, 1543, 382, 1587] t='ЦЕЛЬ' d='' checked=None
+View id= b=[107, 1597, 382, 1660] t='2720 мл' d='' checked=None
+View id= b=[403, 1543, 679, 1587] t='ОСТАЛОСЬ' d='' checked=None
+View id= b=[403, 1597, 679, 1660] t='1470 мл' d='' checked=None
+View id= b=[700, 1543, 975, 1587] t='СТАКАН' d='' checked=None
+View id= b=[700, 1597, 975, 1660] t='275 мл' d='' checked=None
+Button id= b=[107, 1744, 975, 1902] t='💧 Выпить 275мл' d='' checked=None
+View id= b=[342, 1784, 408, 1862] t='💧' d='' checked=None
+Button id= b=[107, 1933, 307, 2134] t='🥛 +250 Стакан' d='Выпить 250 мл' checked=None
+View id= b=[130, 1951, 284, 2030] t='🥛' d='' checked=None
+View id= b=[130, 2030, 284, 2077] t='+250' d='' checked=None
+View id= b=[130, 2077, 284, 2116] t='Стакан' d='' checked=None
+Button id= b=[328, 1933, 527, 2134] t='🫖 +300 Кружка' d='Выпить 300 мл' checked=None
+View id= b=[351, 1951, 504, 2030] t='🫖' d='' checked=None
+View id= b=[351, 2030, 504, 2077] t='+300' d='' checked=None
+View id= b=[351, 2077, 504, 2116] t='Кружка' d='' checked=None
+Button id= b=[548, 1933, 797, 2134] t='🥤 +400 Большой стакан' d='Выпить 400 мл' checked=None
+View id= b=[571, 1951, 774, 2030] t='🥤' d='' checked=None
+View id= b=[571, 2030, 774, 2077] t='+400' d='' checked=None
+View id= b=[571, 2077, 774, 2116] t='Большой стакан' d='' checked=None
+Button id= b=[818, 1933, 1017, 2134] t='🧴 +500 Бутылка' d='Выпить 500 мл' checked=None
+View id= b=[841, 1951, 994, 2030] t='🧴' d='' checked=None
+View id= b=[841, 2030, 994, 2077] t='+500' d='' checked=None
+View id= b=[841, 2077, 994, 2116] t='Бутылка' d='' checked=None
+Button id= b=[1038, 1933, 1082, 2134] t='✎' d='Мои ёмкости' checked=None
+Button id= b=[107, 2171, 609, 2297] t='↶ Отменить последнюю запись' d='Отменить последнюю запись (250 мл)' checked=None
+View id= b=[133, 2209, 175, 2259] t='↶' d='' checked=None
+View id= b=[191, 2193, 583, 2275] t='Отменить последнюю запись' d='' checked=None
+Button id= b=[640, 2171, 975, 2297] t='+ 100мл' d='' checked=None
+View id= b=[724, 2202, 747, 2265] t='+' d='' checked=None
+View id= b=[107, 2328, 975, 2338] t='Только чистая вода • без кофе, чая и алкоголя' d='' checked=None

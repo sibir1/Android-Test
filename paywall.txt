@@ -1,0 +1,36 @@
+View id= b=[53, 174, 426, 237] t='AquaBalance PRO' d='' checked=None
+View id= b=[323, 181, 426, 231] t='PRO' d='' checked=None
+Button id= b=[935, 159, 1030, 253] t='✕' d='Закрыть' checked=None
+View id= b=[53, 385, 1030, 496] t='AquaBalance PRO' d='' checked=None
+View id= b=[53, 511, 1030, 566] t='Всё для привычки пить воду' d='' checked=None
+View id= b=[97, 663, 986, 715] t='✓ Дневник воды в PDF' d='' checked=None
+View id= b=[97, 663, 149, 715] t='✓' d='' checked=None
+View id= b=[97, 742, 986, 794] t='✓ Итоги недели: сводка и воскресное уведомление' d='' checked=None
+View id= b=[97, 742, 149, 794] t='✓' d='' checked=None
+View id= b=[97, 820, 986, 873] t='✓ Виджет и плитка быстрых настроек' d='' checked=None
+View id= b=[97, 820, 149, 873] t='✓' d='' checked=None
+View id= b=[97, 899, 986, 952] t='✓ Ручная поправка на жару' d='' checked=None
+View id= b=[97, 899, 149, 952] t='✓' d='' checked=None
+View id= b=[97, 978, 986, 1030] t='✓ Синхронизация с Health Connect' d='' checked=None
+View id= b=[97, 978, 149, 1030] t='✓' d='' checked=None
+Button id= b=[53, 1127, 1030, 1335] t='Месяц Гибко — /месяц' d='' checked=None
+View id= b=[100, 1178, 222, 1237] t='Месяц' d='' checked=None
+View id= b=[100, 1237, 222, 1284] t='Гибко' d='' checked=None
+View id= b=[886, 1174, 983, 1245] t='—' d='' checked=None
+View id= b=[886, 1245, 983, 1288] t='/месяц' d='' checked=None
+Button id= b=[53, 1361, 1030, 1570] t='Год Популярный Лучшая цена — /год' d='' checked=None
+View id= b=[100, 1412, 384, 1471] t='Год Популярный' d='' checked=None
+View id= b=[185, 1417, 384, 1467] t='Популярный' d='' checked=None
+View id= b=[100, 1471, 384, 1519] t='Лучшая цена' d='' checked=None
+View id= b=[926, 1408, 983, 1479] t='—' d='' checked=None
+View id= b=[926, 1479, 983, 1523] t='/год' d='' checked=None
+Button id= b=[53, 1596, 1030, 1804] t='Навсегда Выгодно Плати один раз — один раз' d='' checked=None
+View id= b=[100, 1647, 445, 1706] t='Навсегда Выгодно' d='' checked=None
+View id= b=[293, 1651, 445, 1701] t='Выгодно' d='' checked=None
+View id= b=[100, 1706, 445, 1753] t='Плати один раз' d='' checked=None
+View id= b=[863, 1643, 983, 1714] t='—' d='' checked=None
+View id= b=[863, 1714, 983, 1757] t='один раз' d='' checked=None
+View id= b=[53, 1841, 1030, 1999] t='ℹ️ Покупки сейчас недоступны. Установи приложение из Google Play и проверь вход в аккаунт Google и интернет.' d='' checked=None
+Button id= b=[53, 2052, 1030, 2199] t='Покупки недоступны' d='' checked=None
+View id= b=[53, 2225, 1030, 2272] t='Оплата и отмена — через Google Play.' d='' checked=None
+View id=paywall-eu b=[53, 2288, 1030, 2338] t='PRO включается сразу после покупки. В ЕС/ЕЭЗ, завершая покупку, вы просите начать предоставление PRO немедленно и подтверждаете, что в случаях, предусмотренных законом, после начала вы теряете право отказаться от покупки в течение 14 дней. ' d='' checked=None

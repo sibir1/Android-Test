@@ -1,0 +1,23 @@
+Button id= b=[524, 181, 685, 265] t='English' d='' checked=None
+Button id= b=[700, 181, 879, 265] t='Русский' d='' checked=None
+Button id= b=[895, 181, 1040, 265] t='עברית' d='' checked=None
+View id= b=[42, 286, 1040, 459] t='💧' d='' checked=None
+View id= b=[42, 475, 1040, 577] t='Welcome to AquaBalance' d='' checked=None
+View id= b=[42, 603, 1040, 1163] t='AquaBalance helps you log water and remember to drink during the day. It is a wellness app: it is not a medical device and does not give medical advice. Your data stays on your device and is never sent to servers — no accounts, no ads. If y' d='' checked=None
+View id= b=[86, 710, 933, 811] t='it is not a medical device and does not give medical advice' d='' checked=None
+Button id= b=[86, 1068, 625, 1119] t='⚕️ Special situations & warnings →' d='' checked=None
+View id= b=[86, 1228, 996, 1299] t='Required' d='' checked=None
+CheckBox id= b=[86, 1348, 149, 1411] t='on' d='' checked=false
+View id= b=[181, 1348, 453, 1403] t='I am 18 or older.' d='' checked=None
+CheckBox id= b=[86, 1476, 149, 1539] t='on' d='' checked=false
+View id= b=[181, 1476, 996, 1586] t='I accept the Terms of Use and have read the Privacy Policy.' d='' checked=None
+Button id= b=[387, 1476, 612, 1531] t='Terms of Use' d='' checked=None
+Button id= b=[181, 1531, 415, 1586] t='Privacy Policy' d='' checked=None
+CheckBox id= b=[86, 1651, 149, 1714] t='on' d='' checked=false
+View id= b=[181, 1651, 996, 1927] t="I understand that AquaBalance does not replace a doctor and that the water goal is approximate. If I have a medical condition, am pregnant, have a fluid restriction or take medicines, I will follow my doctor's instructions." d='' checked=None
+View id= b=[86, 2036, 996, 2095] t='Optional — you can change these later in Settings' d='' checked=None
+View id= b=[86, 2145, 828, 2254] t='Notifications — reminders to drink water. Reminders are off.' d='' checked=None
+View id= b=[86, 2150, 298, 2193] t='Notifications' d='' checked=None
+View id= b=[86, 2209, 828, 2254] t='Reminders are off.' d='' checked=None
+Switch id= b=[860, 2145, 996, 2223] t='' d='Notifications' checked=false
+View id= b=[42, 2330, 1040, 2338] t='Tick the 3 required items above' d='' checked=None

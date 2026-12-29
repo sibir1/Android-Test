@@ -1,0 +1,227 @@
+API 34 14 locale  webview ['Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)']
+
+### install
+Performing Streamed Install
+Success
+['versionCode=22', 'versionName=1.4.0']
+   -> OK
+
+### first launch: consent screen, no permission dialog yet
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '4524')]
+uiautomator nodes 7 webview bounds [0, 128, 1080, 2337]
+first texts: ['English', 'Русский', 'עברית', '💧', 'Welcome to AquaBalance', 'AquaBalance helps you log water and remember to drink during the day. It is a wellness app: it is not a medical device and does not give medical advice. Your data stays on your device and is never sent to servers — no accounts, no ads. If y', 'it is not a medical device and does not give medical advice', '⚕️ Special situations & warnings →', 'Required', 'on', 'I am 18 or older.', 'on', 'I accept the Terms of Use and have read the Privacy Policy.', 'Terms of Use', 'Privacy Policy', 'on', "I understand that AquaBalance does not replace a doctor and that the water goal is approximate. If I have a medical condition, am pregnant, have a fluid restriction or take medicines, I will follow my doctor's instructions.", 'Optional — you can change these later in Settings', 'Notifications — reminders to drink water. Reminders are off.', 'Notifications', 'Reminders are off.', 'Notifications', 'Tick the 3 required items above']
+cdp ok: True
+permission dialog before consent: False
+   -> OK
+
+### consent: switch to Russian
+   -> OK
+
+### consent: Continue without ticks is blocked
+hint shown: True ['⚠️ Отметьте подтверждение возраста (18+)', '⚠️ Отметьте подтверждение возраста (18+)']
+   -> OK
+
+### consent: tick 3 boxes, notifications on, continue
+checkboxes after ticking: ['true', 'true', 'true'] taps 3
+switches: [('Уведомления', 'false')]
+notification permission dialog: True
+switch after: ['true']
+notification permission: ['POST_NOTIFICATIONS: granted=true']
+   -> OK
+
+### welcome: Start
+['Ориентировочная цель для здоровых взрослых, не медицинская рекомендация.', 'AquaBalance', 'Ориентировочная цель по воде на основе общих справочных значений (EFSA) — только чистая вода', '📝 Учёт воды', '🥤 Выбор стакана', '⏰ Напоминания', 'Начать →', 'Ориентировочный расчёт: вес × коэффициент + активность и жара • только вода']
+   -> OK
+
+### profile step 1: name, weight 80
+fields: [('', [191, 661, 1001, 750]), ('25', [760, 1031, 928, 1120]), ('175', [760, 1173, 928, 1262]), ('70', [760, 1316, 928, 1405])]
+   -> OK
+
+### profile step 2: activity, calculate
+result texts: ['Ориентировочная цель для здоровых взрослых, не медицинская рекомендация.', '✓', 'Denis, твоя цель!', 'Ориентир только по чистой воде • без кофе/чая/алкоголя', '⚕️ Ориентировочная цель для здоровых взрослых, не медицинская рекомендация.', '• Пейте равномерно в течение дня, не «догоняйте» цель вечером.', '• Цель в приложении — ориентир, а не задание, которое нужно выполнить любой ценой.', 'Особые ситуации и предупреждения →', 'ТВОЯ ОРИЕНТИРОВОЧНАЯ ЦЕЛЬ', 'ЧИСТОЙ ВОДЫ', '2.7л', '2720 мл / день', 'ВСЕГО ЖИДКОСТИ', '3.4л', '3400 мл с едой', 'Формула: 80кг × 35 = 2800мл + 600 активность = 3400мл ×0.8 = 2720мл воды 35мл/кг базовый ориентир ×0.8 чистая вода +жара по желанию', 'Формула:', '35мл/кг', 'базовый ориентир', '×0.8', 'чистая вода', '+жара', 'по желанию', 'EFSA (EU)', 'NASEM (USA)']
+   -> OK
+
+### result: go to tracker
+permission dialog: False
+   -> OK
+
+### home: menu button stays visible when scrolled
+menu visible at top: True after scroll: False scrollY 233.14285278320312
+overflow-x html/body: {"html":"hidden","body":"hidden"}
+probe: with overflow-x:clip instead of hidden, menu visible after scroll: True
+profile tab: menu visible after scroll: False
+   -> FAIL
+
+### drink 250 and +100
+drunk: 0 250 350
+   -> OK
+
+### undo last entry
+after undo: 250
+   -> OK
+
+### large intake warning
+drunk 1250 warning True ['Вы записали много воды за короткое время. Пейте равномерно; при недомогании обратитесь к врачу.']
+   -> OK
+
+### glass tab: custom size 275
+['←', 'AquaBalance', '1250 / 2720 мл', '☰', 'AquaBalance — wellness-приложение, не медицинское изделие. Данные хранятся только на вашем устройстве и не отправляются на серверы. Если вы включите Health Connect, данные о воде записываются в него на этом же устройстве.', 'Размер стакана', 'Выбери стандартный или свой — только для воды', '🥤 Мои ёмкости — бутылка, кружка, свои', '150 мл', '150 мл', '200 мл', '200 мл', '250 мл', '250 мл', '330 мл', '330 мл', '400 мл', '400 мл', '500 мл', '500 мл', 'СВОЙ ОБЪЕМ', 'Например 275', 'мл', 'OK', 'Диапазон 50–1000 мл. Поле можно полностью очистить.', 'ТЕКУЩИЙ', '250 мл', '10.9 стаканов = цель', '💧']
+home shows 275: True
+   -> OK
+
+### history tab
+['←', 'AquaBalance', '1250 / 2720 мл', '☰', 'AquaBalance — wellness-приложение, не медицинское изделие. Данные хранятся только на вашем устройстве и не отправляются на серверы. Если вы включите Health Connect, данные о воде записываются в него на этом же устройстве.', 'История 7 дней', 'Только чистая вода • календарь по дням', 'ср', '0', 'чт', '0', 'пт', '0', 'сб', '0', 'вс', '0', 'пн', '0', 'вт', '1250', 'СРЕДНЕЕ', '179 мл', '7% от цели', 'ЛУЧШИЙ', '1250 мл', 'ЦЕЛЬ', '2720 мл', 'ВСЕ ЗАПИСИ', '💧 29.12.2026 в 12:07', '250мл', '💧 29.12.2026 в 12:07', '250мл', '💧 29.12.2026 в 12:07', '250мл', '💧 29.12.2026 в 12:07', '250мл', '💧 29.12.2026 в 12:06', '250мл', 'Копировать дневник']
+   -> OK
+
+### profile tab
+['←', 'AquaBalance', '1250 / 2720 мл', '☰', 'AquaBalance — wellness-приложение, не медицинское изделие. Данные хранятся только на вашем устройстве и не отправляются на серверы. Если вы включите Health Connect, данные о воде записываются в него на этом же устройстве.', 'AquaBalance', 'PRO', '🔒', 'Откройте функции PRO: дневник воды, итоги недели, виджет, поправка на жару, Health Connect', '✓ Итоги недели', '✓', '✓ Дневник воды PDF', '✓', '✓ Виджет и плитка быстрых настроек', '✓', '✓ Ручная поправка на жару', '✓', '✓ Синхронизация Health Connect', '✓', 'Подробнее о PRO', 'DEBUG: включить тестовый PRO', 'ЖАРА СЕГОДНЯ', 'Небольшая ручная поправка к цели. Сбрасывается каждый день. Не медицинская рекомендация.', '⚕️ Ручная поправка на жаркий день; ориентируйтесь на самочувствие. Не медицинская рекомендация.', 'Особые ситуации и предупреждения →', 'Доступно в PRO', 'Ручная поправка на жару входит в AquaBalance PRO. Без неё используется базовая цель.', 'Открыть AquaBalance PRO']
+   -> OK
+
+### paywall without Play
+['AquaBalance PRO', 'PRO', '✕', 'AquaBalance PRO', 'Всё для привычки пить воду', '✓ Дневник воды в PDF', '✓', '✓ Итоги недели: сводка и воскресное уведомление', '✓', '✓ Виджет и плитка быстрых настроек', '✓', '✓ Ручная поправка на жару', '✓', '✓ Синхронизация с Health Connect', '✓', 'Месяц Гибко — /месяц', 'Месяц', 'Гибко', '—', '/месяц', 'Год Популярный Лучшая цена — /год', 'Год Популярный', 'Популярный', 'Лучшая цена', '—', '/год', 'Навсегда Выгодно Плати один раз — один раз', 'Навсегда Выгодно', 'Выгодно', 'Плати один раз', '—', 'один раз', 'ℹ️ Покупки сейчас недоступны. Установи приложение из Google Play и проверь вход в аккаунт Google и интернет.', 'Покупки недоступны', 'Оплата и отмена — через Google Play.', 'PRO включается сразу после покупки. В ЕС/ЕЭЗ, завершая покупку, вы просите начать предоставление PRO немедленно и подтверждаете, что в случаях, предусмотренных законом, после начала вы теряете право отказаться от покупки в течение 14 дней. ']
+alive after buy tap: True
+   -> OK
+
+### quick settings tile (free -> paywall)
+add-tile 
+click-tile 
+['AquaBalance PRO', 'PRO', '✕', 'AquaBalance PRO', 'Всё для привычки пить воду', '✓ Дневник воды в PDF', '✓', '✓ Итоги недели: сводка и воскресное уведомление', '✓', '✓ Виджет и плитка быстрых настроек', '✓', '✓ Ручная поправка на жару', '✓', '✓ Синхронизация с Health Connect', '✓', 'Месяц Гибко — /месяц', 'Месяц', 'Гибко', '—', '/месяц']
+   -> OK
+
+### debug PRO switch
+['←', 'AquaBalance', 'PRO', '1250 / 2720 мл', '☰', 'AquaBalance — wellness-приложение, не медицинское изделие. Данные хранятся только на вашем устройстве и не отправляются на серверы. Если вы включите Health Connect, данные о воде записываются в него на этом же устройстве.', 'AquaBalance PRO', 'АКТИВЕН', '👑', 'Все функции PRO разблокированы. Спасибо за поддержку!', '✓ Итоги недели', '✓', '✓ Дневник воды PDF', '✓', '✓ Виджет и плитка быстрых настроек', '✓', '✓ Ручная поправка на жару', '✓', '✓ Синхронизация Health Connect', '✓', 'DEBUG: выключить тестовый PRO', 'ЖАРА СЕГОДНЯ', 'Небольшая ручная поправка к цели. Сбрасывается каждый день. Не медицинская рекомендация.', '⚕️ Ручная поправка на жаркий день; ориентируйтесь на самочувствие. Не медицинская рекомендация.', 'Особые ситуации и предупреждения →', 'Обычный день без надбавки Жарко +400 мл Очень жарко +700 мл', 'Обычный день без надбавки', 'Обычный день', 'без надбавки', 'Жарко +400 мл']
+   -> OK
+
+### quick settings tile (PRO -> +glass)
+app open, after tile: 1250 -> 1250
+app in background, tile, resume: [1250, 1250, 1250, 1250, 1250]
+app closed, tile, cold start: [1250, 1250, 1250, 1250, 1250]
+after one more resume: 1250
+   -> FAIL
+
+### sheets: notifications + test reminder
+['←', 'Уведомления', 'Особые ситуации', 'Уведомления', 'Дневник и синхронизация', 'Почему не приходят уведомления', 'Android экономит батарею и может откладывать напоминания. Проверь пункты ниже — статус обновляется сам. Напоминания приходят примерно в заданное время (± несколько минут).', '✅ Разрешение на уведомления', 'Разрешено', 'Настройки', '✅ Напоминания в приложении', 'С 09:00 до 21:00, каждые 2 ч', 'Итоги недели', 'Сводка по воскресеньям в 19:00 · следующая: вс, 3 янв.', '⚠️ Оптимизация батареи', 'Найди AquaBalance в списке и выбери «Не оптимизировать» / «Без ограничений»', 'Открыть', '✅ Режим «Не беспокоить»', 'Выключен', 'Открыть', 'Тестовое уведомление', 'О приложении', 'Советы для твоего телефона', 'Samsung: Настройки → Обслуживание устройства → Батарея → Ограничения фоновых процессов → убери AquaBalance из «Спящих» и «Глубоко спящих» приложений.', 'Xiaomi / Redmi / POCO: Настройки → Приложения → AquaBalance → Автозапуск (вкл.) и Контроль активности → «Нет ограничений».']
+notifications: [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+   -> OK
+
+### sheets: special situations (doctor mode warning)
+warning screen: False
+   -> OK
+
+### sheets: diary and PDF (PRO)
+['←', 'Дневник и синхронизация', 'Особые ситуации', 'Уведомления', 'Дневник и синхронизация', 'Дневник воды (PDF)', '⚕️ PDF содержит только ваши записи, без медицинских выводов; храните его бережно.', 'Особые ситуации и предупреждения →', 'Сколько воды и когда ты пил за последние 7 дней — только данные, без выводов. Откроется меню «Поделиться».', 'Скачать / отправить PDF', 'Health Connect', '⚕️ Записываем в Health Connect только выпитую воду; управлять доступом можно в Health Connect.', 'Особые ситуации и предупреждения →', 'Только запись: AquaBalance отправляет выпитую воду в Health Connect и ничего не читает.', 'Синхронизация воды', 'Статус: доступно', 'Настройки Health Connect', '🔒 Политика конфиденциальности', 'AquaBalance — wellness-приложение, не медицинское изделие. Данные хранятся только на вашем устройстве и не отправляются на серверы. Если вы включите Health Connect, данные о воде записываются в него на этом же устройстве.']
+pdf tap True front False ['Sharing 1 file', 'aquabalance-diary-2026-12-29.pdf', 'No recommended people to share with', 'Nearby Share', 'Print', 'Drive', 'Messages', 'Bluetooth']
+   -> OK
+
+### pages: awards, weekly, containers, legal
+Достижения True True
+Итоги недели True True
+Мои ёмкости True True
+Политика конфиденциальности True True
+   -> OK
+
+### reminders scheduled
+ALARMS ['29.12 15:07', '29.12 16:56', '29.12 18:09', '29.12 19:22', '29.12 20:34', '30.12 10:12', '30.12 11:25', '30.12 12:38', '30.12 13:51', '30.12 15:03', '30.12 16:16', '30.12 17:29', '30.12 18:42', '30.12 19:55', '30.12 21:00', '31.12 10:12', '31.12 11:25', '31.12 12:38', '31.12 13:51', '31.12 15:03', '31.12 16:16', '31.12 17:29', '31.12 18:42', '31.12 19:55', '31.12 21:00', '01.01 10:12', '01.01 11:25', '01.01 12:38', '01.01 13:51', '01.01 15:03', '01.01 16:16', '01.01 17:29', '01.01 18:42', '01.01 19:55', '01.01 21:00', '02.01 10:12', '02.01 11:25', '02.01 12:38', '02.01 13:51', '02.01 15:03', '02.01 16:16', '02.01 17:29', '02.01 18:42', '02.01 19:55', '02.01 21:00', '03.01 10:12', '03.01 11:25', '03.01 12:38', '03.01 13:51', '03.01 15:03', '03.01 16:16', '03.01 17:29', '03.01 18:42', '03.01 19:00', '03.01 19:55', '03.01 21:00', '04.01 10:12', '04.01 11:25', '04.01 12:38', '04.01 13:51', '04.01 15:03', '04.01 16:16', '04.01 17:29', '04.01 18:42', '04.01 19:55', '04.01 21:00', '05.01 10:12', '05.01 11:25', '05.01 12:38', '05.01 13:51', '05.01 15:03', '05.01 16:16', '05.01 17:29', '05.01 18:42', '05.01 19:55', '05.01 21:00', '06.01 10:12', '06.01 11:25', '06.01 12:38', '06.01 13:51', '06.01 15:03', '06.01 16:16', '06.01 17:29', '06.01 18:42', '06.01 19:55', '06.01 21:00', '07.01 10:12', '07.01 11:25', '07.01 12:38', '07.01 13:51', '07.01 15:03', '07.01 16:16', '07.01 17:29', '07.01 18:42', '07.01 19:55', '07.01 21:00', '08.01 10:12', '08.01 11:25', '08.01 12:38', '08.01 13:51', '08.01 15:03', '08.01 16:16', '08.01 17:29', '08.01 18:42', '08.01 19:55', '08.01 21:00', '09.01 10:12', '09.01 11:25', '09.01 12:38', '09.01 13:51', '09.01 15:03', '09.01 16:16', '09.01 17:29', '09.01 18:42', '09.01 19:55', '09.01 21:00', '10.01 10:12', '10.01 11:25', '10.01 12:38', '10.01 13:51', '10.01 15:03', '10.01 16:16', '10.01 17:29', '10.01 18:42', '10.01 19:55', '10.01 21:00', '11.01 10:12', '11.01 11:25', '11.01 12:38', '11.01 13:51', '11.01 15:03', '11.01 16:16', '11.01 17:29', '11.01 18:42', '11.01 19:55', '11.01 21:00']
+   -> OK
+
+### reminder fires (clock jump)
+restarting adbd as root
+before Tue Dec 29 12:12:50 UTC 2026 notifs 1
+  step 0: 12:42 UTC [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+  step 1: 13:12 UTC [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+  step 2: 13:42 UTC [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+  step 3: 14:13 UTC [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+  step 4: 14:43 UTC [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+  step 5: 15:13 UTC [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+  step 6: 15:43 UTC [['android.title=String (💧 AquaBalance)', 'android.text=String (Тестовое напоминание. Попробуй кнопки +250 / +500 / Позже)']]
+  step 7: 16:13 UTC [[], ['android.title=String (💧 AquaBalance)', 'android.text=String (Записано сегодня: 1250 из 2720 мл. Время для стакана воды 💧)']]
+   -> OK
+
+### restart keeps data
+cdp error: WebSocketConnectionClosedException('Connection to remote host was lost.')
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '2701')]
+drunk after restart 1525
+   -> OK
+
+### Hebrew RTL
+['💧', 'AquaBalance', 'PRO', '1525 / 2720 מ״ל', '☰', 'יעד משוער למבוגרים בריאים, אינו ייעוץ רפואי.', '🔥 התחל רצף היום השג את היעד — והרצף יתחיל 🏆 2/12', '🔥', 'התחל רצף היום', 'השג את היעד — והרצף יתחיל', '🏆 2/12', 'שלום, Denis', 'היום • מים בלבד', '56%', 'נשתה', 'יעד', '2720 מ״ל', 'נותרו', '1195 מ״ל', 'כוס', '275 מ״ל', '💧 שתייה 275מ״ל', '💧', '🥛 +250 כוס', '🥛']
+hebrew strings 27 dir rtl menu button [53, 154, 158, 259]
+   -> OK
+
+### dark theme
+   -> OK
+
+### large font 1.3
+   -> OK
+
+### rotation
+cdp error: WebSocketConnectionClosedException('Connection to remote host was lost.')
+   -> OK
+
+### back: tab -> menu -> home -> exit
+back from tab opened via menu -> menu shown again: True
+second back -> home: True
+after 1st back on home still in app: True after quick 2nd back out: True
+cdp error: WebSocketConnectionClosedException('Connection to remote host was lost.')
+   -> OK
+
+### monkey 3000
+syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--throttle"
+ arg: "60"
+ arg: "-s"
+ arg: "7"
+ arg: "--ignore-security-exceptions"
+ arg: "3000"
+data="com.denisairtech.aquabalance"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=4 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=6 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--throttle" mCurArgData="null" mNextArg=8 argwas="--throttle" nextarg="60"
+data="60"
+data="7"
+arg="--ignore-security-exceptions" mCurArgData="null" mNextArg=12 argwas="--ignore-security-exceptions" nextarg="3000"
+
+   -> OK
+
+### crashes
+### js console
+
+### SUMMARY
+OK   install 
+OK   first launch: consent screen, no permission dialog yet 
+OK   consent: switch to Russian 
+OK   consent: Continue without ticks is blocked 
+OK   consent: tick 3 boxes, notifications on, continue 
+OK   welcome: Start 
+OK   profile step 1: name, weight 80 
+OK   profile step 2: activity, calculate 
+OK   result: go to tracker 
+FAIL home: menu button stays visible when scrolled 
+OK   drink 250 and +100 
+OK   undo last entry 
+OK   large intake warning 
+OK   glass tab: custom size 275 
+OK   history tab 
+OK   profile tab 
+OK   paywall without Play 
+OK   quick settings tile (free -> paywall) 
+OK   debug PRO switch 
+FAIL quick settings tile (PRO -> +glass) 
+OK   sheets: notifications + test reminder 
+OK   sheets: special situations (doctor mode warning) 
+OK   sheets: diary and PDF (PRO) 
+OK   pages: awards, weekly, containers, legal 
+OK   reminders scheduled 
+OK   reminder fires (clock jump) 
+OK   restart keeps data 
+OK   Hebrew RTL 
+OK   dark theme 
+OK   large font 1.3 
+OK   rotation 
+OK   back: tab -> menu -> home -> exit 
+OK   monkey 3000 
