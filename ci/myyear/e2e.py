@@ -130,12 +130,14 @@ def _():
 @step('first start and onboarding')
 def _():
     log('start',start(4)); shot('onboarding_1')
-    pages=0
+    pages=0; over=False
     for i in range(8):
-        if find(None,id='permission_message') or one('recordBtn'): break
+        ns=nodes(); perm=any(x['id']=='permission_message' for x in ns); onb=any(re.search(r'^(Далее|Next)$|Начать мой год|Start my year',x['t']) for x in ns)
+        if perm and onb: over=True; log('BUG: permission dialog over the welcome page',i+1); shot('perm_over_welcome'); break
+        if perm or any(x['id']=='recordBtn' for x in ns): break
         if tap(r'(Начать мой год|Start my year)',wait=2,must=False): pages+=1; time.sleep(2); continue
         if tap(r'^(Далее|Next)$',wait=3,must=False): pages+=1; shot(f'onboarding_{i+2}'); continue
-    log('onboarding buttons pressed:',pages); time.sleep(1); return pages>=1 and bool(find(None,id='permission_message') or one('recordBtn'))
+    log('onboarding buttons pressed:',pages); time.sleep(1); return (not over) and pages>=4 and bool(find(None,id='permission_message') or one('recordBtn'))
 @step('permissions camera, mic, notifications')
 def _():
     k=0
