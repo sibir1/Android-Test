@@ -1,0 +1,70 @@
+name: Family Stickers Android emulator
+# Tests the owner's debug APK from builds/familystickers (no sources here). The APK is not put in artifacts.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/familystickers-emulator.yml', 'ci/familystickers/**', 'builds/familystickers/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: familystickers-emulator
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.repository == 'sibir1/Android-Test' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 35, 36]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Join supplied debug APK and check SHA-256
+        run: |
+          mkdir -p results
+          cat builds/familystickers/part-* > app.apk
+          echo "$(cat builds/familystickers/SHA256)  app.apk" | sha256sum -c -
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/aapt2" dump badging app.apk | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|native-code)" | tee results/badging.txt
+          grep "package: name='com.denisairtech.familystickers'" results/badging.txt
+      - name: Prepare KVM
+        run: |
+          test -c /dev/kvm
+          sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+      - name: Run UI tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          script: python3 ci/familystickers/e2e.py ${{ matrix.api }} app.apk
+      - name: Summary
+        if: always()
+        run: test -f results/report.md && cat results/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Save report and screenshots (no APK, no sources)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: familystickers-${{ matrix.api }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/*.png
+            results/*.txt
+            results/*.md
+          retention-days: 7
+      - name: Publish report and screenshots to branch familystickers-results-API (no APK)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BR: familystickers-results-${{ matrix.api }}
+        run: |
+          mkdir -p pub && cp results/*.png results/*.md results/*.txt pub/ 2>/dev/null || true
+          cd pub && git init -q -b "$BR" && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -q --allow-empty -m "Family Stickers run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "HEAD:$BR"
