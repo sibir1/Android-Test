@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: familystickers-emulator
+  group: familystickers-emulator-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   test:
