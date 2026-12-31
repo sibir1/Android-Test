@@ -92,7 +92,7 @@ if MODE=='mlkit':
     @step('real Google model')
     def _():
         for i in range(4):
-            sh('logcat -c'); sh(f'am instrument -w -e class {PKG}.selftest.StickerTest#realModel {PKG}/androidx.test.runner.AndroidJUnitRunner',t=400); l=sh('logcat -d -s SELFTEST:I'); log(l)
+            sh('logcat -c'); sh(f'am instrument -w -e class {PKG}.selftest.StickerTest#realModel {PKG}/androidx.test.runner.AndroidJUnitRunner',t=400); l=sh('logcat -d -s SELFTEST:I'); log(l); open(f'{OUT}/mlkit-logcat{i}.txt','w').write('\n'.join([x for x in sh('logcat -d').splitlines() if re.search(r'(?i)mlkit|segment|moduleinstall|DynamiteModule|chimera|tflite',x)][-300:]))
             if 'MLKIT available' in l:
                 open(f'{OUT}/mlkit.png','wb').write(adb('exec-out','run-as',PKG,'cat','files/selftest/mlkit.png',b=True)); return True
             time.sleep(45)
@@ -105,6 +105,7 @@ def _():
     log(runas('ls -la files/')); ls=runas('ls files/selftest'); log(ls)
     for f in [x for x in ls.split() if re.match(r'^\w+\.(png|jpg)$',x)]:
         d=runas(f'cat files/selftest/{f}',b=True); open(f'{OUT}/selftest-{f}' if f.endswith('.png') else f'/tmp/{f}','wb').write(d)
+    open(f'{OUT}/mlkit-logcat.txt','w').write('\n'.join([x for x in sh('logcat -d').splitlines() if re.search(r'(?i)mlkit|segment|moduleinstall|DynamiteModule|chimera',x)][-400:]))
     return bool(re.search(r'OK \(\d+ tests\)',r))
 @step('clean first launch in English')
 def _(): sh(f'pm clear {PKG}'); log(start()); dump('home'); return has('Turn photos into stickers') and has(id='create_pack')
@@ -190,7 +191,7 @@ def _():
     return 'friends' in q['stickers'][0]['design']['text'] and q['stickers'][0]['design']['decor']=='HEARTS' and q['contentVersion']>v and g[0]!=f[0] and g[1:]==f[1:]
 @step('leaving editor asks before losing changes')
 def _():
-    tapxy(find(id='sticker')[1]['b']); tap('^Edit$'); has(id='preview'); tap(id='tab2'); tap(id='dec_STARS'); back(); ok=has('Leave without saving'); tap('^Leave$'); return ok and has('Add to WhatsApp')
+    tapxy(find(id='sticker')[1]['b']); tap('^Edit$'); has(id='preview'); tap(id='tab2'); tap(id='dec_HEARTS'); back(); ok=has('Leave without saving'); tap('^Leave$'); return ok and has('Add to WhatsApp')
 @step('no messenger installed: clear message')
 def _():
     tap(id='to_whatsapp'); a=has('WhatsApp is not installed'); shot('no_whatsapp'); tap('^OK$'); tap(id='to_telegram'); b=has('Telegram is not installed'); tap('^OK$'); return a and b
@@ -220,19 +221,26 @@ def docs_save():
 def _():
     home(); tap(id='nav_settings'); shot('settings'); scrolltap(id='backup'); docs_save(); q=sh('ls -l /sdcard/Download /sdcard/Documents 2>/dev/null; find /sdcard/Download /sdcard/Documents -name "family-stickers*.zip" 2>/dev/null'); log(q)
     f=re.findall(r'/\S*family-stickers\S*\.zip',q); assert f,'no zip'; adb('pull',f[0],'/tmp/b.zip'); z=zipfile.ZipFile('/tmp/b.zip'); log(len(z.namelist()),z.testzip()); globals()['ZIP']=f[0]; return z.testzip() is None and z.namelist()[0]=='manifest.json'
+def pickfile(name,wait):
+    e=time.time()+wait
+    while time.time()<e:
+        r=[x for x in nodes() if x['id']=='title' and x['t']==name]
+        if r: tapxy(r[0]['b']); return True
+        time.sleep(1)
+    return False
 def openzip(name):
     scrolltap(id='restore'); time.sleep(3); 
-    if not tap(re.escape(name),wait=4,must=False):
-        shot('open_dialog'); dump('open_dialog'); tap('Show roots',wait=4); tap('^Downloads$',last=True); time.sleep(2); tap(re.escape(name),wait=8)
-    time.sleep(5)
+    if not pickfile(name,6):
+        shot('open_dialog'); dump('open_dialog'); tap('Show roots',wait=4); tap('^Downloads$',last=True); time.sleep(2); assert pickfile(name,8),'file not visible'
+    time.sleep(1)
 @step('restore the same backup: no duplicates')
-def _(): a=packs(); openzip(os.path.basename(ZIP)); shot('restored_same'); return packs()==a
+def _(): a=packs(); openzip(os.path.basename(ZIP)); ok=has('already here: 2',wait=6); shot('restored_same'); return packs()==a and ok
 @step('damaged backup is refused, packs intact')
 def _():
     a=packs(); d=bytearray(open('/tmp/b.zip','rb').read()); m=len(d)//2; d[m:m+64]=b'\x07'*64; open('/tmp/damaged.zip','wb').write(d); adb('push','/tmp/damaged.zip','/sdcard/Download/damaged.zip'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(3); openzip('damaged.zip'); ok=has('damaged or is not',wait=5); shot('damaged'); return packs()==a and ok
 @step('clean install, then restore')
 def _():
-    a=packs(); sh(f'pm clear {PKG}'); start(); assert not packdirs(); tap(id='nav_settings'); openzip(os.path.basename(ZIP)); shot('restored_clean'); b=packs(); f=lambda q:{k:[s['file'] for s in v['stickers']] for k,v in q.items()}; return f(a)==f(b) and len(b)>0
+    a=packs(); sh(f'pm clear {PKG}'); start(); assert not packdirs(); tap(id='nav_settings'); openzip(os.path.basename(ZIP)); ok=has('^Restored: 2',wait=6); shot('restored_clean'); b=packs(); f=lambda q:{k:[s['file'] for s in v['stickers']] for k,v in q.items()}; return ok and f(a)==f(b) and len(b)==2
 @step('reboot keeps packs')
 def _():
     a=packs(); adb('reboot'); time.sleep(20); adb('wait-for-device',t=200)
@@ -256,7 +264,7 @@ def _():
     sh('cmd connectivity airplane-mode enable'); time.sleep(2); sh(f'am force-stop {PKG}'); start(); tap(id='nav_packs'); tap(id='pack_row',last=True); ok=has(id='sticker'); sh('cmd connectivity airplane-mode disable'); return ok
 @step('monkey 4000 events')
 def _():
-    r=sh(f'monkey -p {PKG} --throttle 40 --pct-syskeys 0 -s 7 4000',t=500); log([x for x in r.splitlines() if x.startswith('**') or x.startswith('//') or 'finished' in x or 'aborted' in x][:20]); return 'CRASH' not in r and 'NOT RESPONDING' not in r and 'Monkey finished' in r
+    r=sh(f'monkey -p {PKG} --throttle 40 --pct-syskeys 0 -s 7 4000',t=500); open(f'{OUT}/monkey.txt','w').write(r[-6000:]); log([x for x in r.splitlines() if x.startswith('**') or x.startswith('//') or 'finished' in x or 'aborted' in x][:20]); return 'CRASH' not in r and 'NOT RESPONDING' not in r and 'Monkey finished' in r
 @step('no crashes, no ANR, memory')
 def _():
     l=sh('logcat -d',t=120); c=[x for x in l.splitlines() if ('FATAL EXCEPTION' in x or f'ANR in {PKG}' in x)]; i=[k for k,x in enumerate(l.splitlines()) if 'FATAL EXCEPTION' in x]
