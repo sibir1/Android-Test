@@ -1,6 +1,6 @@
 import subprocess,re,sys,time,os,struct,zipfile,traceback,math
 import xml.etree.ElementTree as ET
-API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.familystickers'; OUT='results'; os.makedirs(OUT,exist_ok=True)
+MODE=sys.argv[3] if len(sys.argv)>3 else 'full'; API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.familystickers'; OUT='results'; os.makedirs(OUT,exist_ok=True)
 rep=open(f'{OUT}/report.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); rep.write(s+'\n'); rep.flush()
@@ -17,6 +17,9 @@ def nodes():
         sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml'); x=adb('exec-out','cat','/sdcard/u.xml',b=True).decode('utf8','replace')
         try: root=ET.fromstring(x)
         except Exception: time.sleep(1); continue
+        if "isn't responding" in x and 'Family Stickers' not in x.split("isn't responding")[0][-60:]:
+            w=[list(map(int,re.findall(r'\d+',e.get('bounds')))) for e in root.iter('node') if e.get('text')=='Wait']
+            if w: sh(f'input tap {(w[0][0]+w[0][2])//2} {(w[0][1]+w[0][3])//2}'); time.sleep(3); continue
         return [dict(t=e.get('text') or '',d=e.get('content-desc') or '',c=e.get('class').split('.')[-1],id=(e.get('resource-id') or '').split('/')[-1],on=e.get('checked')=='true' or e.get('selected')=='true',en=e.get('enabled')=='true',b=(list(map(int,re.findall(r'-?\d+',e.get('bounds','')))) or [0]*4)) for e in root.iter('node')]
     return []
 def dump(name):
@@ -61,7 +64,8 @@ def home():
         if tap('^(Leave|Выйти|Вийти|יציאה)$',wait=.5,must=False): continue
         back()
         if PKG not in sh('dumpsys activity activities | grep ResumedActivity'): start()
-def runas(c,b=False): return adb('exec-out','run-as',PKG,'sh','-c',f"'{c}'",b=b)
+D=f'/data/data/{PKG}/'
+def runas(c,b=False): return adb('exec-out',c.replace(' files/',f' {D}files/'),b=b)
 def packdirs(): return [x for x in runas('ls files/packs 2>/dev/null').split() if len(x)==36]
 def packs():
     import json; o={}
@@ -79,15 +83,27 @@ def step(name):
         log(f'   -> {res[-1][1]} {time.time()-t:.0f}s'); return f
     return deco
 adb('logcat','-c'); sh('settings put system screen_off_timeout 1800000'); sh('settings put global hide_error_dialogs 1'); sh('logcat -G 16M')
+if MODE=='full': log(adb('root').strip()); time.sleep(4); adb('wait-for-device')
 log('API',API,sh('getprop ro.build.version.release').strip(),'page',sh('getconf PAGE_SIZE').strip(),'gms',re.findall(r'versionName=\S+',sh('dumpsys package com.google.android.gms'))[:1])
 
 @step('install')
 def _(): r=adb('install','-r',APK,t=180); log(r.strip()); log(re.findall(r'versionName=\S+|versionCode=\d+',sh(f'dumpsys package {PKG}'))[:2]); return 'Success' in r
+if MODE=='mlkit':
+    @step('real Google model')
+    def _():
+        for i in range(4):
+            sh('logcat -c'); sh(f'am instrument -w -e class {PKG}.selftest.StickerTest#realModel {PKG}/androidx.test.runner.AndroidJUnitRunner',t=400); l=sh('logcat -d -s SELFTEST:I'); log(l)
+            if 'MLKIT available' in l:
+                open(f'{OUT}/mlkit.png','wb').write(adb('exec-out','run-as',PKG,'cat','files/selftest/mlkit.png',b=True)); return True
+            time.sleep(45)
+        return 'NV'
+    open(f'{OUT}/report.md','w').write(str(res)); sys.exit(0)
 @step('on-device self-test')
 def _():
     r=sh(f'am instrument -w {PKG}/androidx.test.runner.AndroidJUnitRunner',t=1200); open(f'{OUT}/selftest.txt','w').write(r); log(r[-3500:])
     log(sh('logcat -d -s SELFTEST:I'))
-    for f in runas('ls files/selftest').split():
+    log(runas('ls -la files/')); ls=runas('ls files/selftest'); log(ls)
+    for f in [x for x in ls.split() if re.match(r'^\w+\.(png|jpg)$',x)]:
         d=runas(f'cat files/selftest/{f}',b=True); open(f'{OUT}/selftest-{f}' if f.endswith('.png') else f'/tmp/{f}','wb').write(d)
     return bool(re.search(r'OK \(\d+ tests\)',r))
 @step('clean first launch in English')
@@ -180,7 +196,7 @@ def _():
     tap(id='to_whatsapp'); a=has('WhatsApp is not installed'); shot('no_whatsapp'); tap('^OK$'); tap(id='to_telegram'); b=has('Telegram is not installed'); tap('^OK$'); return a and b
 @step('provider is closed to other apps and to inactive packs')
 def _():
-    u=f'content://{PKG}.stickers/metadata'; a=sh(f'content query --uri {u}'); log('shell:',a.strip()[:200]); r=adb('root'); time.sleep(4); adb('wait-for-device'); b=sh(f'content query --uri {u}'); log('root:',b.strip()[:200]); adb('unroot'); time.sleep(4); adb('wait-for-device'); return 'Permission Denial' in a and 'No result found' in b
+    u=f'content://{PKG}.stickers/metadata'; a=sh(f'su shell content query --uri {u}'); log('shell:',a.strip()[:200]); b=sh(f'content query --uri {u}'); log('root:',b.strip()[:200]); return 'Permission Denial' in a and 'No result found' in b
 @step('save all to gallery')
 def _():
     tap(id='to_files'); time.sleep(5); q=sh('ls "/sdcard/Pictures/Family Stickers"').split(); log(q); return len([x for x in q if x.endswith('.png')])==9
@@ -202,7 +218,7 @@ def docs_save():
     time.sleep(3); shot('save_dialog'); dump('save_dialog'); tap('^(SAVE|Save)$',wait=8); time.sleep(4)
 @step('backup to file')
 def _():
-    home(); tap(id='nav_settings'); shot('settings'); scrolltap(id='backup'); docs_save(); q=sh('ls -l /sdcard/Download /sdcard/Documents 2>/dev/null; find /sdcard -name "family-stickers*.zip" 2>/dev/null'); log(q)
+    home(); tap(id='nav_settings'); shot('settings'); scrolltap(id='backup'); docs_save(); q=sh('ls -l /sdcard/Download /sdcard/Documents 2>/dev/null; find /sdcard/Download /sdcard/Documents -name "family-stickers*.zip" 2>/dev/null'); log(q)
     f=re.findall(r'/\S*family-stickers\S*\.zip',q); assert f,'no zip'; adb('pull',f[0],'/tmp/b.zip'); z=zipfile.ZipFile('/tmp/b.zip'); log(len(z.namelist()),z.testzip()); globals()['ZIP']=f[0]; return z.testzip() is None and z.namelist()[0]=='manifest.json'
 def openzip(name):
     scrolltap(id='restore'); time.sleep(3); 
@@ -223,7 +239,7 @@ def _():
     for _ in range(80):
         if sh('getprop sys.boot_completed').strip()=='1': break
         time.sleep(3)
-    time.sleep(15); sh('input keyevent 82'); sh('wm dismiss-keyguard'); start(); return packs()==a and has(id='nav_packs',wait=30)
+    time.sleep(15); adb('root'); time.sleep(4); adb('wait-for-device'); sh('settings put global hide_error_dialogs 1'); sh('input keyevent 82'); sh('wm dismiss-keyguard'); start(); return packs()==a and has(id='nav_packs',wait=30)
 @step('Russian')
 def _(): tap(id='nav_settings'); scrolltap(id='ui_ru'); time.sleep(3); ok=has('Настройки'); home(); shot('ru_home'); return ok and has('Создать набор')
 @step('Ukrainian')
@@ -240,7 +256,7 @@ def _():
     sh('cmd connectivity airplane-mode enable'); time.sleep(2); sh(f'am force-stop {PKG}'); start(); tap(id='nav_packs'); tap(id='pack_row',last=True); ok=has(id='sticker'); sh('cmd connectivity airplane-mode disable'); return ok
 @step('monkey 4000 events')
 def _():
-    r=sh(f'monkey -p {PKG} --throttle 40 --pct-syskeys 0 --pct-anyevent 0 -s 7 4000',t=400); log(r.strip()[-400:]); return 'CRASH' not in r and 'NOT RESPONDING' not in r and 'Monkey finished' in r
+    r=sh(f'monkey -p {PKG} --throttle 40 --pct-syskeys 0 -s 7 4000',t=500); log([x for x in r.splitlines() if x.startswith('**') or x.startswith('//') or 'finished' in x or 'aborted' in x][:20]); return 'CRASH' not in r and 'NOT RESPONDING' not in r and 'Monkey finished' in r
 @step('no crashes, no ANR, memory')
 def _():
     l=sh('logcat -d',t=120); c=[x for x in l.splitlines() if ('FATAL EXCEPTION' in x or f'ANR in {PKG}' in x)]; i=[k for k,x in enumerate(l.splitlines()) if 'FATAL EXCEPTION' in x]

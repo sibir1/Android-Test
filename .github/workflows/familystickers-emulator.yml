@@ -19,6 +19,12 @@ jobs:
       fail-fast: false
       matrix:
         api: [34, 35, 36]
+        target: [google_apis]
+        mode: [full]
+        include:
+          - api: 35
+            target: google_apis_playstore
+            mode: mlkit
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,11 +46,11 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
-          target: google_apis
+          target: ${{ matrix.target }}
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
-          script: python3 ci/familystickers/e2e.py ${{ matrix.api }} app.apk
+          script: python3 ci/familystickers/e2e.py ${{ matrix.api }} app.apk ${{ matrix.mode }}
       - name: Summary
         if: always()
         run: test -f results/report.md && cat results/report.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -52,7 +58,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: familystickers-${{ matrix.api }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: familystickers-${{ matrix.api }}-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             results/*.png
             results/*.txt
@@ -62,7 +68,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          BR: familystickers-results-${{ matrix.api }}
+          BR: familystickers-results-${{ matrix.api }}${{ matrix.mode == 'mlkit' && '-mlkit' || '' }}
         run: |
           mkdir -p pub && cp results/*.png results/*.md results/*.txt pub/ 2>/dev/null || true
           cd pub && git init -q -b "$BR" && git config user.name ci && git config user.email ci@users.noreply.github.com
