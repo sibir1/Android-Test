@@ -1,0 +1,266 @@
+restarting adbd as root
+API 36 16 page 4096 gms ['versionName=25.26.35']
+
+### update from 0.1.0 keeps packs
+
+com.denisairtech.familystickers.selftest.StickerTest:.
+
+Time: 46.096
+
+OK (1 test)
+
+
+
+4 ['versionName=0.1.0']
+Performing Streamed Install
+Success ['versionName=0.2.0']
+   -> OK 86s
+
+### install
+Performing Streamed Install
+Success
+['versionCode=2', 'versionName=0.2.0']
+   -> OK 4s
+
+### on-device self-test
+
+com.denisairtech.familystickers.selftest.StickerTest:.......................
+
+Time: 194.349
+
+OK (23 tests)
+
+
+
+--------- beginning of main
+12-31 13:17:46.756  4940  4954 I SELFTEST: MLKIT unavailable null ms=142
+12-31 13:18:20.619  4940  4954 I SELFTEST: PERF photos=50 ms=30696 javaHeapMb=22 nativeHeapMb=18
+12-31 13:19:17.875  4940  4954 I SELFTEST: PERF photos=100 ms=57216 javaHeapMb=23 nativeHeapMb=20
+12-31 13:19:18.176  4940  4954 I SELFTEST: FX NONE ms=256
+12-31 13:19:18.516  4940  4954 I SELFTEST: FX CARTOON ms=293
+12-31 13:19:18.846  4940  4954 I SELFTEST: FX COMIC ms=292
+12-31 13:19:19.167  4940  4954 I SELFTEST: FX POP_ART ms=270
+12-31 13:19:19.479  4940  4954 I SELFTEST: FX PENCIL ms=270
+12-31 13:19:19.782  4940  4954 I SELFTEST: FX NEON ms=258
+12-31 13:19:20.280  4940  4954 I SELFTEST: FX HOLO ms=453
+12-31 13:19:20.548  4940  4954 I SELFTEST: FX RETRO ms=218
+12-31 13:19:20.913  4940  4954 I SELFTEST: FX ACCENT ms=317
+
+total 40
+drwxrwx--x 4 u0_a216 u0_a216 4096 2026-12-31 13:20 .
+drwx------ 8 u0_a216 u0_a216 4096 2026-12-31 13:17 ..
+drwx------ 6 u0_a216 u0_a216 4096 2026-12-31 13:20 packs
+-rw------- 1 u0_a216 u0_a216   24 2026-12-31 13:17 profileInstalled
+drwx------ 2 u0_a216 u0_a216 4096 2026-12-31 13:20 selftest
+
+captions.png  fx.png     photo0.jpg  props.png   themes.png
+decor.png     looks.png  photo1.jpg  styles.png
+frames.png    mix.png    photo2.jpg  texts.png
+
+   -> OK 201s
+
+### clean first launch in English
+[('LaunchState', 'COLD'), ('TotalTime', '2799')]
+   -> OK 13s
+
+### push sample photos
+/tmp/photo0.jpg: 1 file pushed, 0 skipped. 263.6 MB/s (41439 bytes in 0.000s)
+/tmp/photo1.jpg: 1 file pushed, 0 skipped. 221.6 MB/s (40508 bytes in 0.000s)
+/tmp/photo2.jpg: 1 file pushed, 0 skipped. 248.6 MB/s (41300 bytes in 0.000s)
+Row: 0 _display_name=photo0.jpg
+Row: 1 _display_name=photo1.jpg
+Row: 2 _display_name=photo2.jpg
+
+   -> OK 6s
+
+### cancel photo picker
+   -> OK 14s
+
+### pick 3 photos
+picker items 3
+   -> OK 26s
+
+### automatic background removal
+states ['FAILED', 'FAILED', 'FAILED']
+   -> NOT VERIFIED 0s
+
+### manual cutout: outline, erase, undo, save
+['MANUAL', 'MANUAL', 'MANUAL']
+   -> OK 69s
+
+### rotate and crop keep the original
+True True
+   -> OK 51s
+
+### choose phrases and style
+   -> OK 36s
+
+### generate pack
+[('My stickers 1', 9, 11)]
+   -> OK 15s
+
+### NEW: single sticker, colour before text shows a sample
+picker items 3
+move text disabled/enabled 1 1
+preview while typing [195, 307, 885, 997]
+   -> OK 69s
+
+### NEW: effect, frame colour, add-on, brush
+{'text': 'Hi! Max', 'font': 'RUBIK', 'textColor': -1, 'strokeColor': -15000278, 'textSize': 1.0, 'textPos': 'BOTTOM', 'textDx': 0.0, 'textDy': 0.0, 'textRot': 0.0, 'textShadow': True, 'imgScale': 1.0, 'imgDx': 0.0, 'imgDy': 0.0, 'imgRot': 0.0, 'outline': True, 'outlineColor': -2087842, 'decor': 'NONE', 'decorColor': -45203, 'backdrop': 'NONE', 'backdropColor': -14020, 'effect': 'CARTOON', 'frame': 'DOUBLE', 'frameWidth': 8.0, 'textFill': 'VOLUME', 'textShape': 'STRAIGHT', 'layers': [{'id': '4c657d17-f4c4-4518-b75f-ec54ead01efa', 'prop': 'SUNGLASSES', 'emoji': '', 'x': 0.539631, 'y': 0.39963102, 'scale': 1.0, 'rot': 0.0}]} 1 [24]
+   -> OK 75s
+
+### NEW: surprise me
+CARTOON SOLID BUBBLE
+   -> OK 33s
+
+### NEW: holiday theme from the same pack
+9 Happy birthday! BALLOONS
+   -> OK 52s
+
+### dark preview
+   -> OK 4s
+
+### sticker files obey WhatsApp limits
+s-7551ca77-a 17508 512 512 alpha True anim False
+s-64234e04-e 33472 512 512 alpha True anim False
+s-615b0a40-5 43972 512 512 alpha True anim False
+s-5e1562b2-7 33108 512 512 alpha True anim False
+s-b8eddd87-5 22988 512 512 alpha True anim False
+s-985f9222-a 42020 512 512 alpha True anim False
+s-198e6654-1 44076 512 512 alpha True anim False
+s-664d22d3-9 34224 512 512 alpha True anim False
+s-788f205c-b 31518 512 512 alpha True anim False
+tray 5763 (96, 96)
+   -> OK 1s
+
+### edit sticker text, colour, decor
+Hi! friends HEARTS 11 -> 13
+   -> OK 49s
+
+### leaving editor asks before losing changes
+   -> OK 30s
+
+### no messenger installed: clear message
+   -> OK 17s
+
+### provider is closed to other apps and to inactive packs
+shell: Error while accessing provider:com.denisairtech.familystickers.stickers
+java.lang.SecurityException: Permission Denial: reading com.denisairtech.familystickers.share.StickerContentProvider uri content
+root: No result found.
+   -> OK 2s
+
+### save all to gallery
+['sticker_5b95548f.png', 'sticker_7f89fad7.png', 'sticker_90ae31d2.png', 'sticker_9e475b68.png', 'sticker_a1bf2ad0.png', 'sticker_bb36d1df.png', 'sticker_d73a635b.png', 'sticker_dbc25736.png', 'sticker_fb59d7c7.png']
+   -> OK 8s
+
+### rename, copy, delete with confirmation
+My stickers 1 best
+2 2 1
+   -> OK 54s
+
+### force stop keeps packs
+[('LaunchState', 'COLD'), ('TotalTime', '2558')]
+   -> OK 11s
+
+### kill while creating stickers
+picker items 9
+[('LaunchState', 'COLD'), ('TotalTime', '1753')]
+[('My stickers 1 best', 9), ('My stickers 1', 2)]
+missing files []
+   -> OK 48s
+
+### update install keeps packs
+   -> OK 7s
+
+### backup to file
+/sdcard/Documents:
+total 0
+
+/sdcard/Download:
+total 1240
+-rw-rw---- 1 u0_a202 media_rw 1263628 2026-12-31 13:32 family-stickers-2026-12-31.zip
+/sdcard/Download/family-stickers-2026-12-31.zip
+
+28 None
+   -> OK 22s
+
+### restore the same backup: no duplicates
+   -> OK 17s
+
+### damaged backup is refused, packs intact
+   -> OK 17s
+
+### clean install, then restore
+   -> OK 27s
+
+### reboot keeps packs
+   -> OK 68s
+
+### Russian
+   -> OK 26s
+
+### Ukrainian
+   -> OK 18s
+
+### Hebrew right-to-left
+rtl True
+   -> OK 28s
+
+### dark theme and large font
+   -> OK 39s
+
+### screen rotation
+   -> OK 10s
+
+### offline: open and edit
+   -> OK 16s
+
+### monkey 4000 events
+[]
+   -> OK 94s
+
+### no crashes, no ANR, memory
+['TOTAL PSS:   175148            TOTAL RSS:   248856       TOTAL SWAP PSS:    40191']
+crash lines 0
+   -> OK 4s
+
+OK            update from 0.1.0 keeps packs 
+OK            install 
+OK            on-device self-test 
+OK            clean first launch in English 
+OK            push sample photos 
+OK            cancel photo picker 
+OK            pick 3 photos 
+NOT VERIFIED  automatic background removal 
+OK            manual cutout: outline, erase, undo, save 
+OK            rotate and crop keep the original 
+OK            choose phrases and style 
+OK            generate pack 
+OK            NEW: single sticker, colour before text shows a sample 
+OK            NEW: effect, frame colour, add-on, brush 
+OK            NEW: surprise me 
+OK            NEW: holiday theme from the same pack 
+OK            dark preview 
+OK            sticker files obey WhatsApp limits 
+OK            edit sticker text, colour, decor 
+OK            leaving editor asks before losing changes 
+OK            no messenger installed: clear message 
+OK            provider is closed to other apps and to inactive packs 
+OK            save all to gallery 
+OK            rename, copy, delete with confirmation 
+OK            force stop keeps packs 
+OK            kill while creating stickers 
+OK            update install keeps packs 
+OK            backup to file 
+OK            restore the same backup: no duplicates 
+OK            damaged backup is refused, packs intact 
+OK            clean install, then restore 
+OK            reboot keeps packs 
+OK            Russian 
+OK            Ukrainian 
+OK            Hebrew right-to-left 
+OK            dark theme and large font 
+OK            screen rotation 
+OK            offline: open and edit 
+OK            monkey 4000 events 
+OK            no crashes, no ANR, memory 
