@@ -1,0 +1,300 @@
+12-31 13:15:36.693  1362  2507 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:36.693  1362  2507 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:37.239  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:37.239  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:37.726  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:37.726  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:37.815  1362  1737 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=AMBIENT_ASSISTANT serviceId=32
+12-31 13:15:38.420  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.tapandpay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:38.420  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.tapandpay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:38.466  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:38.466  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:38.495  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.dtdi.services.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:38.512  1169  2125 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-31 13:15:38.563  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:38.563  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:38.679  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:38.679  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:38.698  1362  1667 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:38.701  1362  1667 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:38.915  1362  3076 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=ContactsIndexer serviceId=33
+12-31 13:15:38.927  1362  3092 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-31 13:15:39.063  2973  2973 W .familystickers: Verification of com.google.mlkit.common.sdkinternal.MlKitContext com.google.mlkit.common.sdkinternal.MlKitContext.zza(android.content.Context) took 136.254ms (675.21 bytecodes/s) (4480B approximate peak alloc)
+12-31 13:15:39.097  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.findmydevice.spot.service.locationreport.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 13:15:39.330  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:39.331  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:39.447  2973  2973 W .familystickers: Verification of java.util.List com.google.mlkit.vision.common.internal.VisionCommonRegistrar.getComponents() took 180.156ms (172.07 bytecodes/s) (2920B approximate peak alloc)
+12-31 13:15:39.552  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:39.552  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:39.799  1362  2505 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):45)
+12-31 13:15:39.799  1362  2505 E PhenotypeFlagCommitter: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:15:39.981  1169  3011 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-31 13:15:39.983  1169  1665 W NetworkScheduler: Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-31 13:15:40.053  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:40.053  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:40.128  1169  2666 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:40.128  1169  2666 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:40.171  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:40.171  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:40.217  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:40.217  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:40.296  1362  1755 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:40.296  1362  1755 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:40.445  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.account.workaccount.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:40.515  1169  2129 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-31 13:15:40.536  1169  1169 D BoundBrokerSvc: onBind: Intent { act=android.intent.action.RESOLVE_INSTANT_APP_PACKAGE cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:15:40.536  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=android.intent.action.RESOLVE_INSTANT_APP_PACKAGE cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:15:40.566  2973  3157 W LibraryVersion: Failed to get app version for libraryName: subject-segmentation
+12-31 13:15:40.950  1362  1362 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 13:15:40.950  1362  1362 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 13:15:40.953  1362  1755 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:15:40.972  1362  1362 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 13:15:40.972  1362  1362 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 13:15:40.992  1362  1755 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:15:40.998  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:40.998  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:41.055  1362  1755 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:41.162  2973  3187 W .familystickers: Verification of void com.google.android.gms.internal.mlkit_vision_subject_segmentation.zzlw.configure(com.google.firebase.encoders.config.EncoderConfig) took 107.476ms (13035.42 bytecodes/s) (58528B approximate peak alloc)
+12-31 13:15:41.229  3243  3243 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: com.google.mlkit.common.MlKitException: Waiting for the subject segmentation optional module to be downloaded. Please wait.
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.load(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:5)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.10.0:4)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.10.0:2)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.10.0:4)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.10.0:1)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.10.0:2)
+12-31 13:15:41.420  2973  2973 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-31 13:15:41.534  1362  3209 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:15:41.534  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:15:41.534  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:15:41.534  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:15:41.534  1362  3209 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:15:41.535  1362  3209 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:15:41.535  1362  3209 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:41.535  1362  3209 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:41.563  1362  3209 I DynamiteModule: Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:3111
+12-31 13:15:41.563  1362  3209 I DynamiteModule: Selected remote version of com.google.android.gms.cronet_dynamite, version >= 3111
+12-31 13:15:41.585  1362  3201 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:15:41.589  1362  3201 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:15:41.589  1362  3201 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:15:41.589  1362  3201 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:15:41.589  1362  3201 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:15:41.592  1362  3201 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:15:41.592  1362  3201 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:41.592  1362  3201 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:41.772  1362  3209 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.dm': No such file or directory
+12-31 13:15:42.042  1169  2118 I NewModuleComplete: Received com.google.android.chimera.IntentOperation.NEW_MODULE(com.google.android.gms.chimera.PersistentIntentOperationService,2,true)
+12-31 13:15:42.065  1362  3074 I NewModuleHelper: Received com.google.android.chimera.container.NEW_MODULE_FINALIZE(2/0): com.google.android.gms.chimera.PersistentIntentOperationService,2,true
+12-31 13:15:42.154  3313  3313 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-31 13:15:42.193  1362  3076 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=32
+12-31 13:15:42.239  1362  3092 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=IpaAppsCorpus serviceId=32
+12-31 13:15:42.246  1362  3092 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-31 13:15:42.289  3331  3331 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-31 13:15:42.465  1362  3201 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=36
+12-31 13:15:42.471  1362  3074 I GmsDebugLogger: [53] +mlkit.segmentation.subject:1
+12-31 13:15:42.568  3347  3347 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-31 13:15:42.613  1362  2993 W GmsTaskScheduler: com.google.android.gms.icing.service.IcingGcmTaskChimeraService is not available. This may cause the task to be lost.
+12-31 13:15:42.967  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.nearby.fastpair.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-31 13:15:43.752  1362  3362 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:15:43.771  1362  3362 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:15:43.772  1362  3362 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:15:43.773  1362  3362 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:15:43.773  1362  3362 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:15:43.773  1362  3362 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:15:43.773  1362  3362 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:15:43.773  1362  3362 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:15:43.773  1362  3362 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:43.773  1362  3362 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:43.914  1362  3362 I ChimeraCfgMgr: Features changed, regenerating config
+12-31 13:15:44.866  1362  3362 I ChimeraCfgMgr: Updating module config: container:2423359190800 -> container:2423359190800
+12-31 13:15:45.001  1362  3209 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:15:45.019  1362  3209 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:15:45.019  1362  3209 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:15:45.019  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:15:45.019  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:15:45.019  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:15:45.020  1362  3209 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:15:45.020  1362  3209 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:15:45.020  1362  3209 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:45.020  1362  3209 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:45.177  1362  2992 I SystemUpdate: [Installation,ReceiverIntentOperation] Received intent: Intent { act=com.google.gservices.intent.action.GSERVICES_CHANGED flg=0x1000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 13:15:45.300  1362  1362 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-31 13:15:45.304  1362  1362 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-31 13:15:45.441  1362  1660 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 13:15:46.449  1169  1496 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-31 13:15:46.539  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:47.081  3558  3558 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-31 13:15:47.452  3555  3571 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:7 and remote module com.google.android.gms.googlecertificates:7
+12-31 13:15:47.502  3555  3555 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:47.502  3555  3555 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:47.513  3555  3571 I DynamiteModule: Selected local version of com.google.android.gms.googlecertificates
+12-31 13:15:47.579  1169  1851 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.k(:com.google.android.gms@242335041@24.23.35 (190800-646585959):13)
+12-31 13:15:48.387  1169  1851 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.m(:com.google.android.gms@242335041@24.23.35 (190800-646585959):91)
+12-31 13:15:48.387  1169  1851 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.p(:com.google.android.gms@242335041@24.23.35 (190800-646585959):248)
+12-31 13:15:48.387  1169  1851 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):69)
+12-31 13:15:48.388  1169  1851 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.m(:com.google.android.gms@242335041@24.23.35 (190800-646585959):91)
+12-31 13:15:48.388  1169  1851 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.p(:com.google.android.gms@242335041@24.23.35 (190800-646585959):248)
+12-31 13:15:48.388  1169  1851 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):69)
+12-31 13:15:48.712  1362  2992 I GmsDebugLogger: [53] +tflite_dynamite:-1
+12-31 13:15:49.390  1362  3074 I Checkin : [CheckinIntentOperation] onHandleIntent, Intent { act=com.google.android.gms.checkin.CHECKIN_START_ACTION cat=[targeted_intent_op_prefix:.checkin.CheckinIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }
+12-31 13:15:49.775  1362  1812 I Checkin : [CheckinApiChimeraService] onGetService
+12-31 13:15:50.874  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.proximity.devicesyncservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:15:50.875  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.proximity.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:15:51.169  1498  1739 I DynamiteModule: Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:3111
+12-31 13:15:51.173  1498  1739 I DynamiteModule: Selected remote version of com.google.android.gms.cronet_dynamite, version >= 3111
+12-31 13:15:51.173  1498  1739 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-31 13:15:51.256  1498  1739 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.dm': No such file or directory
+12-31 13:15:51.256  1498  1739 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.dm': No such file or directory
+12-31 13:15:52.112  3542  3777 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-31 13:15:52.157  3542  3777 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:52.297  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.time.trustedtime.singleuserapi.service.TrustedTimeMaintenanceTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-31 13:15:52.297  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.time.trustedtime.singleuserapi.service.TrustedTimeMaintenanceTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-31 13:15:52.738  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.time.trustedtime.singleuserapi.service.TrustedTimeMaintenanceTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-31 13:15:52.891  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.bootcount.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:15:53.591  1362  3074 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:15:53.602  1362  3074 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:53.611  1362  3074 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:53.667  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 13:15:53.777  1362  2992 I SystemUpdate: [Installation,ReceiverIntentOperation] Received intent: Intent { act=com.google.gservices.intent.action.GSERVICES_CHANGED flg=0x1000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 13:15:53.813  1362  3209 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:15:53.813  1362  3209 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:15:53.818  1362  2992 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:15:53.827  1362  3209 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:15:54.141  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.cast.firstparty.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:54.948  1362  3074 I SystemUpdate: [Installation,ReceiverIntentOperation] Received intent: Intent { act=com.google.android.gms.update.BASE_MODULE_INIT cat=[targeted_intent_op_prefix:.update.control.ReceiverIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 13:15:54.962  1362  3074 I Auth    : [FRP,FrpUpdateIntentOperation] Intent received: Intent { act=com.google.android.gms.auth.FRP_CONFIG_CHANGED cat=[targeted_intent_op_prefix:.auth.frp.FrpUpdateIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }
+12-31 13:15:54.997  1362  3074 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 13:15:55.085  1362  3362 W Auth    : [AuthManaged, SettingsSecurityDeviceOwnerChimeraActivity] device owner: n/a
+12-31 13:15:55.135  1169  2117 W PhenotypeFlagCommitter: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:15:55.135  1169  2117 W PhenotypeCommitHelper: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:15:55.152  1169  1169 I ProximityAuth: [PhoneHubService] Handling intent for PhoneHubChimeraService.
+12-31 13:15:55.157  1169  1169 I ProximityAuth: [PhoneHubService] Destroying PhoneHubChimeraService.
+12-31 13:15:55.158  1169  1169 W ChimeraUtils: Module com.google.android.gms.auth_proximity missing resource null(0)
+12-31 13:15:55.212  1169  2921 W ChimeraUtils: Module com.google.android.gms.backup_base missing resource null(0)
+12-31 13:15:55.310  1362  3920 I Checkin : [CheckinIntentOperation] onHandleIntent, Intent { act=com.google.android.gms.checkin.CHECKIN_START_ACTION cat=[targeted_intent_op_prefix:.checkin.CheckinIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }
+12-31 13:15:55.314  1169  2921 W ChimeraUtils: Module com.google.android.gms.backup_base missing resource null(0)
+12-31 13:15:55.334  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.chimera.container.BIND_FIND_BUFFER_SIZE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-31 13:15:55.334  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.chimera.container.BIND_FIND_BUFFER_SIZE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-31 13:15:55.360  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.BIND_FIND_BUFFER_SIZE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-31 13:15:55.400  1362  1582 I Checkin : [CheckinApiChimeraService] onGetService
+12-31 13:15:55.426  1362  3152 I constellation: [intent_handler] on init with intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }
+12-31 13:15:55.452  1362  3152 W ChimeraUtils: Module com.google.android.gms.dck_stub missing resource null(0)
+12-31 13:15:55.567  1362  3201 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-31 13:15:55.571  1362  3074 D nativeloader: Configuring clns-10 for other apk . target_sdk_version=34, uses_libraries=ALL, library_path=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk!/lib/x86_64:/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-31 13:15:55.571  1362  3209 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-31 13:15:55.584  1362  3074 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk!/lib/x86_64/libcronet.126.0.6452.4.so using isolated ns clns-10 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk): ok
+12-31 13:15:55.753  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:56.306  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 13:15:56.875  1362  1362 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:15:56.876  1362  1362 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:15:57.158  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.checkin.internal.scheduler.ScheduledCheckinGmsTaskService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:15:57.283  1362  3209 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+12-31 13:15:57.350  1362  3362 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):45)
+12-31 13:15:57.350  1362  3362 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.DefaultPriorityClearcutInitChimeraIntentService.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):12)
+12-31 13:15:57.350  1362  3362 E PhenotypeFlagCommitter: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:15:57.441  1362  2992 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-31 13:15:57.446  1362  2992 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-31 13:15:57.456  1169  1169 I Fido    : [CableAuthenticatorChimeraService] Registering broadcast receiver.
+12-31 13:15:57.462  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 13:15:57.588  1169  1169 I Fido    : [AuthenticatorChimeraService] Unregistered the broadcast receiver [CONTEXT service_id=287 ]
+12-31 13:15:58.169  1362  1362 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:15:58.169  1362  1362 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:15:58.478  1362  3074 W ChimeraUtils: Module com.google.android.gms.mobiledataplan missing resource null(0)
+12-31 13:15:58.759  1362  3914 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:15:58.787  1362  3074 W ChimeraUtils: Module com.google.android.gms.phonesky_recovery missing resource null(0)
+12-31 13:15:58.870  1362  3914 I GmsDebugLogger: [53] +mlkit.barcode.ui:0
+12-31 13:15:59.016  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.presencemanager.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:59.016  1169  1169 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.presencemanager.service.INTERNAL_IDENTITY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:15:59.163  1362  3074 I Checkin : [CheckinIntentOperation] onHandleIntent, Intent { act=com.google.android.gms.checkin.CHECKIN_START_ACTION cat=[targeted_intent_op_prefix:.checkin.CheckinIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }
+12-31 13:15:59.741  1169  1922 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.m(:com.google.android.gms@242335041@24.23.35 (190800-646585959):91)
+12-31 13:15:59.741  1169  1922 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.p(:com.google.android.gms@242335041@24.23.35 (190800-646585959):248)
+12-31 13:15:59.741  1169  1922 W SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):69)
+12-31 13:15:59.774  1362  3924 W ChimeraUtils: Module com.google.android.gms.smartdevice missing resource null(0)
+12-31 13:16:00.516  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-31 13:16:00.709  1362  3923 W ChimeraUtils: Module com.google.android.gms.activeunlock_primary missing resource null(0)
+12-31 13:16:00.854  1498  2784 I tflite  : Initialized TensorFlow Lite runtime.
+12-31 13:16:00.861  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.time.trustedtime.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:16:00.861  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.time.trustedtime.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:16:01.329  1169  1169 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.time.trustedtime.singleuserapi.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentSingleUserInternalApiService }
+12-31 13:16:01.329  1169  1169 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.time.trustedtime.singleuserapi.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentSingleUserInternalApiService }
+12-31 13:16:01.854  1169  4101 W ChimeraUtils: Module com.google.android.gms.location__nonwearable missing resource location_module_display_name(0)
+12-31 13:16:03.669  1362  1362 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.usagereporting.service.UsageReportingChimeraService$CheckboxRestoringTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:16:03.670  1362  1362 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.usagereporting.service.UsageReportingChimeraService$CheckboxRestoringTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:16:03.873  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.usagereporting.service.UsageReportingChimeraService$CheckboxRestoringTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:16:04.705  1362  1362 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.notifications.registration.service.NotificationsRegistrationTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:16:04.705  1362  1362 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.notifications.registration.service.NotificationsRegistrationTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:16:05.751  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.notifications.registration.service.NotificationsRegistrationTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-31 13:16:06.381  1362  3914 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:16:06.389  1362  3914 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:16:06.403  1362  3914 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:16:06.403  1362  3914 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:16:06.403  1362  3914 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:16:06.403  1362  3914 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:16:06.403  1362  3914 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:16:06.404  1362  3914 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:16:06.404  1362  3914 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:16:06.404  1362  3914 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:16:06.560  2973  3157 I SELFTEST: MLKIT unavailable null ms=26208
+12-31 13:16:06.605  1362  3924 I SystemUpdate: [Installation,ReceiverIntentOperation] Received intent: Intent { act=com.google.gservices.intent.action.GSERVICES_CHANGED flg=0x1000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 13:16:06.658  1362  3201 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:16:06.712  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 13:16:06.801  1362  3201 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:16:06.801  1362  3201 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-31 13:16:06.901  1362  3201 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-31 13:16:06.901  1362  3201 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-31 13:16:06.901  1362  3201 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-31 13:16:06.901  1362  3201 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-31 13:16:06.901  1362  3201 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-31 13:16:06.901  1362  3201 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-31 13:16:06.901  1362  3201 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-31 13:16:06.902  1362  1362 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-31 13:16:06.902  1362  1362 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-31 13:16:06.912  1362  3923 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-31 13:16:08.634  3542  3695 D StrictMode: 	at com.google.android.gms.chimera.container.GmsModuleChimeraProvider.query(:com.google.android.gms@242335041@24.23.35 (190800-646585959):135)
+12-31 13:16:08.634  3542  3695 D StrictMode: 	at com.google.android.chimera.ContentProvider.query(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:16:08.634  3542  3695 D StrictMode: 	at com.google.android.chimera.ContentProvider.query(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-31 13:16:08.634  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.e(PG:69)
+12-31 13:16:08.634  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:85)
+12-31 13:16:08.634  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:58)
+12-31 13:16:08.693  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:117)
+12-31 13:16:08.693  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:58)
+12-31 13:16:08.693  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:117)
+12-31 13:16:08.693  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:58)
+12-31 13:16:08.705  3542  3695 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+12-31 13:16:08.705  3542  3695 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+12-31 13:16:08.708  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:117)
+12-31 13:16:08.708  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:58)
+12-31 13:16:08.708  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:117)
+12-31 13:16:08.708  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:58)
+12-31 13:16:08.708  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:117)
+12-31 13:16:08.708  3542  3695 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:58)
+12-31 13:16:08.841  3542  3695 I DynamiteModule: Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:3111
+12-31 13:16:08.841  3542  3695 I DynamiteModule: Selected remote version of com.google.android.gms.cronet_dynamite, version >= 3111
+12-31 13:16:08.841  3542  3695 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-31 13:16:08.939  3542  3695 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.dm': No such file or directory
+12-31 13:16:08.939  3542  3695 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.dm': No such file or directory
+12-31 13:16:09.232  3542  3695 D nativeloader: Configuring clns-12 for other apk . target_sdk_version=35, uses_libraries=ALL, library_path=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk!/lib/x86_64:/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-31 13:16:09.264  3542  3695 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk!/lib/x86_64/libcronet.126.0.6452.4.so using isolated ns clns-12 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.uncompressed.apk): ok

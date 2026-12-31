@@ -1,0 +1,72 @@
+12-31 13:18:17.693  6367  6386 W LibraryVersion: Failed to get app version for libraryName: subject-segmentation
+12-31 13:18:17.709  5601  5601 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 13:18:17.714  5601  5601 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: com.google.mlkit.common.MlKitException: Waiting for the subject segmentation optional module to be downloaded. Please wait.
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.load(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:5)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.10.0:4)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.10.0:2)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.10.0:4)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.10.0:1)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.10.0:2)
+12-31 13:18:17.724  6367  6367 E MobileVisionBase: 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-31 13:18:17.751  5601  5601 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.potokens.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 13:18:17.778  5649  6119 I Finsky  : [100] Module info request for [{MlkitSubjectSegmentation.optional:264934100800:242335100800}] modules from package com.google.android.gms v=264934038 hasAccount:false authEnabled:false
+12-31 13:18:17.866  5601  6388 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: mlkit.segmentation.subject:1
+12-31 13:18:17.892  5601  6388 I ChimeraConfigurator: Detected pending changes for urgent request: [mlkit.segmentation.subject]. Pending module sets: container:2649349260800+mlkit.segmentation.subject
+12-31 13:18:17.899  5601  6388 I GmsDebugLogger: [54] MlkitSubjectSegmentation.optional_264934100800_2.apk
+12-31 13:18:17.908  5601  6388 I ChimeraConfigurator: Update complete: success
+12-31 13:18:17.918  5601  6388 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:18:17.919  5601  6388 I ModuleSetResolution: Computing pending module set with APKs: [[MapsCoreDynamite.integ:241610202100800], [MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:242335100800], [MlkitBarcodeUi.optional:264934100800], [MlkitSubjectSegmentation.optional:242335100800], [PlayCloudSearch.optional:242335100000], [TfliteDynamiteDynamite.integ:264010405100800], [VisionBarcode.optional:242335100800], [VisionBarcode.optional:264934100800], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934260800], [Dynamiteloader:264934260000], [Dynamitemodulesa:264934260000], [Dynamitemodulesc:264934260000], [Googlecertificates:264934260000], [Mapsdynamite:264934260000], [Measurementdynamite:264934260000]]
+12-31 13:18:17.921  5601  6388 I ModuleSetResolution: Pending container module APKs: [[MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:264934100800], [VisionBarcode.optional:264934100800]]
+12-31 13:18:17.921  5601  6388 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100800]]
+12-31 13:18:17.925  5601  6388 I ChimeraCfgMgr: Features changed, regenerating config
+12-31 13:18:17.965  5601  6388 I ChimeraCfgMgr: Updating module config: container:2649349260800+maps_core+mlkit.barcode.ui+vision.barcode,maps_core:2643207010100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite -> container:2649349260800+maps_core+mlkit.barcode.ui+vision.barcode,maps_core:2643207010100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite
+12-31 13:18:17.977  5601  6388 I GmsDebugLogger: [46] container:2649349260800+maps_core+mlkit.barcode.ui+vision.barcode,maps_core:2643207010100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite
+12-31 13:18:17.978  5601  6388 I ChimeraConfigurator: Checking 1 listeners. All downloaded: false
+12-31 13:18:17.982  5601  6388 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: mlkit.segmentation.subject:1
+12-31 13:18:17.997  5601  6388 I ChimeraConfigurator: Detected pending changes for urgent request: [mlkit.segmentation.subject]. Pending module sets: container:2649349260800+mlkit.segmentation.subject
+12-31 13:18:18.005  5601  6388 I ChimeraConfigurator: Update complete: success
+12-31 13:18:18.009  5601  6388 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:18:18.010  5601  6388 I ModuleSetResolution: Computing pending module set with APKs: [[MapsCoreDynamite.integ:241610202100800], [MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:242335100800], [MlkitBarcodeUi.optional:264934100800], [MlkitSubjectSegmentation.optional:242335100800], [PlayCloudSearch.optional:242335100000], [TfliteDynamiteDynamite.integ:264010405100800], [VisionBarcode.optional:242335100800], [VisionBarcode.optional:264934100800], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934260800], [Dynamiteloader:264934260000], [Dynamitemodulesa:264934260000], [Dynamitemodulesc:264934260000], [Googlecertificates:264934260000], [Mapsdynamite:264934260000], [Measurementdynamite:264934260000]]
+12-31 13:18:18.011  5601  6388 I ModuleSetResolution: Pending container module APKs: [[MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:264934100800], [VisionBarcode.optional:264934100800]]
+12-31 13:18:18.011  5601  6388 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100800]]
+12-31 13:18:18.017  5601  6388 I ChimeraConfigurator: Checking 2 listeners. All downloaded: false
+12-31 13:18:19.920   540   555 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk' with 1 weak references
+12-31 13:18:19.920   540   555 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk' with 1 weak references
+12-31 13:18:20.452  5601  5800 I GmsDebugLogger: [56] MlkitSubjectSegmentation.optional_264934100800_2.apk
+12-31 13:18:20.714  5601  5608 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk' with 1 weak references
+12-31 13:18:20.714  5601  5608 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk' with 1 weak references
+12-31 13:18:21.223  5601  5800 I GmsDebugLogger: [20] [MlkitSubjectSegmentation.optional:264934100800]
+12-31 13:18:21.227  5601  5800 I ChimeraConfigurator: Update complete: success
+12-31 13:18:21.231  5601  5800 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:18:21.233  5601  5800 I ModuleSetResolution: Computing pending module set with APKs: [[MapsCoreDynamite.integ:241610202100800], [MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:242335100800], [MlkitBarcodeUi.optional:264934100800], [MlkitSubjectSegmentation.optional:242335100800], [MlkitSubjectSegmentation.optional:264934100800], [PlayCloudSearch.optional:242335100000], [TfliteDynamiteDynamite.integ:264010405100800], [VisionBarcode.optional:242335100800], [VisionBarcode.optional:264934100800], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934260800], [Dynamiteloader:264934260000], [Dynamitemodulesa:264934260000], [Dynamitemodulesc:264934260000], [Googlecertificates:264934260000], [Mapsdynamite:264934260000], [Measurementdynamite:264934260000]]
+12-31 13:18:21.234  5601  5800 I ModuleSetResolution: Pending container module APKs: [[MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:264934100800], [MlkitSubjectSegmentation.optional:264934100800], [VisionBarcode.optional:264934100800]]
+12-31 13:18:21.234  5601  5800 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100800]]
+12-31 13:18:21.238  5601  5800 I ChimeraCfgMgr: APKs changed, regenerating config
+12-31 13:18:21.266  5601  5800 I ChimeraCfgMgr: Updating module config: container:2649349260800+maps_core+mlkit.barcode.ui+vision.barcode,maps_core:2643207010100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite -> container:2649349260800+maps_core+mlkit.barcode.ui+mlkit.segmentation.subject+vision.barcode,maps_core:2643207010100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite
+12-31 13:18:21.278  5601  5800 I GmsDebugLogger: [46] container:2649349260800+maps_core+mlkit.barcode.ui+vision.barcode,maps_core:2643207010100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite
+12-31 13:18:21.279  5601  5800 I ChimeraConfigurator: Checking 2 listeners. All downloaded: false
+12-31 13:18:21.279  5601  5800 I GmsDebugLogger: [83] 0 [mlkit.segmentation.subject]
+12-31 13:18:21.286  5601  5800 I GmsDebugLogger: [83] 0 [mlkit.segmentation.subject]
+12-31 13:18:21.305  6367  6409 I DynamiteModule: Considering local module com.google.android.gms.mlkit_subject_segmentation:0 and remote module com.google.android.gms.mlkit_subject_segmentation:264934001
+12-31 13:18:21.305  6367  6409 I DynamiteModule: Selected remote version of com.google.android.gms.mlkit_subject_segmentation, version >= 264934001
+12-31 13:18:21.305  6367  6409 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-31 13:18:21.328  6367  6409 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-MlkitSubjectSegmentation.optional_264934100800.dm': No such file or directory
+12-31 13:18:21.328  6367  6409 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-MlkitSubjectSegmentation.optional_264934100800.dm': No such file or directory
+12-31 13:18:21.350  6367  6411 W LibraryVersion: Failed to get app version for libraryName: optional-module-subject-segmentation
+12-31 13:18:21.351  6367  6409 W LibraryVersion: Failed to get app version for libraryName: optional-module-subject-segmentation
+12-31 13:18:21.355  6367  6409 D nativeloader: Configuring clns-9 for other apk . target_sdk_version=36, uses_libraries=ALL, library_path=/data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-MlkitSubjectSegmentation.optional_264934100800.apk!/lib/x86_64:/data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-MlkitSubjectSegmentation.optional_264934100800.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-31 13:18:21.359  6367  6409 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-MlkitSubjectSegmentation.optional_264934100800.apk!/lib/x86_64/libmediapipe_tasks_jni.so using isolated ns clns-9 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-MlkitSubjectSegmentation.optional_264934100800.apk): ok
+12-31 13:18:21.399  5601  5608 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk' with 1 weak references
+12-31 13:18:21.399  5601  5608 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk' with 1 weak references
+12-31 13:18:21.424  6367  6409 I native  : I0000 00:00:1798723101.424420    6409 resource_util_android.cc:90] Successfully loaded: mobile_bg_removal_v8.f16.tflite
+12-31 13:18:21.464  6367  6413 I tflite  : Initialized TensorFlow Lite runtime.
+12-31 13:18:21.465  6367  6413 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-31 13:18:21.465  6367  6413 I tflite  : Replacing 659 out of 661 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-31 13:18:21.562  6367  6409 I native  : I0000 00:00:1798723101.562746    6409 resource_util_android.cc:90] Successfully loaded: mobile_bg_removal_v8.f16.tflite
+12-31 13:18:22.049  5601  5803 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-31 13:18:22.337  6367  6380 I SELFTEST: MLKIT available subjects=2 ms=4678
+12-31 13:18:22.374  5601  5601 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:18:22.376  5601  5601 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }

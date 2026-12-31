@@ -1,0 +1,300 @@
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.zze(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:11)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.run(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:1)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.vision.common.internal.MobileVisionBase.zza(com.google.mlkit:vision-common@@17.3.0:2)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.vision.common.internal.zza.call(Unknown Source:4)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.10.0:8)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.10.0:4)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.10.0:1)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:15.918  5208  5247 E afg     : 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-31 13:17:15.924  5208  5247 E native  : Calculator::Process() for node "mediapipe_tasks_vision_image_segmenter_imagesegmentergraph__mediapipe.tasks.TensorsToSegmentationCalculator" failed: Tensor should have 2, 3, or 4 dims, received: 0
+12-31 13:17:15.924  5208  5247 E native  : third_party/mediapipe/tasks/cc/vision/image_segmenter/calculators/tensors_to_segmentation_calculator.cc:367
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: Failed to segment input image
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: com.google.mediapipe.framework.MediaPipeException: invalid argument: CalculatorGraph::Run() failed: 
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: Calculator::Process() for node "mediapipe_tasks_vision_image_segmenter_imagesegmentergraph__mediapipe.tasks.TensorsToSegmentationCalculator" failed: Tensor should have 2, 3, or 4 dims, received: 0
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mediapipe.framework.Graph.nativeWaitUntilGraphIdle(Native Method)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mediapipe.framework.Graph.l(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):20)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at m.afg.a(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):24)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenter.b(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):100)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at m.aws.v(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):51)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at m.at.onTransact(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):21)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at android.os.Binder.transact(Binder.java:1345)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.android.gms.internal.mlkit_vision_subject_segmentation.zza.zzb(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:2)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.android.gms.internal.mlkit_vision_subject_segmentation.zzub.zzd(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:4)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.zze(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:11)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.run(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:1)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.common.internal.MobileVisionBase.zza(com.google.mlkit:vision-common@@17.3.0:2)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.common.internal.zza.call(Unknown Source:4)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.10.0:8)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.10.0:4)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.10.0:1)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-31 13:17:15.924  5208  5247 E MLKSubjectSegmenter: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 13:17:16.149  1169  4491 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.228  1169  5271 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.233  1169  5504 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.292  1169  5504 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.313  1169  5497 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.357  1169  5225 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.404  1169  5225 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.413  1169  5382 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.444  1169  5271 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.456  1169  5271 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.467  1169  5502 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.468  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.468  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.472  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.472  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.478  1169  5502 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.483  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.483  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.502  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.502  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.506  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.506  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.520  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.520  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.526  1169  5497 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.532  1169  5497 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:16.559  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.559  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.619  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.619  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.713  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.713  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.720  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.720  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.816  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.816  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.848  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.848  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.878  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.878  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:16.888  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:16.888  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:17.112  1362  1758 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-31 13:17:17.112  1362  1758 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-31 13:17:17.234  1169  5225 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:17.255  1362  1758 I ChimeraConfigurator: Update complete: success
+12-31 13:17:17.335  1362  1758 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:17:17.349  1362  1758 I ModuleSetResolution: Computing pending module set with APKs: [[MapsCoreDynamite.integ:241610202100800], [MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:242335100800], [MlkitSubjectSegmentation.optional:242335100800], [PlayCloudSearch.optional:242335100000], [TfliteDynamiteDynamite.integ:264010405100800], [VisionBarcode.optional:242335100800], [AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+12-31 13:17:17.353  1169  5502 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:17.379  1362  1758 I ModuleSetResolution: Pending container module APKs: [[MapsCoreDynamite.integ:241610202100800], [MlkitBarcodeUi.optional:242335100800], [MlkitSubjectSegmentation.optional:242335100800], [PlayCloudSearch.optional:242335100000], [VisionBarcode.optional:242335100800]]
+12-31 13:17:17.379  1362  1758 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100800]]
+12-31 13:17:17.429  1169  5382 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:17.499  1362  1758 I ChimeraCfgMgr: APKs changed, regenerating config
+12-31 13:17:17.624  1362  1758 I ChimeraCfgMgr: Updating module config: container:2423359190800+maps_core+mlkit.barcode.ui+mlkit.segmentation.subject+play_cloud_search+vision.barcode,tflite_dynamite:2640104055100800+tflite_dynamite -> container:2423359190800+maps_core+mlkit.barcode.ui+mlkit.segmentation.subject+play_cloud_search+vision.barcode,maps_core:2643207010100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite
+12-31 13:17:17.700  1362  1758 I GmsDebugLogger: [46] container:2423359190800+maps_core+mlkit.barcode.ui+mlkit.segmentation.subject+play_cloud_search+vision.barcode,tflite_dynamite:2640104055100800+tflite_dynamite
+12-31 13:17:17.851  1169  5497 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:17.852  1362  4465 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+12-31 13:17:17.862  1362  4465 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+12-31 13:17:17.862  1362  4465 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+12-31 13:17:17.876  1169  5226 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:17.882  1169  5502 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:17.903  1169  4276 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:17.967  1169  5499 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.032  1169  4945 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.056  1169  4276 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.107  1169  5226 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.145  1169  4276 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.152  1169  4276 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.206  1169  5271 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.244  1169  5225 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.249  1169  4276 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.276  1169  5225 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.298  1169  5225 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.304  1169  5225 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.305   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.307   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.307   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.307   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.307   540   623 D FileSystemUtils: Total number of LOAD segments 2
+12-31 13:17:18.307   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.308   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.308   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.308   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.308   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.308   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.308   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.309   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.309   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.309   540   623 D FileSystemUtils: Total number of LOAD segments 2
+12-31 13:17:18.309   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.309   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.309   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.309   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.310   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.311   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.311   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.311   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.311   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.311   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.312   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.313   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.313   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.313   540   623 D FileSystemUtils: Total number of LOAD segments 3
+12-31 13:17:18.361  1169  4276 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:18.365  1362  1362 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-31 13:17:18.482  1169  4276 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 13:17:23.940  5208  5386 E afg     : Calculator::Process() for node "mediapipe_tasks_vision_image_segmenter_imagesegmentergraph__mediapipe.tasks.TensorsToSegmentationCalculator" failed: Tensor should have 2, 3, or 4 dims, received: 0
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mediapipe.framework.Graph.d(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):150)
+12-31 13:17:23.940  5208  5386 E afg     : 	at m.afg.b(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):44)
+12-31 13:17:23.940  5208  5386 E afg     : 	at m.afg.a(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):19)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenter.b(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):100)
+12-31 13:17:23.940  5208  5386 E afg     : 	at m.aws.v(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):51)
+12-31 13:17:23.940  5208  5386 E afg     : 	at m.at.onTransact(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):21)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.android.gms.internal.mlkit_vision_subject_segmentation.zza.zzb(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:2)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.android.gms.internal.mlkit_vision_subject_segmentation.zzub.zzd(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:4)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.zze(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:11)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.run(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:1)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.vision.common.internal.MobileVisionBase.zza(com.google.mlkit:vision-common@@17.3.0:2)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.vision.common.internal.zza.call(Unknown Source:4)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.10.0:8)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.10.0:4)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.10.0:1)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:23.940  5208  5386 E afg     : 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-31 13:17:23.940  5208  5386 E native  : Calculator::Process() for node "mediapipe_tasks_vision_image_segmenter_imagesegmentergraph__mediapipe.tasks.TensorsToSegmentationCalculator" failed: Tensor should have 2, 3, or 4 dims, received: 0
+12-31 13:17:23.940  5208  5386 E native  : third_party/mediapipe/tasks/cc/vision/image_segmenter/calculators/tensors_to_segmentation_calculator.cc:367
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: Failed to segment input image
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: com.google.mediapipe.framework.MediaPipeException: invalid argument: CalculatorGraph::Run() failed: 
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: Calculator::Process() for node "mediapipe_tasks_vision_image_segmenter_imagesegmentergraph__mediapipe.tasks.TensorsToSegmentationCalculator" failed: Tensor should have 2, 3, or 4 dims, received: 0
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mediapipe.framework.Graph.nativeWaitUntilGraphIdle(Native Method)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mediapipe.framework.Graph.l(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):20)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at m.afg.a(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):24)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenter.b(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):100)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at m.aws.v(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):51)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at m.at.onTransact(:com.google.android.gms.optional_mlkit_subject_segmentation@242335049@24.23.35 (100800-0):21)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at android.os.Binder.transact(Binder.java:1345)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.android.gms.internal.mlkit_vision_subject_segmentation.zza.zzb(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:2)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.android.gms.internal.mlkit_vision_subject_segmentation.zzub.zzd(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:4)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.zze(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:11)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.segmentation.subject.internal.zzj.run(com.google.android.gms:play-services-mlkit-subject-segmentation@@16.0.0-beta1:1)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.common.internal.MobileVisionBase.zza(com.google.mlkit:vision-common@@17.3.0:2)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.vision.common.internal.zza.call(Unknown Source:4)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.10.0:8)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.10.0:4)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.10.0:1)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.10.0:2)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-31 13:17:23.941  5208  5386 E MLKSubjectSegmenter: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 13:17:26.862  5543  5543 I artd    : Opened FDs: 6:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.dm 7:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk 8:/data/misc/profiles/ref/com.google.android.gms/DynamiteModulesA_installtime.split.prof.0ZNVXS.tmp 
+12-31 13:17:26.874  5543  5543 I artd    : Dex parent of /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk is not writable: Permission denied
+12-31 13:17:26.874  5543  5543 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.dex)
+12-31 13:17:26.874  5543  5543 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.dex with executable: 0
+12-31 13:17:26.874  5543  5543 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.vdex does not exist.
+12-31 13:17:26.874  5543  5543 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.odex)
+12-31 13:17:26.874  5543  5543 I artd    : Loading /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.odex with executable: 0
+12-31 13:17:26.874  5543  5543 I artd    : OatFileAssistant test for existing oat file /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.odex: File /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.vdex does not exist.
+12-31 13:17:26.874  5543  5543 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.vdex)
+12-31 13:17:26.874  5543  5543 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.vdex does not exist.
+12-31 13:17:26.874  5543  5543 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesA_installtime.apk@classes.vdex does not exist.
+12-31 13:17:26.874  5543  5543 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.vdex)
+12-31 13:17:26.874  5543  5543 I artd    : unable to open vdex file /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.vdex: File /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.vdex does not exist.
+12-31 13:17:26.874  5543  5543 I artd    : OatFileAssistant test for existing oat file /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.vdex: File /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.vdex does not exist.
+12-31 13:17:26.874  5543  5543 I artd    : GetBestInfo checking dm (/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.dm)
+12-31 13:17:26.874  5543  5543 I artd    : Successfully loaded /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.dm with executable: 0
+12-31 13:17:26.874  5543  5543 I artd    : Image checksum test skipped for vdex file primary.vdex mapped directly in memory from /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.dm
+12-31 13:17:26.874  5543  5543 I artd    : primary.vdex mapped directly in memory from /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.dm is kOatUpToDate with filter verify
+12-31 13:17:26.877  5543  5543 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=6:7:8:9:10:11:12:13:14:15:16 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=6 --zip-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk --oat-fd=7 --oat-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context-fds=10:11:12:13:14:15 --class-loader-context=DLC[];PCL[base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ== --dm-fd=16 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed --compilation-reason=install-dm --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.google.android.gms,app-version-name:26.49.34 (260800-1044288524),app-version-code:264934038,art-version:350820300
+12-31 13:17:26.877  5543  5543 I artd    : Opened FDs: 6:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk 7:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.odex.Nl463p.tmp 8:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.vdex.Ug46rJ.tmp 9:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.odex.swap.Y3Dwse.tmp 10:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/base.apk 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 13:/system/framework/com.android.media.remotedisplay.jar 14:/system/framework/com.android.location.provider.jar 15:/system/framework/org.apache.http.legacy.jar 16:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.dm 
+12-31 13:17:26.909  5570  5570 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=6 --zip-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk --oat-fd=7 --oat-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesA_installtime.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context-fds=10:11:12:13:14:15 --class-loader-context=DLC[];PCL[base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ== --dm-fd=16 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed --compilation-reason=install-dm --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.google.android.gms,app-version-name:26.49.34 (260800-1044288524),app-version-code:264934038,art-version:350820300
+12-31 13:17:27.239   540   597 I ArtService: Dexopt result: [packageName = com.google.android.gms] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=speed, status=PERFORMED, dex2oatWallTimeMillis=366, dex2oatCpuTimeMillis=590, sizeBytes=2392352, sizeBeforeBytes=0, extendedStatusFlags=[]}
+12-31 13:17:27.240  5543  5545 I artd    : Opened FDs: 6:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.dm 7:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk 8:/data/misc/profiles/ref/com.google.android.gms/DynamiteModulesC_installtime.split.prof.j6ume7.tmp 
+12-31 13:17:27.251  5543  5545 I artd    : Dex parent of /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk is not writable: Permission denied
+12-31 13:17:27.251  5543  5545 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.dex)
+12-31 13:17:27.251  5543  5545 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.dex with executable: 0
+12-31 13:17:27.251  5543  5545 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.vdex does not exist.
+12-31 13:17:27.251  5543  5545 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.odex)
+12-31 13:17:27.251  5543  5545 I artd    : Loading /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.odex with executable: 0
+12-31 13:17:27.251  5543  5545 I artd    : OatFileAssistant test for existing oat file /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.odex: File /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.vdex does not exist.
+12-31 13:17:27.251  5543  5545 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.vdex)
+12-31 13:17:27.251  5543  5545 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.vdex does not exist.
+12-31 13:17:27.251  5543  5545 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~FUniLtHsEW8UKsyCrs3fzA==@com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==@split_DynamiteModulesC_installtime.apk@classes.vdex does not exist.
+12-31 13:17:27.251  5543  5545 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.vdex)
+12-31 13:17:27.251  5543  5545 I artd    : unable to open vdex file /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.vdex: File /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.vdex does not exist.
+12-31 13:17:27.251  5543  5545 I artd    : OatFileAssistant test for existing oat file /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.vdex: File /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.vdex does not exist.
+12-31 13:17:27.252  5543  5545 I artd    : GetBestInfo checking dm (/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.dm)
+12-31 13:17:27.252  5543  5545 I artd    : Successfully loaded /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.dm with executable: 0
+12-31 13:17:27.252  5543  5545 I artd    : Image checksum test skipped for vdex file primary.vdex mapped directly in memory from /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.dm
+12-31 13:17:27.252  5543  5545 I artd    : primary.vdex mapped directly in memory from /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.dm is kOatUpToDate with filter verify
+12-31 13:17:27.255  5543  5545 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=6:7:8:9:10:11:12:13:14:15:16 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=6 --zip-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk --oat-fd=7 --oat-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context-fds=10:11:12:13:14:15 --class-loader-context=DLC[];PCL[base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ== --dm-fd=16 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed --compilation-reason=install-dm --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.google.android.gms,app-version-name:26.49.34 (260800-1044288524),app-version-code:264934038,art-version:350820300
+12-31 13:17:27.255  5543  5545 I artd    : Opened FDs: 6:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk 7:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.odex.X25feL.tmp 8:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.vdex.22vfk3.tmp 9:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.odex.swap.lHJQn6.tmp 10:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/base.apk 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 13:/system/framework/com.android.media.remotedisplay.jar 14:/system/framework/com.android.location.provider.jar 15:/system/framework/org.apache.http.legacy.jar 16:/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.dm 
+12-31 13:17:27.284  5575  5575 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=6 --zip-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk --oat-fd=7 --oat-location=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/oat/x86_64/split_DynamiteModulesC_installtime.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context-fds=10:11:12:13:14:15 --class-loader-context=DLC[];PCL[base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ== --dm-fd=16 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed --compilation-reason=install-dm --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.google.android.gms,app-version-name:26.49.34 (260800-1044288524),app-version-code:264934038,art-version:350820300
+12-31 13:17:28.081   540   597 I ArtService: Dexopt result: [packageName = com.google.android.gms] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=speed, status=PERFORMED, dex2oatWallTimeMillis=828, dex2oatCpuTimeMillis=1490, sizeBytes=6220044, sizeBeforeBytes=0, extendedStatusFlags=[]}
+12-31 13:17:30.482   540   597 I ActivityManager:   Force stopping service ServiceRecord{18eae12 u0 com.google.android.gms/.chimera.PersistentDirectBootAwareApiService c:com.google.android.inputmethod.latin}
+12-31 13:17:30.482   540   597 I ActivityManager:   Force stopping service ServiceRecord{7847299 u0 com.google.android.gms/.chimera.PersistentApiService c:com.google.android.inputmethod.latin}
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: scribe_latin_20231123_tflite_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_conf_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_seg_tflite_20231010_zip[3]
+12-31 13:17:30.639  1291  1299 W SP      : File ref is being finalized but wasn't closed, file: transformer_latin_tflite_20231010_zip[3]
+12-31 13:17:30.909  5601  5601 W ChimeraCfgMgr: Stored Chimera config has different version (current=35, stored=25), ignoring
+12-31 13:17:30.910  5601  5601 W ChimeraCfgMgr: Failed to read module config: com.google.android.chimera.config.InvalidConfigException: unexpected config format
+12-31 13:17:30.918  5601  5601 W ChimeraCfgMgr: Stored Chimera config has different version (current=35, stored=25), ignoring
+12-31 13:17:30.918  5601  5601 W ChimeraCfgMgr: Failed to read module config: com.google.android.chimera.config.InvalidConfigException: unexpected config format
+12-31 13:17:30.920  5601  5601 I GmsModuleFndr: Beginning GMS chimera module scan
+12-31 13:17:30.921  5601  5601 W ChimeraCfgMgr: Stored Chimera config has different version (current=35, stored=25), ignoring
+12-31 13:17:30.921  5601  5601 W ChimeraCfgMgr: Failed to read module config: com.google.android.chimera.config.InvalidConfigException: unexpected config format
+12-31 13:17:30.926  5601  5601 I FileApkMgr: Skip staging and digest computation for DynamiteModulesA.apk as there's already an installed split.
+12-31 13:17:30.926  5601  5601 I FileApkMgr: Skip staging and digest computation for DynamiteModulesC.apk as there's already an installed split.
+12-31 13:17:30.929   540   555 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesA_installtime.apk' with 1 weak references
+12-31 13:17:30.929   540   555 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FUniLtHsEW8UKsyCrs3fzA==/com.google.android.gms-mEow_Ot4oRuqVPXoYtXdDQ==/split_DynamiteModulesC_installtime.apk' with 1 weak references
+12-31 13:17:30.929  5601  5601 W ChimeraCfgMgr: Stored Chimera config has different version (current=35, stored=25), ignoring
+12-31 13:17:30.929  5601  5601 W ChimeraCfgMgr: Failed to read module config: com.google.android.chimera.config.InvalidConfigException: unexpected config format
+12-31 13:17:30.933  5601  5601 I ModuleSetResolution: Computing pending module set with APKs: [[MapsCoreDynamite.integ:241610202100800], [MapsCoreDynamite.integ:264320701100800], [MlkitBarcodeUi.optional:242335100800], [MlkitSubjectSegmentation.optional:242335100800], [PlayCloudSearch.optional:242335100000], [TfliteDynamiteDynamite.integ:264010405100800], [VisionBarcode.optional:242335100800], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934260800], [Dynamiteloader:264934260000], [Dynamitemodulesa:264934260000], [Dynamitemodulesc:264934260000], [Googlecertificates:264934260000], [Mapsdynamite:264934260000], [Measurementdynamite:264934260000]]
+12-31 13:17:30.937  5601  5601 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100800]]
+12-31 13:17:30.938  5601  5601 W ChimeraCfgMgr: Stored Chimera config has different version (current=35, stored=25), ignoring
+12-31 13:17:30.938  5601  5601 W ChimeraCfgMgr: Failed to read module config: com.google.android.chimera.config.InvalidConfigException: unexpected config format
+12-31 13:17:30.938  5601  5601 W IntentOperation: Failed to get Chimera config:com.google.android.chimera.config.InvalidConfigException: unexpected config format
+12-31 13:17:30.941  5601  5601 I ChimeraCfgMgr: No existing config, regenerating config
+12-31 13:17:30.979  5601  5601 I ChimeraCfgMgr: Updating module config: <no config> -> container:2649349260800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite
+12-31 13:17:31.062  5601  5601 I NewModuleHelper: Sending com.google.android.chimera.IntentOperation.NEW_MODULE Container service: com.google.android.gms.chimera.GmsIntentOperationService Intents: 1,true,true
+12-31 13:17:31.067  5601  5601 I NewModuleHelper: Sending com.google.android.chimera.IntentOperation.NEW_MODULE Container service: com.google.android.gms.chimera.PersistentIntentOperationService Intents: 1,true,true
+12-31 13:17:31.137  5601  5611 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:7 and remote module com.google.android.gms.googlecertificates:0
+12-31 13:17:31.137  5601  5611 I DynamiteModule: Selected local version of com.google.android.gms.googlecertificates
+12-31 13:17:31.140  5208  5618 I DynamiteLoaderV2Impl: Module config changed, forcing restart due to module mlkit_subject_segmentation
+12-31 13:17:31.288  5601  5601 D BoundBrokerSvc: onBind: Intent { act=android.net.action.RECOMMEND_NETWORKS cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:17:31.291  5601  5601 D BoundBrokerSvc: Loading bound service for intent: Intent { act=android.net.action.RECOMMEND_NETWORKS cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:17:31.291  5601  5601 I BoundBrokerSvc: Bound service not available for: Intent { act=android.net.action.RECOMMEND_NETWORKS cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-31 13:17:31.291  5601  5601 I ChimeraSrvcProxy: com.google.android.gms.chimera.PersistentBoundBrokerService returning NullBinder for action android.net.action.RECOMMEND_NETWORKS
+12-31 13:17:31.577  5601  5601 I ChimeraSrvcProxy: com.google.android.location.internal.GoogleLocationManagerService returning NullBinder for action com.android.location.service.GeofenceProvider
+12-31 13:17:31.584  5601  5601 I ChimeraSrvcProxy: com.google.android.location.internal.server.HardwareArProviderService returning NullBinder for action com.android.location.service.ActivityRecognitionProvider
+12-31 13:17:31.586  5601  5611 I NullBinder: NullBinder for com.android.location.service.GeofenceProvider triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-31 13:17:31.595  5601  5601 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-31 13:17:31.595  5601  5601 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }

@@ -1,0 +1,37 @@
+API 35 15 page 4096 gms ['versionName=24.23.35']
+
+### install
+Performing Streamed Install
+Success
+['versionCode=2', 'versionName=0.2.0']
+   -> OK 8s
+
+### real Google model
+--------- beginning of main
+12-31 13:16:06.560  2973  3157 I SELFTEST: MLKIT unavailable null ms=26208
+
+
+--------- beginning of main
+12-31 13:18:22.337  6367  6380 I SELFTEST: MLKIT available subjects=2 ms=4678
+
+   -> OK 170s
+
+### effects on real photos
+
+com.denisairtech.familystickers.selftest.StickerTest:.
+
+Time: 28.803
+
+OK (1 test)
+
+
+
+   -> OK 31s
+
+### real photos: person, cat, cup
+ file pushed, 0 skipped. 213.2 MB/s (791555 bytes in 0.004s)
+ file pushed, 0 skipped. 240.4 MB/s (240512 bytes in 0.001s)
+ file pushed, 0 skipped. 456.7 MB/s (466706 bytes in 0.001s)
+picker items 3
+['AUTO', 'AUTO', 'AUTO']
+   -> OK 72s
