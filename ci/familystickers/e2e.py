@@ -65,7 +65,9 @@ def home():
         back()
         if PKG not in sh('dumpsys activity activities | grep ResumedActivity'): start()
 D=f'/data/data/{PKG}/'
-def runas(c,b=False): return adb('exec-out',c.replace(' files/',f' {D}files/'),b=b)
+def runas(c,b=False):
+    if MODE=='mlkit': return adb('exec-out','run-as',PKG,*c.replace(' 2>/dev/null','').split(),b=b)
+    return adb('exec-out',c.replace(' files/',f' {D}files/'),b=b)
 def packdirs(): return [x for x in runas('ls files/packs 2>/dev/null').split() if len(x)==36]
 def packs():
     import json; o={}
@@ -86,8 +88,18 @@ adb('logcat','-c'); sh('settings put system screen_off_timeout 1800000'); sh('se
 if MODE=='full': log(adb('root').strip()); time.sleep(4); adb('wait-for-device')
 log('API',API,sh('getprop ro.build.version.release').strip(),'page',sh('getconf PAGE_SIZE').strip(),'gms',re.findall(r'versionName=\S+',sh('dumpsys package com.google.android.gms'))[:1])
 
+for _ in range(60):
+    if sh('getprop sys.boot_completed').strip()=='1' and 'package:' in sh('pm path android'): break
+    time.sleep(3)
 @step('install')
 def _(): r=adb('install','-r',APK,t=180); log(r.strip()); log(re.findall(r'versionName=\S+|versionCode=\d+',sh(f'dumpsys package {PKG}'))[:2]); return 'Success' in r
+def pick(count):
+    time.sleep(3); shot('picker'); dump('picker')
+    it=[x for x in find(r'(?i)^photo taken|^image taken|Photo taken') if x['b'][3]-x['b'][1]>120] or [x for x in find(id='icon_thumbnail')]
+    log('picker items',len(it)); assert len(it)>=count,'no photos in picker'
+    for x in it[:count]: tapxy(x['b'])
+    if not tap(r'^(Add|Done)( \(\d+\))?$',wait=4,must=False): log('single pick, no Add button')
+    time.sleep(2)
 if MODE=='mlkit':
     @step('real Google model')
     def _():
@@ -97,7 +109,18 @@ if MODE=='mlkit':
                 open(f'{OUT}/mlkit.png','wb').write(adb('exec-out','run-as',PKG,'cat','files/selftest/mlkit.png',b=True)); return True
             time.sleep(45)
         return 'NV'
-    open(f'{OUT}/report.md','w').write(str(res)); sys.exit(0)
+    @step('real photos: person, cat, cup')
+    def _():
+        sh(f'pm clear {PKG}'); sh('mkdir -p /sdcard/Pictures/samples')
+        for i in range(3): log(adb('push',f'/tmp/real{i}.png',f'/sdcard/Pictures/samples/real{i}.png').strip()[-60:])
+        sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4); start(); tap(id='create_pack'); tap('^Choose photos$'); pick(3); has('^Photos$',wait=30); e=time.time()+200
+        while time.time()<e:
+            st=[p['state'] for q in packs().values() for p in q['photos']]
+            if len(st)==3 and 'PENDING' not in st: break
+            time.sleep(4)
+        log(st); time.sleep(2); shot('real_photos'); tap(id='photo'); has(id='mask_canvas',wait=15); time.sleep(3); shot('real_mask'); back(); tap(id='photos_next'); has(id='generate'); time.sleep(4); tap(id='mix'); tap(id='generate'); has('Add to WhatsApp',wait=90); time.sleep(3); return st==['AUTO']*3
+    with open(f'{OUT}/report.md','w') as f: f.write('| Test | Result | Note |\n|---|---|---|\n'); [f.write(f'| {a} | {b} | {c} |\n') for a,b,c in res]
+    sys.exit(any(b=='FAIL' for _,b,_ in res))
 @step('on-device self-test')
 def _():
     r=sh(f'am instrument -w {PKG}/androidx.test.runner.AndroidJUnitRunner',t=1200); open(f'{OUT}/selftest.txt','w').write(r); log(r[-3500:])
@@ -114,13 +137,6 @@ def _():
     sh('mkdir -p /sdcard/Pictures/samples')
     for i in range(3): log(adb('push',f'/tmp/photo{i}.jpg',f'/sdcard/Pictures/samples/photo{i}.jpg').strip()[-80:])
     sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(3); q=sh('content query --uri content://media/external/images/media --projection _display_name'); log(q); return 'photo2.jpg' in q
-def pick(count):
-    time.sleep(3); shot('picker'); dump('picker')
-    it=[x for x in find(r'(?i)^photo taken|^image taken|Photo taken') if x['b'][3]-x['b'][1]>120] or [x for x in find(id='icon_thumbnail')]
-    log('picker items',len(it)); assert len(it)>=count,'no photos in picker'
-    for x in it[:count]: tapxy(x['b'])
-    if not tap(r'^(Add|Done)( \(\d+\))?$',wait=4,must=False): log('single pick, no Add button')
-    time.sleep(2)
 @step('cancel photo picker')
 def _(): tap(id='create_pack'); tap('^Choose photos$'); time.sleep(3); back(); time.sleep(1); return has(id='create_pack') and not packdirs()
 @step('pick 3 photos')
@@ -264,7 +280,7 @@ def _():
     sh('cmd connectivity airplane-mode enable'); time.sleep(2); sh(f'am force-stop {PKG}'); start(); tap(id='nav_packs'); tap(id='pack_row',last=True); ok=has(id='sticker'); sh('cmd connectivity airplane-mode disable'); return ok
 @step('monkey 4000 events')
 def _():
-    r=sh(f'monkey -p {PKG} --throttle 40 --pct-syskeys 0 -s 7 4000',t=500); open(f'{OUT}/monkey.txt','w').write(r[-6000:]); log([x for x in r.splitlines() if x.startswith('**') or x.startswith('//') or 'finished' in x or 'aborted' in x][:20]); return 'CRASH' not in r and 'NOT RESPONDING' not in r and 'Monkey finished' in r
+    r=sh(f'monkey -p {PKG} --throttle 40 --pct-syskeys 0 -s 7 4000',t=500); open(f'{OUT}/monkey.txt','w').write(r[-6000:]); log([x for x in r.splitlines() if x.startswith('**') or x.startswith('//') or 'finished' in x or 'aborted' in x][:20]); return 'CRASH' not in r and 'NOT RESPONDING' not in r and 'Events injected: 4000' in r
 @step('no crashes, no ANR, memory')
 def _():
     l=sh('logcat -d',t=120); c=[x for x in l.splitlines() if ('FATAL EXCEPTION' in x or f'ANR in {PKG}' in x)]; i=[k for k,x in enumerate(l.splitlines()) if 'FATAL EXCEPTION' in x]

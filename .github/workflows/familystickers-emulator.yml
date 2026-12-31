@@ -37,6 +37,10 @@ jobs:
           BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           "$BT/aapt2" dump badging app.apk | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|native-code)" | tee results/badging.txt
           grep "package: name='com.denisairtech.familystickers'" results/badging.txt
+      - name: Public domain sample photos (scikit-image test data)
+        if: matrix.mode == 'mlkit'
+        run: |
+          i=0; for f in astronaut chelsea coffee; do curl -sfL -o /tmp/real$i.png "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/$f.png"; i=$((i+1)); done; ls -la /tmp/real*
       - name: Prepare KVM
         run: |
           test -c /dev/kvm
