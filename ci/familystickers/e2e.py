@@ -113,6 +113,7 @@ def pick(count):
     it=[x for x in find(r'(?i)^photo taken|^image taken|Photo taken') if x['b'][3]-x['b'][1]>120] or [x for x in find(id='icon_thumbnail')]
     log('picker items',len(it)); assert len(it)>=count,'no photos in picker'
     for x in it[:count]: tapxy(x['b'])
+    if count==1 and has(id='mask_canvas',wait=6): return
     if not tap(r'^(Add|Done)( \(\d+\))?$',wait=4,must=False): log('single pick, no Add button')
     time.sleep(2)
 if MODE=='mlkit':
@@ -218,7 +219,7 @@ def _():
     tap(id='text'); time.sleep(1.5); shot('typing_keyboard'); vis=find(id='preview'); log('preview while typing',vis and vis[0]['b']); sh('input keyevent 123; input text "%sMax"'); hidekb(); globals()['NEWP']=[x for x in packdirs() if x not in a][0]; return bool(dis) and bool(en) and bool(vis) and vis[0]['b'][3]-vis[0]['b'][1]>250
 @step('NEW: effect, frame colour, add-on, brush')
 def _():
-    tap(id='fill_VOLUME'); tab('EFFECTS'); time.sleep(4); shot('effects_tab'); tap(id='fx_CARTOON'); tab('FRAME'); time.sleep(4); shot('frame_tab'); tap(id='fr_DOUBLE'); tap(id='oc3'); time.sleep(1); shot('frame_colour')
+    sh('input swipe 540 2150 540 1850 300'); time.sleep(1); tap(id='fill_VOLUME'); time.sleep(1); tab('EFFECTS'); time.sleep(4); shot('effects_tab'); tap(id='fx_CARTOON'); tab('FRAME'); time.sleep(4); shot('frame_tab'); tap(id='fr_DOUBLE'); tap(id='oc3'); time.sleep(1); shot('frame_colour')
     tab('STICKERS'); time.sleep(1); shot('addons_tab'); tap(id='prop_SUNGLASSES'); time.sleep(1); b=find(id='preview')[0]['b']; cx=(b[0]+b[2])//2; y=b[1]+int((b[3]-b[1])*.36); sh(f'input swipe {cx} {y} {cx+60} {y+60} 300'); time.sleep(1); shot('glasses_moved'); has(id='layer_delete')
     tab('BRUSH'); tap(id='bcol5'); w=b[2]-b[0]; polygon(b,[(.1+.02*i,.15+(.05 if i%2 else 0)) for i in range(12)]); shot('brush'); tab('STYLE'); time.sleep(6); shot('styles_tab'); tap(id='edit_done'); has(id='sticker',wait=30); time.sleep(1); s=packs()[NEWP]['stickers']; q=s[0]['design']; log({k:v for k,v in q.items() if k!='doodles'},len(q['doodles']),[len(x['points']) for x in q['doodles']])
     return len(s)==1 and 'Max' in q['text'] and q['effect']=='CARTOON' and q['frame']=='DOUBLE' and q['outlineColor']==-0x1fdba2 and len(q['layers'])==1 and q['layers'][0]['x']>.51 and len(q['doodles'])==1 and q['textFill']=='VOLUME'
