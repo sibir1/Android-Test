@@ -1,6 +1,6 @@
 import subprocess,re,sys,time,os,struct,zipfile,traceback,math
 import xml.etree.ElementTree as ET
-MODE=sys.argv[3] if len(sys.argv)>3 else 'full'; API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.familystickers'; OUT='results'; os.makedirs(OUT,exist_ok=True)
+MODE=sys.argv[3] if len(sys.argv)>3 else 'full'; API=int(sys.argv[1]); APK=sys.argv[2]; OLD='old.apk'; PKG='com.denisairtech.familystickers'; OUT='results'; os.makedirs(OUT,exist_ok=True)
 rep=open(f'{OUT}/report.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); rep.write(s+'\n'); rep.flush()
@@ -91,6 +91,21 @@ log('API',API,sh('getprop ro.build.version.release').strip(),'page',sh('getconf 
 for _ in range(60):
     if sh('getprop sys.boot_completed').strip()=='1' and 'package:' in sh('pm path android'): break
     time.sleep(3)
+def tab(name):
+    for _ in range(6):
+        if tap(id=f'tab_{name}',wait=1,must=False): time.sleep(1.2); return
+        r=[x for x in nodes() if x['id'].startswith('tab_')]; y=(r[0]['b'][1]+r[0]['b'][3])//2
+        sh(f'input swipe 900 {y} 250 {y} 300'); time.sleep(.8)
+    raise AssertionError('tab '+name)
+def swiperow(id,y=None):
+    r=find(id=id); return r
+if MODE=='full':
+    @step('update from 0.1.0 keeps packs')
+    def _():
+        adb('install',OLD,t=180); r=sh(f'am instrument -w -e class {PKG}.selftest.StickerTest#packsOf3_12_30 {PKG}/androidx.test.runner.AndroidJUnitRunner',t=300); log(r[-200:]); a=packs(); log(len(a),re.findall(r'versionName=\S+',sh(f'dumpsys package {PKG}'))[:1])
+        r=adb('install','-r',APK,t=180); log(r.strip(),re.findall(r'versionName=\S+',sh(f'dumpsys package {PKG}'))[:1]); start(); tap(id='nav_packs'); time.sleep(2); shot('updated_packs'); tap(id='pack_row'); ok=has(id='sticker'); b=packs()
+        import json; f=lambda q:{k:(v['name'],v['contentVersion'],v['stickers']) for k,v in q.items()}; miss=[s['file'] for k,v in b.items() for s in v['stickers'] if s['file'] not in runas(f'ls files/packs/{k}')]
+        return len(a)>=3 and f(a)==f(b) and ok and not miss
 @step('install')
 def _(): r=adb('install','-r',APK,t=180); log(r.strip()); log(re.findall(r'versionName=\S+|versionCode=\d+',sh(f'dumpsys package {PKG}'))[:2]); return 'Success' in r
 def pick(count):
@@ -109,6 +124,13 @@ if MODE=='mlkit':
                 open(f'{OUT}/mlkit.png','wb').write(adb('exec-out','run-as',PKG,'cat','files/selftest/mlkit.png',b=True)); return True
             time.sleep(45)
         return 'NV'
+    @step('effects on real photos')
+    def _():
+        for i in range(3): adb('push',f'/tmp/real{i}.png',f'/data/local/tmp/real{i}.png'); sh(f'chmod 644 /data/local/tmp/real{i}.png; run-as {PKG} mkdir -p files/samples; run-as {PKG} cp /data/local/tmp/real{i}.png files/samples/real{i}.png')
+        r=sh(f'am instrument -w -e class {PKG}.selftest.StickerTest#galleryOfRealPhotos {PKG}/androidx.test.runner.AndroidJUnitRunner',t=600); log(r[-600:])
+        for i in range(3):
+            for k in ('fx','styles'): open(f'{OUT}/real-{k}-{i}.png','wb').write(adb('exec-out','run-as',PKG,'cat',f'files/selftest/real-{k}-real{i}.png',b=True))
+        return 'OK (1 test)' in r
     @step('real photos: person, cat, cup')
     def _():
         sh(f'pm clear {PKG}'); sh('mkdir -p /sdcard/Pictures/samples')
@@ -187,6 +209,27 @@ def _():
 def _():
     tap(id='generate'); ok=has('Add to WhatsApp',wait=60); time.sleep(2); p=list(packs().values()); log([(q['name'],len(q['stickers']),q['contentVersion']) for q in p]); dump('pack'); return ok and len(p[0]['stickers'])==9
 def theid(): return [k for k,v in packs().items() if v['stickers']][0]
+@step('NEW: single sticker, colour before text shows a sample')
+def _():
+    home(); a=set(packdirs()); tap(id='create_one'); tap('^Choose a photo$'); pick(1); assert has(id='mask_canvas',wait=20); e=time.time()+150
+    while time.time()<e and not [x for x in find(id='cut_done') if x['en']]: time.sleep(2)
+    time.sleep(1); tap(id='t_LASSO'); polygon(find(id='mask_canvas')[0]['b'],OVAL); tap(id='cut_done'); assert has(id='preview',wait=30); time.sleep(3); shot('new_editor'); dump('editor')
+    dis=[x for x in find(id='mv_text') if not x['en']]; tap(id='quick'); time.sleep(1.5); shot('quick_phrase'); en=[x for x in find(id='mv_text') if x['en']]; log('move text disabled/enabled',len(dis),len(en))
+    tap(id='text'); time.sleep(1.5); shot('typing_keyboard'); vis=find(id='preview'); log('preview while typing',vis and vis[0]['b']); sh('input keyevent 123; input text "%sMax"'); hidekb(); globals()['NEWP']=[x for x in packdirs() if x not in a][0]; return bool(dis) and bool(en) and bool(vis) and vis[0]['b'][3]-vis[0]['b'][1]>250
+@step('NEW: effect, frame colour, add-on, brush')
+def _():
+    tap(id='fill_VOLUME'); tab('EFFECTS'); time.sleep(4); shot('effects_tab'); tap(id='fx_CARTOON'); tab('FRAME'); time.sleep(4); shot('frame_tab'); tap(id='fr_DOUBLE'); tap(id='oc3'); time.sleep(1); shot('frame_colour')
+    tab('STICKERS'); time.sleep(1); shot('addons_tab'); tap(id='prop_SUNGLASSES'); time.sleep(1); b=find(id='preview')[0]['b']; cx=(b[0]+b[2])//2; y=b[1]+int((b[3]-b[1])*.36); sh(f'input swipe {cx} {y} {cx+60} {y+60} 300'); time.sleep(1); shot('glasses_moved'); has(id='layer_delete')
+    tab('BRUSH'); tap(id='bcol5'); w=b[2]-b[0]; polygon(b,[(.1+.02*i,.15+(.05 if i%2 else 0)) for i in range(12)]); shot('brush'); tab('STYLE'); time.sleep(6); shot('styles_tab'); tap(id='edit_done'); has(id='sticker',wait=30); time.sleep(1); s=packs()[NEWP]['stickers']; q=s[0]['design']; log({k:v for k,v in q.items() if k!='doodles'},len(q['doodles']),[len(x['points']) for x in q['doodles']])
+    return len(s)==1 and 'Max' in q['text'] and q['effect']=='CARTOON' and q['frame']=='DOUBLE' and q['outlineColor']==-0x1fdba2 and len(q['layers'])==1 and q['layers'][0]['x']>.51 and len(q['doodles'])==1 and q['textFill']=='VOLUME'
+@step('NEW: surprise me')
+def _():
+    a=packs()[NEWP]['stickers'][0]; tap(id='sticker'); tap('^Edit$'); has(id='preview'); tap(id='surprise'); time.sleep(9); shot('surprise'); tap('^Surprise me 2$'); time.sleep(2); shot('surprise_picked'); tap(id='edit_done'); has(id='sticker',wait=30); time.sleep(1); b=packs()[NEWP]['stickers'][0]; ok=a['design']!=b['design'] and a['design']['text']==b['design']['text'] and a['design']['layers']==b['design']['layers']
+    log(b['design']['effect'],b['design']['frame'],b['design']['textShape']); return ok
+@step('NEW: holiday theme from the same pack')
+def _():
+    tap(id='add_sticker'); tap('^More phrases$'); has(id='theme_BIRTHDAY'); tap(id='theme_BIRTHDAY'); time.sleep(3); shot('birthday_setup'); tap(id='generate'); has(id='sticker',wait=60); time.sleep(4); shot('birthday_pack'); s=packs()[NEWP]['stickers']; log(len(s),s[1]['design']['text'],s[1]['design']['decor']); ok=len(s)==9 and s[1]['design']['decor']=='BALLOONS'
+    tap(id='menu'); tap('^Delete$'); has('^Cancel$'); tap('^Delete$',last=True); time.sleep(2); home(); tap(id='nav_packs'); tap(id='pack_row'); return ok and has(id='bg') and NEWP not in packdirs()
 @step('dark preview')
 def _(): tap(id='bg'); time.sleep(1); return True
 @step('sticker files obey WhatsApp limits')
@@ -202,12 +245,12 @@ def _():
 def _():
     i=theid(); v=packs()[i]['contentVersion']; f=[s['file'] for s in packs()[i]['stickers']]
     tapxy(find(id='sticker')[0]['b']); time.sleep(1); shot('sticker_sheet'); tap('^Edit$'); has(id='preview'); time.sleep(2); shot('editor')
-    tap(id='text'); sh('input keyevent 123; input text "%sfriends"'); hidekb(); tap(id='tab2'); tap(id='dec_HEARTS'); tap(id='tab1'); b=find(id='preview')[0]['b']; tap(id='mv_photo'); sh(f'input swipe {(b[0]+b[2])//2} {(b[1]+b[3])//2} {(b[0]+b[2])//2+80} {(b[1]+b[3])//2} 300'); time.sleep(1); shot('editor_changed'); tap(id='edit_done'); has('Add to WhatsApp',wait=30); time.sleep(1)
+    tap(id='text'); sh('input keyevent 123; input text "%sfriends"'); hidekb(); tab('DECOR'); tap(id='dec_HEARTS'); tab('FRAME'); b=find(id='preview')[0]['b']; tap(id='mv_photo'); sh(f'input swipe {(b[0]+b[2])//2} {(b[1]+b[3])//2} {(b[0]+b[2])//2+80} {(b[1]+b[3])//2} 300'); time.sleep(1); shot('editor_changed'); tap(id='edit_done'); has('Add to WhatsApp',wait=30); time.sleep(1)
     q=packs()[i]; log(q['stickers'][0]['design']['text'],q['stickers'][0]['design']['decor'],v,'->',q['contentVersion']); g=[s['file'] for s in q['stickers']]
     return 'friends' in q['stickers'][0]['design']['text'] and q['stickers'][0]['design']['decor']=='HEARTS' and q['contentVersion']>v and g[0]!=f[0] and g[1:]==f[1:]
 @step('leaving editor asks before losing changes')
 def _():
-    tapxy(find(id='sticker')[1]['b']); tap('^Edit$'); has(id='preview'); tap(id='tab2'); tap(id='dec_HEARTS'); back(); ok=has('Leave without saving'); tap('^Leave$'); return ok and has('Add to WhatsApp')
+    tapxy(find(id='sticker')[1]['b']); tap('^Edit$'); has(id='preview'); tab('DECOR'); tap(id='dec_HEARTS'); back(); ok=has('Leave without saving'); tap('^Leave$'); return ok and has('Add to WhatsApp')
 @step('no messenger installed: clear message')
 def _():
     tap(id='to_whatsapp'); a=has('WhatsApp is not installed'); shot('no_whatsapp'); tap('^OK$'); tap(id='to_telegram'); b=has('Telegram is not installed'); tap('^OK$'); return a and b
