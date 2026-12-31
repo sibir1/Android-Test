@@ -1,0 +1,8 @@
+
+com.denisairtech.familystickers.selftest.StickerTest:.......................
+
+Time: 180.455
+
+OK (23 tests)
+
+
