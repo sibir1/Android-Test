@@ -112,7 +112,9 @@ def t_dice():
     tap('Dice', where='t')
     out = []
     for k in (1, 2, 3):
-        tap(f'×{k}$', where='t'); tap('^dice$', where='d'); time.sleep(1.8)
+        tap(f'×{k}$', where='t'); tap('^dice$', where='d')
+        if k == 3: time.sleep(0.2); shot('dice_in_flight')
+        time.sleep(2.6)
         r = result_text(r'🎲 .*', 5)
         if not r: return False, f'no result for {k} dice'
         nums = list(map(int, re.findall(r'\d+', r)))
@@ -159,7 +161,9 @@ step('Wheel rejects a single option', t_wheel_one)
 def t_answer():
     tap('Yes/No', where='t'); seen = set()
     for _ in range(4):
-        tap('^answer$', where='d'); time.sleep(2)
+        tap('^answer$', where='d')
+        if not seen: time.sleep(0.6); shot('ball_stirred'); time.sleep(0.7); shot('ball_answer_surfacing'); time.sleep(1.2)
+        else: time.sleep(2.5)
         r = result_text(ANS_EN, 5)
         if not r: return False, 'no answer'
         seen.add(r)
@@ -188,7 +192,7 @@ def t_persist():
     sh(f'am force-stop {PKG}'); start()
     tap('^wheel$', where='d'); time.sleep(5)
     r = result_text(r'🎡 (Alice|Bob|Carol)', 5)
-    tap('Dice', where='t'); tap('^dice$', where='d'); time.sleep(1.8)
+    tap('Dice', where='t'); tap('^dice$', where='d'); time.sleep(2.8)
     d = result_text(r'🎲 .*', 5) or ''
     return bool(r) and len(re.findall(r'\d+', d)) == 4, f'wheel: {r}; dice: {d}'
 step('Options, dice count and tab survive restart', t_persist)
