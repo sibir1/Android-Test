@@ -171,22 +171,32 @@ def t_answer():
     return True, f'seen: {sorted(seen)}'
 step('Yes/No ball', t_answer)
 
-def sound_events():
-    # SoundPool streams started by the app (Android keeps a recent-events log in dumpsys audio)
+def sound_events(tag=''):
+    # Count "started" events of the app's SoundPool players in dumpsys audio (players list + event log)
     uid = re.search(r'userId=(\d+)', sh(f'dumpsys package {PKG}'))
     uid = uid.group(1) if uid else 'x'
     d = sh('dumpsys audio', t=60)
-    return len([l for l in d.splitlines() if 'SoundPool' in l and f'u/pid:{uid}' in l and 'started' in l])
+    if tag: open(f'{OUT}/audio-{tag}.txt', 'w').write(d)
+    piids = set()
+    for l in d.splitlines():
+        if 'SoundPool' in l and (f'u/pid:{uid}' in l or f'uid:{uid}' in l):
+            m = re.search(r'piid:(\d+)', l)
+            if m: piids.add(m.group(1))
+    n = 0
+    for l in d.splitlines():
+        for pi in piids:
+            if re.search(rf'piid:{pi}\b', l) and 'start' in l: n += 1
+    return n
 
 def t_sound():
     tap('Coin', where='t'); time.sleep(1)
     before = sound_events()
     tap('^coin$', where='d'); time.sleep(2.5)
-    after = sound_events()
+    after = sound_events('on')
     ok_on = after > before
     tap('🔊', where='t'); time.sleep(0.5)
     muted = bool(find('🔇', 't'))
-    b2 = sound_events(); tap('^coin$', where='d'); time.sleep(2.5); a2 = sound_events()
+    b2 = sound_events(); tap('^coin$', where='d'); time.sleep(2.5); a2 = sound_events('muted')
     tap('🔇', where='t'); time.sleep(0.5)
     back = bool(find('🔊', 't'))
     return ok_on and muted and a2 == b2 and back, f'events on: {before}->{after}; muted shows 🔇={muted}, events {b2}->{a2}; unmute={back}'
