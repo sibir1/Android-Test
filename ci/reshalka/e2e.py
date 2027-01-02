@@ -71,13 +71,24 @@ def clear_field():
         for _ in range(80): sh('input keyevent KEYCODE_DPAD_DOWN') if _ < 8 else sh('input keyevent KEYCODE_DEL')
 
 def alive(): return bool(sh(f'pidof {PKG}').strip())
+def dismiss_system_dialogs():
+    # emulator's own "X isn't responding" / "X keeps stopping" pop-ups (not this app's)
+    for _ in range(3):
+        r = [x for x in nodes() if re.search(r"isn.t responding|keeps stopping|has stopped", x['t']) and x['p'] != PKG]
+        if not r: return
+        log('system dialog:', r[0]['t'])
+        if not tap(r'^(Wait|Close app|OK)$', wait=3, must=False, where='t'): sh('input keyevent 4')
+        time.sleep(1.5)
+
 def start():
     sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(3)
+    dismiss_system_dialogs()
 
 def check(name, ok, note=''):
     RES.append((name, bool(ok), note)); log(('PASS' if ok else 'FAIL'), name, note)
 
 def step(name, fn):
+    dismiss_system_dialogs()
     try:
         ok, note = fn()
         check(name, ok, note)
@@ -177,6 +188,9 @@ def sound_events(tag=''):
     d = sh('dumpsys audio', t=60)
     if tag: open(f'{OUT}/audio-{tag}.txt', 'w').write(d)
     piids = set(re.findall(rf'new player piid:(\d+)[^\n]*package:{re.escape(PKG)}[^\n]*SoundPool', d))
+    uid = re.search(r'uid:(\d+)', sh(f'cmd package list packages -U {PKG}'))
+    if uid:  # Android 14 has no package name in its player log: match the app's uid instead
+        piids |= set(re.findall(rf'piid:(\d+)[^\n]*type:android.media.SoundPool[^\n]*u/pid:{uid.group(1)}/', d))
     last = ''
     for l in d.splitlines():
         m = re.search(r'player piid:(\d+) event:started', l)
