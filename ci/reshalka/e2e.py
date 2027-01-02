@@ -77,8 +77,12 @@ def dismiss_system_dialogs():
         r = [x for x in nodes() if re.search(r"isn.t responding|keeps stopping|has stopped", x['t']) and x['p'] != PKG]
         if not r: return
         log('system dialog:', r[0]['t'])
-        if not tap(r'^(Wait|Close app|OK)$', wait=3, must=False, where='t'): sh('input keyevent 4')
+        if not tap(r'^(Close app|OK|Wait)$', wait=3, must=False, where='t'): sh('input keyevent 4')
+        sh('am force-stop com.google.android.apps.nexuslauncher'); start_app_only()
         time.sleep(1.5)
+
+def start_app_only():
+    sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(2)
 
 def start():
     sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(3)
