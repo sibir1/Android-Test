@@ -1,0 +1,2 @@
+package: name='com.denisairtech.reshalka' versionCode='5' versionName='1.2.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+targetSdkVersion:'35'
