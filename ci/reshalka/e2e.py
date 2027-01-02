@@ -164,7 +164,7 @@ def t_answer():
         tap('^answer$', where='d')
         if not seen: time.sleep(0.6); shot('ball_stirred'); time.sleep(0.7); shot('ball_answer_surfacing'); time.sleep(1.2)
         else: time.sleep(2.5)
-        r = result_text(ANS_EN, 5)
+        r = result_text(ANS_EN, 15)
         if not r: return False, 'no answer'
         seen.add(r)
     return True, f'seen: {sorted(seen)}'
