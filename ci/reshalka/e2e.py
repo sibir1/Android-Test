@@ -64,6 +64,12 @@ def result_text(pat, wait=8):
         time.sleep(0.7)
     return None
 
+def clear_field():
+    sh('input keycombination KEYCODE_CTRL_LEFT KEYCODE_A'); time.sleep(0.3); sh('input keyevent KEYCODE_DEL'); time.sleep(0.3)
+    if [x for x in nodes() if x['c'] == 'EditText' and x['t'].strip() and 'One option' not in x['t']]:
+        sh('input keyevent KEYCODE_MOVE_END')
+        for _ in range(80): sh('input keyevent KEYCODE_DPAD_DOWN') if _ < 8 else sh('input keyevent KEYCODE_DEL')
+
 def alive(): return bool(sh(f'pidof {PKG}').strip())
 def start():
     sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(3)
@@ -128,8 +134,7 @@ def t_wheel_edit():
     ed = [x for x in nodes() if x['c'] == 'EditText']
     if not ed: return False, 'no EditText in dialog'
     tapxy(ed[0]['b'])
-    sh('input keyevent KEYCODE_MOVE_END')
-    for _ in range(60): sh('input keyevent KEYCODE_DEL')
+    clear_field()
     sh('input text Alice'); sh('input keyevent KEYCODE_ENTER'); sh('input text Bob'); sh('input keyevent KEYCODE_ENTER'); sh('input text Carol')
     time.sleep(0.5); shot('edit_typed'); tap('^(SAVE|Save)$', where='t'); time.sleep(1)
     seen = set()
@@ -144,8 +149,7 @@ step('Wheel custom options (Alice/Bob/Carol)', t_wheel_edit)
 def t_wheel_one():
     tap('Edit options', where='t'); time.sleep(1)
     ed = [x for x in nodes() if x['c'] == 'EditText']
-    tapxy(ed[0]['b']); sh('input keyevent KEYCODE_MOVE_END')
-    for _ in range(60): sh('input keyevent KEYCODE_DEL')
+    tapxy(ed[0]['b']); clear_field()
     sh('input text Solo'); tap('^(SAVE|Save)$', where='t'); time.sleep(1)
     tap('^wheel$', where='d'); time.sleep(5)
     r = result_text(r'🎡 (Alice|Bob|Carol)', 4)
