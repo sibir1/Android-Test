@@ -171,6 +171,27 @@ def t_answer():
     return True, f'seen: {sorted(seen)}'
 step('Yes/No ball', t_answer)
 
+def sound_events():
+    # SoundPool streams started by the app (Android keeps a recent-events log in dumpsys audio)
+    uid = re.search(r'userId=(\d+)', sh(f'dumpsys package {PKG}'))
+    uid = uid.group(1) if uid else 'x'
+    d = sh('dumpsys audio', t=60)
+    return len([l for l in d.splitlines() if 'SoundPool' in l and f'u/pid:{uid}' in l and 'started' in l])
+
+def t_sound():
+    tap('Coin', where='t'); time.sleep(1)
+    before = sound_events()
+    tap('^coin$', where='d'); time.sleep(2.5)
+    after = sound_events()
+    ok_on = after > before
+    tap('🔊', where='t'); time.sleep(0.5)
+    muted = bool(find('🔇', 't'))
+    b2 = sound_events(); tap('^coin$', where='d'); time.sleep(2.5); a2 = sound_events()
+    tap('🔇', where='t'); time.sleep(0.5)
+    back = bool(find('🔊', 't'))
+    return ok_on and muted and a2 == b2 and back, f'events on: {before}->{after}; muted shows 🔇={muted}, events {b2}->{a2}; unmute={back}'
+step('Sounds play and the 🔊/🔇 button mutes them', t_sound)
+
 def t_shake():
     tap('Coin', where='t'); time.sleep(1)
     before = result_text(r'Heads|Tails', 1)
