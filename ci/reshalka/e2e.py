@@ -211,6 +211,15 @@ def t_sound():
     return ok_on and muted and a2 == b2 and back, f'sound on: [{before[:22]}] -> [{after[:22]}]; muted (🔇={muted}): [{b2[:22]}] -> [{a2[:22]}]; unmute={back}'
 step('Sounds play and the 🔊/🔇 button mutes them', t_sound)
 
+def t_vibrate():
+    tap('Coin', where='t'); time.sleep(0.5)
+    r = sh('cmd audio set-ringer-mode VIBRATE').strip()
+    mode = sh('dumpsys audio | grep -m1 -i "ringer mode"').strip()
+    b = sound_events(); tap('^coin$', where='d'); time.sleep(2.5); a = sound_events()
+    sh('cmd audio set-ringer-mode NORMAL')
+    return bool(a) and a != b, f'set-ringer-mode: {r or "ok"}; sound on vibrate: [{b[:22]}] -> [{a[:22]}]'
+step('Sounds also play when the phone is on vibrate', t_vibrate)
+
 def t_shake():
     tap('Coin', where='t'); time.sleep(1)
     before = result_text(r'Heads|Tails', 1)
