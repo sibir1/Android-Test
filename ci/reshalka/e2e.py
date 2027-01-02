@@ -160,10 +160,11 @@ step('Wheel rejects a single option', t_wheel_one)
 
 def t_answer():
     tap('Yes/No', where='t'); seen = set()
-    for _ in range(4):
+    for _ in range(3):
         tap('^answer$', where='d')
         if not seen: time.sleep(0.6); shot('ball_stirred'); time.sleep(0.7); shot('ball_answer_surfacing'); time.sleep(1.2)
         else: time.sleep(2.5)
+        time.sleep(9)  # the mist pauses ~8 s after the answer; reading the screen mid-animation can hang the emulator
         r = result_text(ANS_EN, 15)
         if not r: return False, 'no answer'
         seen.add(r)
