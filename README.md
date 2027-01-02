@@ -28,3 +28,8 @@ Workflow «NailBook Android emulator» берёт debug APK владельца �
 - `builds/myyear/part-*` + `builds/myyear/SHA256` — the owner's debug APK only (no sources, keys or config).
 - `.github/workflows/myyear-emulator.yml` — Android 14 (API 34), x86_64, Pixel 6, emulated camera; runs `ci/myyear/e2e.py`.
 - Report and screenshots: Actions artifact and branch `myyear-results` (no APK).
+
+## Решалка спора (Reshalka)
+- `builds/reshalka/part-*` + `builds/reshalka/SHA256` — the owner's debug APK only (no sources, keys or config).
+- `.github/workflows/reshalka-emulator.yml` — Android 14 (API 34), x86_64, Pixel 6; runs `ci/reshalka/e2e.py` (coin, dice, wheel, yes/no, shake, share, restart, RU/HE).
+- Report and screenshots: Actions artifact and branch `reshalka-results` (no APK).
